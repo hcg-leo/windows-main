@@ -1,0 +1,7 @@
+[user]
+	email = aran20111118@gmail.com
+	name = hcg-leo
+[credential "https://forgejo.hcg-leo.duckdns.org"]
+	provider = generic
+	oauthAuthorizeEndpoint = //
+	username = hcg-leo
