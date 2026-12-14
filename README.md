@@ -29,6 +29,7 @@ my setup for windows - thats it
 │   │   ├── pen.bat
 │   │   ├── powershell.bat
 │   │   ├── prism.bat
+│   │   ├── rtk.bat
 │   │   ├── startup.bat
 │   │   ├── touchpad.bat
 │   │   └── zed.bat
@@ -42,6 +43,9 @@ my setup for windows - thats it
 │   │   └── vagabond.png
 │   ├── powershell
 │   │   └── settings.json
+│   ├── rtk
+│   │   ├── config.toml
+│   │   └── pipeline.toml
 │   ├── startup
 │   │   ├── AltSnap.exe - Shortcut.lnk
 │   │   └── wm.ahk - Shortcut.lnk
