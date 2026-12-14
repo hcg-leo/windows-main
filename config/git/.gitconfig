@@ -5,8 +5,3 @@
 	provider = generic
 	oauthAuthorizeEndpoint = //
 	username = hcg-leo
-
-
-
-test if the new config works
-please work
