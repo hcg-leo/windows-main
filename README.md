@@ -2,6 +2,8 @@
 
 my setup for windows - thats it
 
+![windows](config/images/windows.png)
+
 ```
 .
 ├── config
@@ -40,7 +42,8 @@ my setup for windows - thats it
 │   │   ├── cat.png
 │   │   ├── mountain.jpg
 │   │   ├── oregairu.png
-│   │   └── vagabond.png
+│   │   ├── vagabond.png
+│   │   └── windows.png
 │   ├── powershell
 │   │   └── settings.json
 │   ├── rtk
