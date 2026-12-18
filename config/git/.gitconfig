@@ -1,5 +1,5 @@
 [user]
-	email = aran20111118@gmail.com
+	email = hcg-leo@noreply.forgejo.hcg-leo.duckdns.org
 	name = hcg-leo
 [credential "https://forgejo.hcg-leo.duckdns.org"]
 	provider = generic
