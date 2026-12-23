@@ -21,6 +21,8 @@ winget install --id=flxzt.rnote -e
 winget install --id=7zip.7zip -e
 winget install --id=calibre.calibre -e
 winget install --id=yt-dlp.yt-dlp -e
+winget install --id=Rustlang.Rustup -e
+winget install --id=NASM.NASM -e
 "C:\Users\Aran Thananjayan\Desktop\windows-main\config\wpods\WPods-Setup.exe"
 
 pause

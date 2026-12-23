@@ -16,6 +16,7 @@ my setup for windows - thats it
 │   │   ├── altsnap.bat
 │   │   ├── apps.bat
 │   │   ├── bluetooth.bat
+│   │   ├── discord-build.bat
 │   │   ├── discord.bat
 │   │   ├── display.bat
 │   │   ├── drivers.bat
@@ -37,6 +38,8 @@ my setup for windows - thats it
 │   │   ├── touchpad.bat
 │   │   └── zed.bat
 │   ├── discord
+│   │   ├── .gitattributes
+│   │   ├── minimal.patch
 │   │   ├── prefs.json
 │   │   ├── rencord.json
 │   │   └── themes
