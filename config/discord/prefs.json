@@ -1,8 +1,8 @@
 {
   "animate_stickers": 1,
-  "chat_font_size": 14.0,
+  "chat_font_size": 16.0,
   "compact_avatars": false,
-  "compact_chat": true,
+  "compact_chat": false,
   "contrast_sync": false,
   "debug_logging": false,
   "desktop_notifications": true,
@@ -19,7 +19,7 @@
   "frame_checked": "screen: Intel(R) Iris(R) Xe Graphics, OpenGL 3.3.0 - Build 31.0.101.3959",
   "glass_transparency": 50.0,
   "glass_unfocused": false,
-  "group_spacing": 8.0,
+  "group_spacing": 16.0,
   "high_contrast": false,
   "image_descriptions": false,
   "invite_lookup_failures": [],
@@ -64,7 +64,7 @@
   "theme_color": "none",
   "theme_dark": "dark",
   "theme_follow_device": false,
-  "time_format": null,
+  "time_format": 2,
   "toast_seconds": 3,
   "trusted_domains": [],
   "tts_notifications": 0,
@@ -82,7 +82,7 @@
     158
   ],
   "typing_color_mode": 0,
-  "ui_density": 0,
+  "ui_density": 1,
   "ui_theme": "classic",
   "underline_links": true,
   "unread_badge": true,
@@ -93,5 +93,7 @@
   "windows_title_bar": null,
   "zoom": 0.8999999761581421,
   "high_performance": true,
-  "badge_offered": true
+  "badge_offered": true,
+  "app_status": true,
+  "app_hide": "1password, bitwarden, keepass, proton pass"
 }

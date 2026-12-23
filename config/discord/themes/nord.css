@@ -14,7 +14,7 @@
   --channels-default: #7b88a1;
 
   --background-modifier-hover: #3b4252;
-  --background-modifier-selected: #3b4252;
+  --background-modifier-selected: rgba(59, 66, 82, 0);
   --background-message-hover: rgba(59, 66, 82, 0.4);
   --background-mentioned: rgba(67, 76, 94, 0.6);
 
@@ -26,7 +26,7 @@
 
   --interactive-normal: #a3abb9;
   --interactive-hover: #d8dee9;
-  --interactive-active: #eceff4;
+  --interactive-active: #88c0d0;
   --interactive-muted: #7b88a1;
 
   --brand-experiment: #5e81ac;

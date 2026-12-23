@@ -33,7 +33,10 @@ if not exist "%APP%" mkdir "%APP%"
 if exist "%APP%\rustcord.exe" move /y "%APP%\rustcord.exe" "%APP%\rustcord.old" >nul
 copy /y "target\release\rustcord.exe" "%APP%\rustcord.exe" || goto failed
 powershell -NoProfile -Command "$s = (New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Programs') + '\Discord.lnk'); $s.TargetPath = '%APP%\rustcord.exe'; $s.Save()"
-echo done, start Discord from the start menu
+call "%~dp0discord.bat"
+ie4uinit.exe -show
+start "" "%APP%\rustcord.exe" --replace
+echo done
 pause
 exit /b 0
 

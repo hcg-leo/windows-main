@@ -13,7 +13,7 @@
       "settings": {}
     },
     "BetterGifPicker": {
-      "enabled": false,
+      "enabled": true,
       "settings": {}
     },
     "BetterNsfwTag": {
@@ -41,11 +41,11 @@
       "settings": {}
     },
     "GameActivityToggle": {
-      "enabled": true,
+      "enabled": false,
       "settings": {}
     },
     "MemberCount": {
-      "enabled": true,
+      "enabled": false,
       "settings": {}
     },
     "MessageLogger": {
@@ -61,11 +61,11 @@
       "settings": {}
     },
     "NoBlockedMessages": {
-      "enabled": false,
+      "enabled": true,
       "settings": {}
     },
     "NoPendingCount": {
-      "enabled": false,
+      "enabled": true,
       "settings": {}
     },
     "NoReplyMention": {
@@ -73,11 +73,11 @@
       "settings": {}
     },
     "PlatformIndicators": {
-      "enabled": true,
+      "enabled": false,
       "settings": {}
     },
     "ReadAllNotificationsButton": {
-      "enabled": true,
+      "enabled": false,
       "settings": {}
     },
     "ReverseImageSearch": {
@@ -100,15 +100,7 @@
       "enabled": false,
       "settings": {}
     },
-    "SilentTyping": {
-      "enabled": false,
-      "settings": {}
-    },
     "SpotifyControls": {
-      "enabled": false,
-      "settings": {}
-    },
-    "TextReplace": {
       "enabled": false,
       "settings": {}
     },
@@ -121,7 +113,7 @@
       "settings": {}
     },
     "Unindent": {
-      "enabled": false,
+      "enabled": true,
       "settings": {}
     },
     "VoiceMessages": {
