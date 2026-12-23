@@ -46,9 +46,11 @@ my setup for windows - thats it
 │   │   └── flags.json
 │   ├── images
 │   │   ├── cat.png
+│   │   ├── forest.jpg
+│   │   ├── futuba.jpg
 │   │   ├── mountain.jpg
+│   │   ├── musashi.png
 │   │   ├── oregairu.png
-│   │   ├── vagabond.png
 │   │   └── windows.png
 │   ├── powershell
 │   │   └── settings.json
