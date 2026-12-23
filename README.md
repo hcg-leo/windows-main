@@ -16,6 +16,7 @@ my setup for windows - thats it
 │   │   ├── altsnap.bat
 │   │   ├── apps.bat
 │   │   ├── bluetooth.bat
+│   │   ├── discord.bat
 │   │   ├── display.bat
 │   │   ├── drivers.bat
 │   │   ├── helium.bat
@@ -35,6 +36,11 @@ my setup for windows - thats it
 │   │   ├── startup.bat
 │   │   ├── touchpad.bat
 │   │   └── zed.bat
+│   ├── discord
+│   │   ├── prefs.json
+│   │   ├── rencord.json
+│   │   └── themes
+│   │       └── nord.css
 │   ├── helium
 │   │   ├── bookmarks.html
 │   │   └── flags.json

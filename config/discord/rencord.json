@@ -1,0 +1,137 @@
+{
+  "plugins": {
+    "AlwaysTrust": {
+      "enabled": false,
+      "settings": {}
+    },
+    "AnonymiseFileNames": {
+      "enabled": false,
+      "settings": {}
+    },
+    "BetterFolders": {
+      "enabled": false,
+      "settings": {}
+    },
+    "BetterGifPicker": {
+      "enabled": false,
+      "settings": {}
+    },
+    "BetterNsfwTag": {
+      "enabled": false,
+      "settings": {}
+    },
+    "CallTimer": {
+      "enabled": false,
+      "settings": {}
+    },
+    "ClearURLs": {
+      "enabled": true,
+      "settings": {}
+    },
+    "CompressToFit": {
+      "enabled": true,
+      "settings": {}
+    },
+    "Dock": {
+      "enabled": false,
+      "settings": {}
+    },
+    "FakeNitro": {
+      "enabled": true,
+      "settings": {}
+    },
+    "GameActivityToggle": {
+      "enabled": true,
+      "settings": {}
+    },
+    "MemberCount": {
+      "enabled": true,
+      "settings": {}
+    },
+    "MessageLogger": {
+      "enabled": true,
+      "settings": {}
+    },
+    "MessageSelect": {
+      "enabled": false,
+      "settings": {}
+    },
+    "MicSoundboard": {
+      "enabled": false,
+      "settings": {}
+    },
+    "NoBlockedMessages": {
+      "enabled": false,
+      "settings": {}
+    },
+    "NoPendingCount": {
+      "enabled": false,
+      "settings": {}
+    },
+    "NoReplyMention": {
+      "enabled": true,
+      "settings": {}
+    },
+    "PlatformIndicators": {
+      "enabled": true,
+      "settings": {}
+    },
+    "ReadAllNotificationsButton": {
+      "enabled": true,
+      "settings": {}
+    },
+    "ReverseImageSearch": {
+      "enabled": true,
+      "settings": {}
+    },
+    "SendTimestamps": {
+      "enabled": false,
+      "settings": {}
+    },
+    "ShowHiddenChannels": {
+      "enabled": false,
+      "settings": {}
+    },
+    "ShowMeYourName": {
+      "enabled": false,
+      "settings": {}
+    },
+    "SilentMessageToggle": {
+      "enabled": false,
+      "settings": {}
+    },
+    "SilentTyping": {
+      "enabled": false,
+      "settings": {}
+    },
+    "SpotifyControls": {
+      "enabled": false,
+      "settings": {}
+    },
+    "TextReplace": {
+      "enabled": false,
+      "settings": {}
+    },
+    "Translate": {
+      "enabled": false,
+      "settings": {}
+    },
+    "TypingIndicator": {
+      "enabled": false,
+      "settings": {}
+    },
+    "Unindent": {
+      "enabled": false,
+      "settings": {}
+    },
+    "VoiceMessages": {
+      "enabled": false,
+      "settings": {}
+    }
+  },
+  "theme": {
+    "source": "C:\\Users\\Aran Thananjayan\\AppData\\Roaming\\RustCord\\RustCord\\config\\themes\\nord.css",
+    "quick_css": "",
+    "base": "dark"
+  }
+}
