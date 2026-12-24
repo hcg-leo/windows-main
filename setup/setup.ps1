@@ -102,7 +102,6 @@ $commands = [ordered]@{
     'apps'       = 'install or update apps'
     'config'     = 'put configs in place'
     'save'       = 'copy the live configs back into here'
-    'extensions' = 'open the helium extensions to add'
 }
 
 $Plan = $Command -eq 'plan' -or $Names -contains 'plan'
@@ -120,7 +119,7 @@ if (-not $commands.Contains($Command)) {
 }
 
 $me = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
-if (-not $Plan -and $Command -notin 'save', 'extensions' -and -not $me.IsInRole('Administrators')) {
+if (-not $Plan -and $Command -ne 'save' -and -not $me.IsInRole('Administrators')) {
     $list = @('-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath, $Command) + $Names + "user=$env:USERPROFILE"
     try { Start-Process powershell -Verb RunAs -ArgumentList (Format-Args ($list | Where-Object { $_ })) } catch { Write-Color 'needs admin' red; exit 1 }
     exit
@@ -146,7 +145,6 @@ try {
         'apps' { Invoke-Apps $Names }
         'config' { Invoke-Config $Names }
         'save' { Invoke-Save $Names }
-        'extensions' { Open-Extensions }
     }
 } catch {
     Write-Color "  $($_.Exception.Message)" red

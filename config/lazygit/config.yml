@@ -1,0 +1,23 @@
+gui:
+  border: single
+  showBottomLine: false
+  showCommandLog: false
+  showRandomTip: false
+  animateExplosion: false
+  theme:
+    activeBorderColor: ['#88c0d0']
+    inactiveBorderColor: ['#4c566a']
+    searchingActiveBorderColor: ['#ebcb8b']
+    optionsTextColor: ['#7b88a1']
+    selectedLineBgColor: ['#434c5e']
+    inactiveViewSelectedLineBgColor: ['#3b4252']
+    cherryPickedCommitFgColor: ['#2e3440']
+    cherryPickedCommitBgColor: ['#88c0d0']
+    unstagedChangesColor: ['#bf616a']
+    defaultFgColor: ['#d8dee9']
+os:
+  editPreset: zed
+update:
+  method: never
+disableStartupPopups: true
+promptToReturnFromSubprocess: false

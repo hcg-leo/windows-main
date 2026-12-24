@@ -12,6 +12,8 @@ $cursors = [ordered]@{
     SizeAll = 'move'; UpArrow = 'up'; Hand = 'hand'; Pin = 'hand'; Person = 'hand'
 }
 
+$shell = 'explorer.exe,StartMenuExperienceHost.exe,SearchHost.exe,ShellExperienceHost.exe,ShellHost.exe'
+
 function Invoke-SystemParameter([uint32]$action, [IntPtr]$value, [uint32]$flags) {
     if (-not ('Native.Spi' -as [type])) {
         Add-Type -Namespace Native -Name Spi -MemberDefinition '[DllImport("user32.dll", EntryPoint = "SystemParametersInfoW")] public static extern bool Set(uint action, uint number, IntPtr value, uint flags);'
@@ -138,13 +140,15 @@ function Install-Windhawk {
 
 function Copy-Icons {
     $to = New-Folder (Join-Path $build 'icons')
-    foreach ($file in Get-ChildItem (Join-Path $config 'icons')) {
-        $copy = Join-Path $to $file.Name
-        if ((Test-Path $copy) -and (Get-FileHash $copy).Hash -eq (Get-FileHash $file.FullName).Hash) { continue }
-        if (Test-Path $copy) { Move-Item $copy "$copy.$(Get-Date -Format HHmmss).old" }
-        Copy-Item $file.FullName $copy
+    Copy-Item (Join-Path $config 'icons\*.ico') $to -Force
+    $names = 'Desktop', 'Documents', 'Downloads', 'Music', 'Pictures', 'Videos'
+    foreach ($file in $env:USERPROFILE, $env:PUBLIC | ForEach-Object { foreach ($name in $names) { Get-Item "$_\$name\desktop.ini" -Force -ErrorAction SilentlyContinue } }) {
+        $text = [IO.File]::ReadAllText($file.FullName) -replace '(?m)^IconResource=[^\r\n]*', "IconResource=$to\folder.ico,0"
+        $file.Attributes = 'Normal'
+        [IO.File]::WriteAllText($file.FullName, $text, [Text.Encoding]::Unicode)
+        $file.Attributes = 'Hidden, System'
     }
-    'done'
+    'flat'
 }
 
 function Set-Wallpaper {
@@ -154,6 +158,37 @@ function Set-Wallpaper {
     $text = [Runtime.InteropServices.Marshal]::StringToHGlobalUni($to)
     Invoke-SystemParameter 20 $text 3
     'forest'
+}
+
+function Wait-For([scriptblock]$test, $seconds = 20) {
+    $deadline = (Get-Date).AddSeconds($seconds)
+    while (-not (& $test) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 500 }
+}
+
+function Show-WPods {
+    $exe = Join-Path $env:ProgramFiles 'WPods\WPods.exe'
+    if (-not (Test-Path $exe)) { return 'not installed' }
+    $icon = { Get-ChildItem 'HKCU:\Control Panel\NotifyIconSettings' -ErrorAction SilentlyContinue | Where-Object { $_.GetValue('ExecutablePath') -like '*\WPods.exe' } }
+    if (-not (& $icon)) { Start-Process explorer.exe $exe; Wait-For $icon }
+    if (-not (& $icon)) { throw 'wpods has no tray icon yet, open it and run this again' }
+    & $icon | ForEach-Object { Set-ItemProperty $_.PSPath IsPromoted 1 -Type DWord }
+    'on the taskbar'
+}
+
+function Set-Pins {
+    $pinned = { Get-ChildItem "$env:APPDATA\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\*.lnk" -ErrorAction SilentlyContinue | Where-Object { $_.BaseName -notin 'Microsoft Edge', 'File Explorer' } }
+    if (& $pinned) { return 'yours are left alone' }
+    $policy = 'HKCU:\Software\Policies\Microsoft\Windows\Explorer'
+    if (-not (Test-Path $policy)) { [void](New-Item $policy -Force) }
+    $file = Join-Path (New-Folder $build) 'taskbar.xml'
+    Copy-Item (Join-Path $config 'taskbar.xml') $file -Force
+    Set-ItemProperty $policy StartLayoutFile $file -Type ExpandString
+    Set-ItemProperty $policy LockedStartLayout 1 -Type DWord
+    Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
+    Wait-For $pinned
+    Start-Sleep 2
+    Remove-ItemProperty $policy StartLayoutFile, LockedStartLayout
+    if (& $pinned) { 'helium, librewolf and discord' } else { throw 'windows did not take the pins' }
 }
 
 function Restart-Explorer {
@@ -188,6 +223,8 @@ function Invoke-Windows($names) {
         'wallpaper' = { Set-Wallpaper }
         'name'      = { if ($env:COMPUTERNAME -eq 'main') { 'main' } else { Rename-Computer -NewName 'main' -Force -WarningAction SilentlyContinue; 'main after a restart' } }
         'icons'     = { Copy-Icons }
+        'wpods'     = { Show-WPods }
+        'pins'      = { Set-Pins }
         'windhawk'  = { if (Get-Windhawk) { 'installed' } else { Install-Windhawk } }
     }
     foreach ($name in $steps.Keys) {
@@ -199,8 +236,10 @@ function Invoke-Windows($names) {
         foreach ($file in Get-ChildItem (Join-Path $config 'windhawk') -Filter *.json) {
             Step ($file.BaseName -replace '^windows-(11-)?|-styler$') 'mod' { Set-Mod $file; 'done' }
         }
-        Step 'games' 'keep windhawk out' {
-            [void](Invoke-Windhawk @('app', 'settings', 'set', '--confirm-app-restart', 'engine.injectIntoGames', 'false'))
+        Step 'shell' 'keep windhawk out of everything else' {
+            foreach ($setting in @('exclude', '*'), @('include', $shell)) {
+                [void](Invoke-Windhawk @('app', 'settings', 'set', '--confirm-app-restart', "engine.$($setting[0])", $setting[1]))
+            }
             Run (Join-Path (Split-Path $script:windhawk) 'windhawk.exe') @('-restart', '-tray-only')
         }
     }

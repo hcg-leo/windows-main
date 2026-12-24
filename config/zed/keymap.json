@@ -1,40 +1,26 @@
 [
   {
-    "context": "Workspace",
+    "context": "Workspace || Editor && mode == full",
     "bindings": {
-      "ctrl-/": "command_palette::Toggle",
+      "ctrl-s": "project_panel::Toggle",
+      "ctrl-g": "git_panel::Toggle",
+      "ctrl-`": "terminal_panel::Toggle",
+      "ctrl-e": "file_finder::Toggle",
+      "ctrl-r": "command_palette::Toggle",
+      "ctrl-t": "workspace::NewFile",
+      "ctrl-w": "pane::CloseActiveItem",
+      "ctrl-1": ["pane::ActivateItem", 0],
+      "ctrl-2": ["pane::ActivateItem", 1],
+      "ctrl-3": ["pane::ActivateItem", 2],
+      "ctrl-4": ["pane::ActivateItem", 3],
+      "ctrl-5": ["pane::ActivateItem", 4],
+      "ctrl-6": ["pane::ActivateItem", 5],
+      "ctrl-7": ["pane::ActivateItem", 6],
+      "ctrl-8": ["pane::ActivateItem", 7],
       "alt-h": "workspace::ActivatePaneLeft",
       "alt-j": "workspace::ActivatePaneDown",
       "alt-k": "workspace::ActivatePaneUp",
       "alt-l": "workspace::ActivatePaneRight"
-    }
-  },
-  {
-    "context": "Workspace",
-    "unbind": {
-      "ctrl-shift-p": "command_palette::Toggle"
-    }
-  },
-  {
-    "context": "VimControl && !menu",
-    "bindings": {
-      "space space": "file_finder::Toggle",
-      "space /": "pane::DeploySearch",
-      "space e": "project_panel::ToggleFocus",
-      "space g": "git_panel::ToggleFocus",
-      "space t": "terminal_panel::Toggle",
-      "space o": "outline::Toggle",
-      "space s": "project_symbols::Toggle",
-      "space b": "tab_switcher::Toggle",
-      "space p": "projects::OpenRecent",
-      "space r": "editor::Rename",
-      "space a": "editor::ToggleCodeActions",
-      "space f": "editor::Format",
-      "space w": "workspace::Save",
-      "space q": "pane::CloseActiveItem",
-      "space v": "pane::SplitRight",
-      "space x": "pane::SplitDown",
-      "space ,": "zed::OpenSettings"
     }
   }
 ]

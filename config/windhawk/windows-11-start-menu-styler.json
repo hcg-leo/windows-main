@@ -33,21 +33,21 @@
     {
       "target": "Grid#MainContent > Grid",
       "styles": [
-        "Grid.Row=3",
+        "Grid.Row=0",
         "VerticalAlignment=Top"
       ]
     },
     {
       "target": "Grid#AnimationRoot",
       "styles": [
-        "Height=100",
+        "Height=500",
         "VerticalAlignment=Bottom"
       ]
     },
     {
       "target": "Grid#MainContent",
       "styles": [
-        "Margin=0,-60,0,0"
+        "Margin=0,17,0,0"
       ]
     },
     {
@@ -112,6 +112,25 @@
       ]
     },
     {
+      "target": "StartMenu.SearchBoxToggleButton > Grid > Image#SearchIconOn, StartMenu.SearchBoxToggleButton > Grid > Image#SearchIconOff, StartMenu.SearchBoxToggleButton > Grid > FontIcon#SearchGlyph",
+      "styles": [
+        "Visibility=Collapsed"
+      ]
+    },
+    {
+      "target": "Microsoft.UI.Xaml.Controls.AnimatedIcon#SearchIconPlayer, Button#SearchGlyphContainer",
+      "styles": [
+        "Opacity=0"
+      ]
+    },
+    {
+      "target": "Cortana.UI.Views.CortanaRichSearchBox#SearchTextBox",
+      "styles": [
+        "FontFamily=Geist Mono",
+        "RenderTransform:=<TranslateTransform X=\"-28\"/>"
+      ]
+    },
+    {
       "target": "TextBlock",
       "styles": [
         "FontFamily=Geist Mono",
@@ -121,7 +140,7 @@
     {
       "target": "TextBlock#PlaceholderText",
       "styles": [
-        "Foreground=$faint"
+        "Opacity=0"
       ]
     },
     {

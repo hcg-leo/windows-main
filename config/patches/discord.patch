@@ -3227,7 +3227,7 @@ index 81c3986..387afe5 100644
          }
          let entries = self.mention_entries(ch, m.sigil, &m.query);
 diff --git a/apps/rustcord/src/ui/mod.rs b/apps/rustcord/src/ui/mod.rs
-index 89cfdb6..d6bb302 100644
+index 89cfdb6..37ebc36 100644
 --- a/apps/rustcord/src/ui/mod.rs
 +++ b/apps/rustcord/src/ui/mod.rs
 @@ -170,7 +170,7 @@ impl RustCord {
@@ -3327,7 +3327,7 @@ index 89cfdb6..d6bb302 100644
      }
  
      fn floating_user_panel(&mut self, ctx: &egui::Context, sidebar_right: f32) {
-@@ -869,7 +871,7 @@ impl RustCord {
+@@ -869,10 +871,11 @@ impl RustCord {
          let in_voice = self.voice.is_some();
          let h = self.user_panel_height();
          // 8 px in from the window's left edge and the sidebar's right edge.
@@ -3336,7 +3336,11 @@ index 89cfdb6..d6bb302 100644
          egui::Area::new(egui::Id::new("floating_user_panel"))
              .order(Order::Middle)
              .fixed_pos(rect.min)
-@@ -1322,7 +1324,7 @@ pub fn avatar_uri(user: &discord::model::User, size: u32, playing: bool) -> Stri
++            .constrain(false)
+             .show(ctx, |ui| {
+                 motion::tag(ui, motion::Motion::Still, 0);
+                 // The whole card takes the pointer: nothing under it reacts.
+@@ -1322,7 +1325,7 @@ pub fn avatar_uri(user: &discord::model::User, size: u32, playing: bool) -> Stri
  /// A user's avatar decoration (frame): Discord's animated PNG while `playing`
  /// (played by the animation player), the still otherwise or while it loads.
  pub fn decoration_uri(user: &discord::model::User, playing: bool) -> Option<String> {
@@ -3345,7 +3349,7 @@ index 89cfdb6..d6bb302 100644
      let still = format!("https://cdn.discordapp.com/avatar-decoration-presets/{}.png?size=96&passthrough=false", d.asset);
      if playing && animating() && d.asset.starts_with("a_") {
          let moving = format!("https://cdn.discordapp.com/avatar-decoration-presets/{}.png?size=96&passthrough=true", d.asset);
-@@ -2082,6 +2084,9 @@ impl SizedOffScreen for egui::Area {
+@@ -2082,6 +2085,9 @@ impl SizedOffScreen for egui::Area {
  /// Discord's server-icon shape ("blob mask"): a squircle whose corners are
  /// three cubic curves, from its 40 × 40 SVG path, as a convex outline of `r`.
  pub fn squircle(r: Rect) -> Vec<egui::Pos2> {
@@ -3355,7 +3359,7 @@ index 89cfdb6..d6bb302 100644
      // Top-left corner, from the left edge up to the top edge (units of 40).
      const SEGS: [[(f32, f32); 4]; 3] = [
          [(0.0, 17.4545), (0.0, 11.3449), (0.0, 8.29005), (1.18902, 5.95647)],
-@@ -2632,7 +2637,7 @@ impl SubLine {
+@@ -2632,7 +2638,7 @@ impl SubLine {
                  1 => non_empty(&a.details).unwrap_or_else(|| a.name.clone()),
                  _ => a.name.clone(),
              };
@@ -3364,7 +3368,7 @@ index 89cfdb6..d6bb302 100644
          });
          let custom = p.custom_status().and_then(|cs| {
              let text = cs.state.as_deref().map(str::trim).unwrap_or_default().to_string();
-@@ -2777,25 +2782,26 @@ pub fn group_dm_icon(ctx: &egui::Context, c: &discord::model::Channel, size: u32
+@@ -2777,25 +2783,26 @@ pub fn group_dm_icon(ctx: &egui::Context, c: &discord::model::Channel, size: u32
  /// bots ("✓ APP" when verified). Nothing for normal users.
  pub fn bot_badge(ui: &mut Ui, t: &Theme, user: &discord::model::User) {
      let label = if user.system {
@@ -3397,7 +3401,7 @@ index 89cfdb6..d6bb302 100644
                  }
              }
          });
-@@ -2806,33 +2812,32 @@ pub fn bot_badge(ui: &mut Ui, t: &Theme, user: &discord::model::User) {
+@@ -2806,33 +2813,32 @@ pub fn bot_badge(ui: &mut Ui, t: &Theme, user: &discord::model::User) {
  /// badge's right edge, or None for normal users.
  pub fn paint_bot_badge(painter: &egui::Painter, left: f32, y: f32, user: &discord::model::User, t: &Theme) -> Option<f32> {
      let (check, word) = if user.system {
@@ -3442,7 +3446,7 @@ index 89cfdb6..d6bb302 100644
      }
  }
  
-@@ -3080,7 +3085,7 @@ pub fn toggle_switch(ui: &mut Ui, on: &mut bool, t: &Theme) -> Response {
+@@ -3080,7 +3086,7 @@ pub fn toggle_switch(ui: &mut Ui, on: &mut bool, t: &Theme) -> Response {
          resp.mark_changed();
      }
      let how_on = ui.ctx().animate_bool(resp.id, *on);
@@ -3451,7 +3455,7 @@ index 89cfdb6..d6bb302 100644
      ui.painter().rect_filled(rect, 12.0, bg);
      let x = egui::lerp((rect.left() + 12.0)..=(rect.right() - 12.0), how_on);
      ui.painter().circle_filled(pos2(x, rect.center().y), 9.0, Color32::WHITE);
-@@ -3206,7 +3211,7 @@ pub fn ctx_menu_border(t: &Theme) -> Color32 {
+@@ -3206,7 +3212,7 @@ pub fn ctx_menu_border(t: &Theme) -> Color32 {
  }
  
  /// Discord's red menu label (Block, Leave, Delete…).
@@ -3460,7 +3464,7 @@ index 89cfdb6..d6bb302 100644
  
  /// A [`ctx_row`] right slot left empty for a checkbox or radio the caller
  /// paints there (the row is then 36 px tall, like Discord's).
-@@ -3223,6 +3228,54 @@ pub fn a11y(resp: &Response, kind: egui::WidgetType, label: impl std::fmt::Displ
+@@ -3223,6 +3229,54 @@ pub fn a11y(resp: &Response, kind: egui::WidgetType, label: impl std::fmt::Displ
      resp.widget_info(|| egui::WidgetInfo::labeled(kind, enabled, &label));
  }
  
@@ -3515,7 +3519,7 @@ index 89cfdb6..d6bb302 100644
  /// One context-menu row as Discord draws it: label in 14/18 medium,
  /// text-strong (red for danger); an optional 20 px icon 8 px in on the left
  /// (text-subtle, white while hovered) and an optional glyph on the right
-@@ -3231,25 +3284,25 @@ pub fn a11y(resp: &Response, kind: egui::WidgetType, label: impl std::fmt::Displ
+@@ -3231,25 +3285,25 @@ pub fn a11y(resp: &Response, kind: egui::WidgetType, label: impl std::fmt::Displ
  /// mod 12 % with 4 px corners.
  pub fn ctx_row(ui: &mut Ui, t: &Theme, left: Option<&str>, label: &str, right: Option<&str>, danger: bool, enabled: bool) -> Response {
      let label = crate::i18n::tr(label);
@@ -3546,7 +3550,7 @@ index 89cfdb6..d6bb302 100644
          paint_icon(ui.painter(), Rect::from_center_size(pos2(x + 10.0, r.center().y), vec2(20.0, 20.0)), g, icon_c);
          x += 28.0;
      }
-@@ -3280,6 +3333,9 @@ pub fn ctx_row(ui: &mut Ui, t: &Theme, left: Option<&str>, label: &str, right: O
+@@ -3280,6 +3334,9 @@ pub fn ctx_row(ui: &mut Ui, t: &Theme, left: Option<&str>, label: &str, right: O
  /// The line between groups of menu rows: 8 px above and below, 1 px
  /// border-subtle.
  pub fn ctx_separator(ui: &mut Ui, t: &Theme) {

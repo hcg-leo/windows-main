@@ -95,13 +95,16 @@ function Import-BuildTools {
     if (-not $env:VSCMD_VER) { throw 'the visual studio build tools did not load' }
 }
 
+function Get-Python {
+    $python = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python314\python.exe'
+    if (Test-Path $python) { $python } else { (Get-Command python).Source }
+}
+
 function New-Venv($name, $packages) {
     $venv = Join-Path (New-Folder (Join-Path $state 'venv')) $name
     $python = Join-Path $venv 'Scripts\python.exe'
     if (-not (Test-Path $python)) {
-        $system = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python314\python.exe'
-        if (-not (Test-Path $system)) { $system = (Get-Command python).Source }
-        Run $system @('-m', 'venv', $venv) -log $name
+        Run (Get-Python) @('-m', 'venv', $venv) -log $name
     }
     if ($packages) { Run $python (@('-m', 'pip', 'install', '--quiet', '--upgrade') + $packages) -log $name }
     $venv
@@ -109,12 +112,11 @@ function New-Venv($name, $packages) {
 
 function Install-Binary($file, $folder = $bin, $name = (Split-Path $file -Leaf)) {
     $target = Join-Path (New-Folder $folder) $name
-    if (Test-Path -LiteralPath $target) {
-        Remove-Item -LiteralPath "$target.old" -ErrorAction SilentlyContinue
-        Move-Item -LiteralPath $target "$target.old" -Force
-    }
+    $clean = { Get-ChildItem -LiteralPath $folder -Filter "$name.old*" | Remove-Item -Force -ErrorAction SilentlyContinue }
+    & $clean
+    if (Test-Path -LiteralPath $target) { Move-Item -LiteralPath $target "$target.old$(Get-Date -Format HHmmss)" }
     Copy-Item -LiteralPath $file $target
-    Remove-Item -LiteralPath "$target.old" -ErrorAction SilentlyContinue
+    & $clean
 }
 
 function Invoke-Cargo($app, $src, $package) {
@@ -215,6 +217,7 @@ $recipes = @{
         $folder = New-Folder (Join-Path $programs 'LocalSend')
         Copy-Item (Join-Path $src 'app\build\windows\x64\runner\Release\*') $folder -Recurse -Force
         New-Shortcut (Join-Path $menu 'LocalSend.lnk') (Join-Path $folder 'localsend_app.exe')
+        Remove-Item (Join-Path $build 'flutter'), (Join-Path $build 'pub'), (Join-Path $state 'downloads\flutter.zip') -Recurse -Force -ErrorAction SilentlyContinue
     }
 }
 

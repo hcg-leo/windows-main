@@ -428,10 +428,10 @@ index 3c5df68..d14918e 100644
                            )
                          : null;
 diff --git a/app/lib/pages/tabs/receive_tab.dart b/app/lib/pages/tabs/receive_tab.dart
-index 14d96f5..4c35e8d 100644
+index 14d96f5..883de0a 100644
 --- a/app/lib/pages/tabs/receive_tab.dart
 +++ b/app/lib/pages/tabs/receive_tab.dart
-@@ -1,25 +1,16 @@
+@@ -1,25 +1,15 @@
  import 'package:flutter/material.dart';
 -import 'package:localsend_app/config/theme.dart';
  import 'package:localsend_app/gen/strings.g.dart';
@@ -440,7 +440,7 @@ index 14d96f5..4c35e8d 100644
 -import 'package:localsend_app/pages/home_page.dart';
 -import 'package:localsend_app/pages/home_page_controller.dart';
  import 'package:localsend_app/pages/receive_history_page.dart';
- import 'package:localsend_app/pages/web_share_page.dart';
+-import 'package:localsend_app/pages/web_share_page.dart';
 -import 'package:localsend_app/provider/animation_provider.dart';
  import 'package:localsend_app/provider/local_ip_provider.dart';
  import 'package:localsend_app/provider/network/server/server_provider.dart';
@@ -457,7 +457,7 @@ index 14d96f5..4c35e8d 100644
  import 'package:localsend_isolates/util/sleep.dart';
  import 'package:refena_flutter/addons.dart';
  import 'package:refena_flutter/refena_flutter.dart';
-@@ -75,21 +66,6 @@ class _ReceiveTabState extends State<ReceiveTab> {
+@@ -75,21 +65,6 @@ class _ReceiveTabState extends State<ReceiveTab> {
                      child: Column(
                        mainAxisAlignment: MainAxisAlignment.center,
                        children: [
@@ -479,7 +479,7 @@ index 14d96f5..4c35e8d 100644
                          FittedBox(
                            fit: BoxFit.scaleDown,
                            child: Text(serverState?.alias ?? alias, style: const TextStyle(fontSize: 48)),
-@@ -99,26 +75,13 @@ class _ReceiveTabState extends State<ReceiveTab> {
+@@ -99,26 +74,13 @@ class _ReceiveTabState extends State<ReceiveTab> {
                            delay: const Duration(milliseconds: 500),
                            child: Text(
                              serverState == null ? t.general.offline : localIps.map((ip) => '#${ip.visualId}').toSet().join(' '),
@@ -507,7 +507,7 @@ index 14d96f5..4c35e8d 100644
                  ],
                ),
              ),
-@@ -139,64 +102,6 @@ class _ReceiveTabState extends State<ReceiveTab> {
+@@ -139,64 +101,6 @@ class _ReceiveTabState extends State<ReceiveTab> {
    }
  }
  
@@ -572,7 +572,7 @@ index 14d96f5..4c35e8d 100644
  class _CornerButtons extends StatelessWidget {
    final bool showAdvanced;
    final bool showHistoryButton;
-@@ -217,15 +122,6 @@ class _CornerButtons extends StatelessWidget {
+@@ -217,15 +121,6 @@ class _CornerButtons extends StatelessWidget {
          child: Row(
            mainAxisAlignment: MainAxisAlignment.end,
            children: [
@@ -588,21 +588,8 @@ index 14d96f5..4c35e8d 100644
              if (!showAdvanced)
                AnimatedOpacity(
                  opacity: showHistoryButton ? 1 : 0,
-@@ -237,6 +133,12 @@ class _CornerButtons extends StatelessWidget {
-                   child: const Icon(Icons.history),
-                 ),
-               ),
-+            CustomIconButton(
-+              onPressed: () async {
-+                await context.global.dispatchAsync(NavigateAction.push(const WebSharePage()));
-+              },
-+              child: const Icon(Icons.language),
-+            ),
-             CustomIconButton(
-               key: const ValueKey('info-btn'),
-               onPressed: toggleAdvanced,
 diff --git a/app/lib/pages/tabs/send_tab.dart b/app/lib/pages/tabs/send_tab.dart
-index 91923ad..c414d47 100644
+index 91923ad..3f12743 100644
 --- a/app/lib/pages/tabs/send_tab.dart
 +++ b/app/lib/pages/tabs/send_tab.dart
 @@ -6,7 +6,6 @@ import 'package:localsend_app/model/send_mode.dart';
@@ -613,7 +600,7 @@ index 91923ad..c414d47 100644
  import 'package:localsend_app/provider/animation_provider.dart';
  import 'package:localsend_app/provider/file_transfer_provider.dart';
  import 'package:localsend_app/provider/network/nearby_devices_provider.dart';
-@@ -16,7 +15,6 @@ import 'package:localsend_app/provider/selection/selected_sending_files_provider
+@@ -16,15 +15,12 @@ import 'package:localsend_app/provider/selection/selected_sending_files_provider
  import 'package:localsend_app/provider/settings_provider.dart';
  import 'package:localsend_app/util/favorites.dart';
  import 'package:localsend_app/util/native/file_picker.dart';
@@ -621,7 +608,7 @@ index 91923ad..c414d47 100644
  import 'package:localsend_app/widget/big_button.dart';
  import 'package:localsend_app/widget/custom_icon_button.dart';
  import 'package:localsend_app/widget/dialogs/add_file_dialog.dart';
-@@ -24,7 +22,6 @@ import 'package:localsend_app/widget/dialogs/send_mode_help_dialog.dart';
+-import 'package:localsend_app/widget/dialogs/send_mode_help_dialog.dart';
  import 'package:localsend_app/widget/file_thumbnail.dart';
  import 'package:localsend_app/widget/list_tile/device_list_tile.dart';
  import 'package:localsend_app/widget/list_tile/device_placeholder_list_tile.dart';
@@ -629,7 +616,24 @@ index 91923ad..c414d47 100644
  import 'package:localsend_app/widget/responsive_builder.dart';
  import 'package:localsend_app/widget/responsive_list_view.dart';
  import 'package:localsend_app/widget/responsive_wrap_view.dart';
-@@ -231,41 +228,6 @@ class SendTab extends StatelessWidget {
+@@ -188,16 +184,6 @@ class SendTab extends StatelessWidget {
+                     child: const Icon(Icons.ads_click),
+                   ),
+                 ),
+-                Tooltip(
+-                  message: t.dialogs.favoriteDialog.title,
+-                  child: CustomIconButton(
+-                    onPressed: () async => await vm.onTapFavorite(context),
+-                    child: const Icon(Icons.favorite),
+-                  ),
+-                ),
+-                _SendModeButton(
+-                  onSelect: (mode) async => vm.onTapSendMode(context, mode),
+-                ),
+               ],
+             ),
+             if (vm.nearbyDevices.isEmpty)
+@@ -231,41 +217,6 @@ class SendTab extends StatelessWidget {
                  ),
                );
              }),
@@ -671,7 +675,7 @@ index 91923ad..c414d47 100644
              const SizedBox(height: 50),
            ],
          );
-@@ -293,14 +255,14 @@ class _CircularPopupButton<T> extends StatelessWidget {
+@@ -293,14 +244,14 @@ class _CircularPopupButton<T> extends StatelessWidget {
    @override
    Widget build(BuildContext context) {
      return TvFocusRing.around(
@@ -689,44 +693,169 @@ index 91923ad..c414d47 100644
              ),
              child: PopupMenuButton(
                offset: const Offset(0, 40),
+@@ -405,117 +356,6 @@ class _RotatingSyncIcon extends StatelessWidget {
+   }
+ }
+ 
+-class _SendModeButton extends StatelessWidget {
+-  final void Function(SendMode mode) onSelect;
+-
+-  const _SendModeButton({required this.onSelect});
+-
+-  @override
+-  Widget build(BuildContext context) {
+-    return _CircularPopupButton<int>(
+-      tooltip: t.sendTab.sendMode,
+-      onSelected: (mode) async {
+-        switch (mode) {
+-          case 0:
+-            onSelect(SendMode.single);
+-            break;
+-          case 1:
+-            onSelect(SendMode.multiple);
+-            break;
+-          case 2:
+-            onSelect(SendMode.link);
+-            break;
+-          case -1:
+-            await showDialog(context: context, builder: (_) => const SendModeHelpDialog());
+-            break;
+-        }
+-      },
+-      itemBuilder: (_) => [
+-        PopupMenuItem(
+-          value: 0,
+-          child: Row(
+-            mainAxisSize: MainAxisSize.min,
+-            children: [
+-              Consumer(
+-                builder: (context, ref) {
+-                  final sendMode = ref.watch(settingsProvider.select((s) => s.sendMode));
+-                  return Visibility(
+-                    visible: sendMode == SendMode.single,
+-                    maintainSize: true,
+-                    maintainAnimation: true,
+-                    maintainState: true,
+-                    child: const Icon(Icons.check_circle),
+-                  );
+-                },
+-              ),
+-              const SizedBox(width: 10),
+-              Text(t.sendTab.sendModes.single),
+-            ],
+-          ),
+-        ),
+-        PopupMenuItem(
+-          value: 1,
+-          child: Row(
+-            mainAxisSize: MainAxisSize.min,
+-            children: [
+-              Consumer(
+-                builder: (context, ref) {
+-                  final sendMode = ref.watch(settingsProvider.select((s) => s.sendMode));
+-                  return Visibility(
+-                    visible: sendMode == SendMode.multiple,
+-                    maintainSize: true,
+-                    maintainAnimation: true,
+-                    maintainState: true,
+-                    child: const Icon(Icons.check_circle),
+-                  );
+-                },
+-              ),
+-              const SizedBox(width: 10),
+-              Text(t.sendTab.sendModes.multiple),
+-            ],
+-          ),
+-        ),
+-        PopupMenuItem(
+-          value: 2,
+-          child: Row(
+-            mainAxisSize: MainAxisSize.min,
+-            children: [
+-              const Visibility(
+-                visible: false,
+-                maintainSize: true,
+-                maintainAnimation: true,
+-                maintainState: true,
+-                child: Icon(Icons.check_circle),
+-              ),
+-              const SizedBox(width: 10),
+-              Text(t.sendTab.sendModes.link),
+-            ],
+-          ),
+-        ),
+-        const PopupMenuDivider(),
+-        PopupMenuItem(
+-          value: -1,
+-          child: Row(
+-            mainAxisSize: MainAxisSize.min,
+-            children: [
+-              const Directionality(
+-                textDirection: TextDirection.ltr,
+-                child: Icon(Icons.help),
+-              ),
+-              const SizedBox(width: 10),
+-              Text(t.sendTab.sendModeHelp),
+-            ],
+-          ),
+-        ),
+-      ],
+-      child: const Padding(
+-        padding: EdgeInsets.all(8),
+-        child: Icon(Icons.settings),
+-      ),
+-    );
+-  }
+-}
+-
+ /// An advanced list tile which shows the progress of the file transfer.
+ class _MultiSendDeviceListTile extends StatelessWidget {
+   final Device device;
 diff --git a/app/lib/pages/tabs/settings_tab.dart b/app/lib/pages/tabs/settings_tab.dart
-index c73cf7c..b4a358c 100644
+index c73cf7c..67cd30b 100644
 --- a/app/lib/pages/tabs/settings_tab.dart
 +++ b/app/lib/pages/tabs/settings_tab.dart
-@@ -2,16 +2,13 @@ import 'package:flutter/foundation.dart';
+@@ -2,39 +2,19 @@ import 'package:flutter/foundation.dart';
  import 'package:flutter/material.dart';
  import 'package:localsend_app/config/theme.dart';
  import 'package:localsend_app/gen/strings.g.dart';
 -import 'package:localsend_app/model/persistence/color_mode.dart';
- import 'package:localsend_app/pages/about/about_page.dart';
+-import 'package:localsend_app/pages/about/about_page.dart';
 -import 'package:localsend_app/pages/changelog_page.dart';
 -import 'package:localsend_app/pages/donation/donation_page.dart';
- import 'package:localsend_app/pages/settings/network_interfaces_page.dart';
+-import 'package:localsend_app/pages/settings/network_interfaces_page.dart';
  import 'package:localsend_app/pages/tabs/settings_tab_controller.dart';
-+import 'package:localsend_app/pages/troubleshoot_page.dart';
- import 'package:localsend_app/provider/network/server/server_provider.dart';
+-import 'package:localsend_app/provider/network/server/server_provider.dart';
  import 'package:localsend_app/provider/settings_provider.dart';
  import 'package:localsend_app/provider/tv_provider.dart';
 -import 'package:localsend_app/provider/version_provider.dart';
  import 'package:localsend_app/util/alias_generator.dart';
- import 'package:localsend_app/util/device_type_ext.dart';
- import 'package:localsend_app/util/i18n.dart';
-@@ -27,14 +24,12 @@ import 'package:localsend_app/widget/dialogs/quick_save_notice.dart';
- import 'package:localsend_app/widget/dialogs/text_field_tv.dart';
+-import 'package:localsend_app/util/device_type_ext.dart';
+-import 'package:localsend_app/util/i18n.dart';
+ import 'package:localsend_app/util/native/device_info_helper.dart';
+ import 'package:localsend_app/util/native/macos_channel.dart';
+ import 'package:localsend_app/util/native/pick_directory_path.dart';
+ import 'package:localsend_app/util/native/platform_check.dart';
+-import 'package:localsend_app/widget/custom_dropdown_button.dart';
+-import 'package:localsend_app/widget/dialogs/encryption_disabled_notice.dart';
+-import 'package:localsend_app/widget/dialogs/pin_dialog.dart';
+-import 'package:localsend_app/widget/dialogs/quick_save_from_favorites_notice.dart';
+ import 'package:localsend_app/widget/dialogs/quick_save_notice.dart';
+-import 'package:localsend_app/widget/dialogs/text_field_tv.dart';
  import 'package:localsend_app/widget/dialogs/text_field_with_actions.dart';
- import 'package:localsend_app/widget/labeled_checkbox.dart';
+-import 'package:localsend_app/widget/labeled_checkbox.dart';
 -import 'package:localsend_app/widget/local_send_logo.dart';
  import 'package:localsend_app/widget/responsive_list_view.dart';
  import 'package:localsend_app/widget/tv_focus_ring.dart';
- import 'package:localsend_isolates/constants.dart';
- import 'package:localsend_isolates/model/device.dart';
+-import 'package:localsend_isolates/constants.dart';
+-import 'package:localsend_isolates/model/device.dart';
  import 'package:refena_flutter/refena_flutter.dart';
- import 'package:routerino/routerino.dart';
+-import 'package:routerino/routerino.dart';
 -import 'package:url_launcher/url_launcher.dart';
  
  class SettingsTab extends StatelessWidget {
    const SettingsTab();
-@@ -56,34 +51,6 @@ class SettingsTab extends StatelessWidget {
+@@ -56,62 +36,7 @@ class SettingsTab extends StatelessWidget {
              _SettingsSection(
                title: t.settingsTab.general.title,
                children: [
@@ -758,31 +887,313 @@ index c73cf7c..b4a358c 100644
 -                    onChanged: (colorMode) => vm.onChangeColorMode(context, colorMode),
 -                  ),
 -                ),
-                 _ButtonEntry(
-                   label: t.settingsTab.general.language,
-                   buttonLabel: vm.settings.locale?.getLocaleName() ?? t.settingsTab.general.languageOptions.system,
-@@ -518,7 +485,7 @@ class SettingsTab extends StatelessWidget {
-                     padding: const EdgeInsets.only(bottom: 15),
-                     child: Text(
-                       t.settingsTab.network.portWarning(defaultPort: defaultPort),
--                      style: const TextStyle(color: Colors.grey),
-+                      style: const TextStyle(color: Color(0xff7b88a1)),
+-                _ButtonEntry(
+-                  label: t.settingsTab.general.language,
+-                  buttonLabel: vm.settings.locale?.getLocaleName() ?? t.settingsTab.general.languageOptions.system,
+-                  onTap: () => vm.onTapLanguage(context),
+-                ),
+                 if (checkPlatformIsDesktop()) ...[
+-                  _BooleanEntry(
+-                    label: t.settingsTab.general.alwaysOnTop,
+-                    value: checkPlatformIsNotWaylandDesktop() && vm.settings.alwaysOnTop,
+-                    description: checkPlatformIsNotWaylandDesktop() ? null : t.settingsTab.general.alwaysOnTopUnavailable,
+-                    onChanged: checkPlatformIsNotWaylandDesktop()
+-                        ? (b) async {
+-                            await ref.notifier(settingsProvider).setAlwaysOnTop(b);
+-                          }
+-                        : null,
+-                  ),
+-
+-                  /// Wayland does window position handling, so there's no need for it. See [https://github.com/localsend/localsend/issues/544]
+-                  if (vm.advanced && checkPlatformIsNotWaylandDesktop())
+-                    _BooleanEntry(
+-                      label: defaultTargetPlatform == TargetPlatform.windows
+-                          ? t.settingsTab.general.saveWindowPlacementWindows
+-                          : t.settingsTab.general.saveWindowPlacement,
+-                      value: vm.settings.saveWindowPlacement,
+-                      onChanged: (b) async {
+-                        await ref.notifier(settingsProvider).setSaveWindowPlacement(b);
+-                      },
+-                    ),
+                   if (checkPlatformHasTray()) ...[
+                     _BooleanEntry(
+                       label: t.settingsTab.general.minimizeToTray,
+@@ -142,29 +67,7 @@ class SettingsTab extends StatelessWidget {
+                       ),
                      ),
-                   ),
-                 ),
-@@ -531,7 +498,7 @@ class SettingsTab extends StatelessWidget {
-                     padding: const EdgeInsets.only(bottom: 15),
-                     child: Text(
-                       t.settingsTab.network.multicastGroupWarning(defaultMulticast: defaultMulticastGroup),
--                      style: const TextStyle(color: Colors.grey),
-+                      style: const TextStyle(color: Color(0xff7b88a1)),
-                     ),
-                   ),
-                 ),
-@@ -549,33 +516,12 @@ class SettingsTab extends StatelessWidget {
+                   ],
+-                  if (vm.advanced && checkPlatform([TargetPlatform.windows])) ...[
+-                    _BooleanEntry(
+-                      label: t.settingsTab.general.showInContextMenu,
+-                      value: vm.showInContextMenu,
+-                      onChanged: (_) => vm.onToggleShowInContextMenu(context),
+-                    ),
+-                  ],
+-                  if (vm.advanced && checkPlatform([TargetPlatform.linux])) ...[
+-                    _BooleanEntry(
+-                      label: t.settingsTab.general.softwareRendering,
+-                      description: t.settingsTab.general.softwareRenderingDescription,
+-                      value: vm.softwareRendering,
+-                      onChanged: (_) => vm.onToggleSoftwareRendering(context),
+-                    ),
+-                  ],
+                 ],
+-                _BooleanEntry(
+-                  label: t.settingsTab.general.animations,
+-                  value: vm.settings.enableAnimations,
+-                  onChanged: (b) async {
+-                    await ref.notifier(settingsProvider).setEnableAnimations(b);
+-                  },
+-                ),
+               ],
+             ),
+             _SettingsSection(
+@@ -184,47 +87,6 @@ class SettingsTab extends StatelessWidget {
+                     }
                    },
                  ),
-                 _ButtonEntry(
+-                _BooleanEntry(
+-                  label: t.settingsTab.receive.quickSaveFromFavorites,
+-                  value: vm.settings.quickSaveFromFavorites,
+-                  onChanged: (b) async {
+-                    final old = vm.settings.quickSaveFromFavorites;
+-                    await ref.notifier(settingsProvider).setQuickSaveFromFavorites(b);
+-                    if (b) {
+-                      await ref.notifier(settingsProvider).setQuickSave(false);
+-                    }
+-                    if (!old && b && context.mounted) {
+-                      await QuickSaveFromFavoritesNotice.open(context);
+-                    }
+-                  },
+-                ),
+-                _BooleanEntry(
+-                  label: t.settingsTab.receive.requirePin,
+-                  value: vm.settings.receivePin != null,
+-                  onChanged: (b) async {
+-                    final currentPIN = vm.settings.receivePin;
+-                    if (currentPIN != null) {
+-                      await ref.notifier(settingsProvider).setReceivePin(null);
+-                    } else {
+-                      final String? newPin = await showDialog<String>(
+-                        context: context,
+-                        builder: (_) => const PinDialog(
+-                          obscureText: false,
+-                          generateRandom: false,
+-                        ),
+-                      );
+-
+-                      if (newPin != null && newPin.isNotEmpty) {
+-                        await ref.notifier(settingsProvider).setReceivePin(newPin);
+-                      }
+-                    }
+-
+-                    // The pin is enforced by the Rust server, so it needs a restart.
+-                    if (ref.read(serverProvider) != null) {
+-                      await ref.notifier(serverProvider).restartServerFromSettings();
+-                    }
+-                  },
+-                ),
+                 if (checkPlatformWithFileSystem())
+                   _SettingsEntry(
+                     label: t.settingsTab.receive.destination,
+@@ -257,63 +119,8 @@ class SettingsTab extends StatelessWidget {
+                       ),
+                     ),
+                   ),
+-                if (checkPlatformWithGallery())
+-                  _BooleanEntry(
+-                    label: t.settingsTab.receive.saveToGallery,
+-                    value: vm.settings.saveToGallery,
+-                    onChanged: (b) async {
+-                      await ref.notifier(settingsProvider).setSaveToGallery(b);
+-                    },
+-                  ),
+-                _BooleanEntry(
+-                  label: t.settingsTab.receive.autoFinish,
+-                  value: vm.settings.autoFinish,
+-                  onChanged: (b) async {
+-                    await ref.notifier(settingsProvider).setAutoFinish(b);
+-                  },
+-                ),
+-                _BooleanEntry(
+-                  label: t.settingsTab.receive.saveToHistory,
+-                  value: vm.settings.saveToHistory,
+-                  onChanged: (b) async {
+-                    await ref.notifier(settingsProvider).setSaveToHistory(b);
+-                  },
+-                ),
+-                if (vm.advanced)
+-                  _BooleanEntry(
+-                    label: t.settingsTab.receive.verifyChecksums,
+-                    value: vm.settings.verifyChecksums,
+-                    onChanged: (b) async {
+-                      await ref.notifier(settingsProvider).setVerifyChecksums(b);
+-
+-                      // The checksums are verified by the Rust server, so it needs a restart.
+-                      if (ref.read(serverProvider) != null) {
+-                        await ref.notifier(serverProvider).restartServerFromSettings();
+-                      }
+-                    },
+-                  ),
+               ],
+             ),
+-            if (vm.advanced)
+-              _SettingsSection(
+-                title: t.settingsTab.send.title,
+-                children: [
+-                  _BooleanEntry(
+-                    label: t.settingsTab.send.shareViaLinkAutoAccept,
+-                    value: vm.settings.shareViaLinkAutoAccept,
+-                    onChanged: (b) async {
+-                      await ref.notifier(settingsProvider).setShareViaLinkAutoAccept(b);
+-                    },
+-                  ),
+-                  _BooleanEntry(
+-                    label: t.settingsTab.send.createChecksums,
+-                    value: vm.settings.createChecksums,
+-                    onChanged: (b) async {
+-                      await ref.notifier(settingsProvider).setCreateChecksums(b);
+-                    },
+-                  ),
+-                ],
+-              ),
+             _SettingsSection(
+               title: t.settingsTab.network.title,
+               children: [
+@@ -419,209 +226,8 @@ class SettingsTab extends StatelessWidget {
+                     ],
+                   ),
+                 ),
+-                if (vm.advanced)
+-                  _SettingsEntry(
+-                    label: t.settingsTab.network.deviceType,
+-                    child: CustomDropdownButton<DeviceType>(
+-                      value: vm.deviceInfo.deviceType,
+-                      items: DeviceType.values.map((type) {
+-                        return DropdownMenuItem(
+-                          value: type,
+-                          alignment: Alignment.center,
+-                          child: Icon(type.icon),
+-                        );
+-                      }).toList(),
+-                      onChanged: (type) async {
+-                        await ref.notifier(settingsProvider).setDeviceType(type);
+-                      },
+-                    ),
+-                  ),
+-                if (vm.advanced)
+-                  _SettingsEntry(
+-                    label: t.settingsTab.network.deviceModel,
+-                    child: TextFieldTv(
+-                      name: t.settingsTab.network.deviceModel,
+-                      controller: vm.deviceModelController,
+-                      onChanged: (s) async {
+-                        await ref.notifier(settingsProvider).setDeviceModel(s);
+-                      },
+-                    ),
+-                  ),
+-                if (vm.advanced)
+-                  _SettingsEntry(
+-                    label: t.settingsTab.network.port,
+-                    child: TextFieldTv(
+-                      name: t.settingsTab.network.port,
+-                      controller: vm.portController,
+-                      onChanged: (s) async {
+-                        final port = int.tryParse(s);
+-                        if (port != null) {
+-                          await ref.notifier(settingsProvider).setPort(port);
+-                        }
+-                      },
+-                    ),
+-                  ),
+-                if (vm.advanced)
+-                  _ButtonEntry(
+-                    label: t.settingsTab.network.network,
+-                    buttonLabel: switch (vm.settings.networkWhitelist != null || vm.settings.networkBlacklist != null) {
+-                      true => t.settingsTab.network.networkOptions.filtered,
+-                      false => t.settingsTab.network.networkOptions.all,
+-                    },
+-                    onTap: () async {
+-                      await context.push(() => const NetworkInterfacesPage());
+-                    },
+-                  ),
+-                if (vm.advanced)
+-                  _SettingsEntry(
+-                    label: t.settingsTab.network.discoveryTimeout,
+-                    child: TextFieldTv(
+-                      name: t.settingsTab.network.discoveryTimeout,
+-                      controller: vm.timeoutController,
+-                      onChanged: (s) async {
+-                        final timeout = int.tryParse(s);
+-                        if (timeout != null) {
+-                          await ref.notifier(settingsProvider).setDiscoveryTimeout(timeout);
+-                        }
+-                      },
+-                    ),
+-                  ),
+-                if (vm.advanced)
+-                  _BooleanEntry(
+-                    label: t.settingsTab.network.encryption,
+-                    value: vm.settings.https,
+-                    onChanged: (b) async {
+-                      final old = vm.settings.https;
+-                      await ref.notifier(settingsProvider).setHttps(b);
+-                      if (old && !b && context.mounted) {
+-                        await EncryptionDisabledNotice.open(context);
+-                      }
+-                    },
+-                  ),
+-                if (vm.advanced)
+-                  _SettingsEntry(
+-                    label: t.settingsTab.network.multicastGroup,
+-                    child: TextFieldTv(
+-                      name: t.settingsTab.network.multicastGroup,
+-                      controller: vm.multicastController,
+-                      onChanged: (s) async {
+-                        await ref.notifier(settingsProvider).setMulticastGroup(s);
+-                      },
+-                    ),
+-                  ),
+-                AnimatedCrossFade(
+-                  crossFadeState: vm.settings.port != defaultPort ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+-                  duration: const Duration(milliseconds: 200),
+-                  alignment: Alignment.topLeft,
+-                  firstChild: Container(),
+-                  secondChild: Padding(
+-                    padding: const EdgeInsets.only(bottom: 15),
+-                    child: Text(
+-                      t.settingsTab.network.portWarning(defaultPort: defaultPort),
+-                      style: const TextStyle(color: Colors.grey),
+-                    ),
+-                  ),
+-                ),
+-                AnimatedCrossFade(
+-                  crossFadeState: vm.settings.multicastGroup != defaultMulticastGroup ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+-                  duration: const Duration(milliseconds: 200),
+-                  alignment: Alignment.topLeft,
+-                  firstChild: Container(),
+-                  secondChild: Padding(
+-                    padding: const EdgeInsets.only(bottom: 15),
+-                    child: Text(
+-                      t.settingsTab.network.multicastGroupWarning(defaultMulticast: defaultMulticastGroup),
+-                      style: const TextStyle(color: Colors.grey),
+-                    ),
+-                  ),
+-                ),
+               ],
+             ),
+-            _SettingsSection(
+-              title: t.settingsTab.other.title,
+-              padding: const EdgeInsets.only(bottom: 0),
+-              children: [
+-                _ButtonEntry(
+-                  label: t.aboutPage.title,
+-                  buttonLabel: t.general.open,
+-                  onTap: () async {
+-                    await context.push(() => const AboutPage());
+-                  },
+-                ),
+-                _ButtonEntry(
 -                  label: t.settingsTab.other.support,
 -                  buttonLabel: t.settingsTab.other.donate,
 -                  onTap: () async {
@@ -791,16 +1202,14 @@ index c73cf7c..b4a358c 100644
 -                ),
 -                _ButtonEntry(
 -                  label: t.settingsTab.other.privacyPolicy,
-+                  label: t.troubleshootPage.title,
-                   buttonLabel: t.general.open,
-                   onTap: () async {
+-                  buttonLabel: t.general.open,
+-                  onTap: () async {
 -                    await launchUrl(
 -                      Uri.parse('https://localsend.org/privacy'),
 -                      mode: LaunchMode.externalApplication,
 -                    );
-+                    await context.push(() => const TroubleshootPage());
-                   },
-                 ),
+-                  },
+-                ),
 -                if (checkPlatform([TargetPlatform.iOS, TargetPlatform.macOS]))
 -                  _ButtonEntry(
 -                    label: t.settingsTab.other.termsOfUse,
@@ -812,13 +1221,23 @@ index c73cf7c..b4a358c 100644
 -                      );
 -                    },
 -                  ),
-               ],
-             ),
-             Row(
-@@ -593,35 +539,6 @@ class SettingsTab extends StatelessWidget {
-                 const SizedBox(width: 10),
-               ],
-             ),
+-              ],
+-            ),
+-            Row(
+-              mainAxisAlignment: MainAxisAlignment.end,
+-              children: [
+-                LabeledCheckbox(
+-                  label: t.settingsTab.advancedSettings,
+-                  value: vm.advanced,
+-                  labelFirst: true,
+-                  onChanged: (b) async {
+-                    vm.onTapAdvanced(b == true);
+-                    await ref.notifier(settingsProvider).setAdvancedSettingsEnabled(b == true);
+-                  },
+-                ),
+-                const SizedBox(width: 10),
+-              ],
+-            ),
 -            const SizedBox(height: 20),
 -            const LocalSendLogo(withText: true),
 -            const SizedBox(height: 5),
@@ -851,7 +1270,7 @@ index c73cf7c..b4a358c 100644
            ],
          );
        },
-@@ -684,13 +601,14 @@ class _BooleanEntry extends StatelessWidget {
+@@ -684,13 +290,14 @@ class _BooleanEntry extends StatelessWidget {
    Widget build(BuildContext context) {
      final theme = Theme.of(context);
      final borderRadius = theme.inputDecorationTheme.borderRadius;
@@ -873,7 +1292,7 @@ index c73cf7c..b4a358c 100644
      );
  
      if (!context.watch(tvProvider)) {
-@@ -807,28 +725,3 @@ class _SettingsSection extends StatelessWidget {
+@@ -807,28 +414,3 @@ class _SettingsSection extends StatelessWidget {
      );
    }
  }

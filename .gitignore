@@ -19,8 +19,5 @@ wifi.bat
 /config/prism/instances/*/minecraft/*
 !/config/prism/instances/*/minecraft/options.txt
 !/config/prism/instances/*/minecraft/config/
-!/config/prism/instances/*/minecraft/mods/
-/config/prism/instances/*/minecraft/mods/*
-!/config/prism/instances/*/minecraft/mods/.index/
 /config/prism/**/litematica.json
 /config/prism/**/sodium-fingerprint.json

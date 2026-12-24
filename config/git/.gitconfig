@@ -1,5 +1,5 @@
 [user]
-	email = hcg-leo@noreply.forgejo.hcg-leo.duckdns.org
+	email = aran20111118@gmail.com
 	name = hcg-leo
 [credential "https://forgejo.hcg-leo.duckdns.org"]
 	provider = generic
@@ -8,3 +8,23 @@
 [hook "no-force-push"]
 	event = pre-push
 	command = "f() { while read -r src new dst old; do case $old$new in *0000000000000000000000000000000000000000*) continue;; esac; git merge-base --is-ancestor $old $new || { echo \"force push to $dst blocked, make a new commit instead\" >&2; exit 1; }; done; }; f"
+[init]
+	defaultBranch = main
+[fetch]
+	prune = true
+[pull]
+	ff = only
+[push]
+	autoSetupRemote = true
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
+[diff]
+	algorithm = histogram
+	colorMoved = zebra
+[branch]
+	sort = -committerdate
+[core]
+	editor = zed --wait
+	untrackedCache = true
