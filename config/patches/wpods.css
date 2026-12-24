@@ -1,0 +1,14 @@
+:root, [data-theme=light], [data-theme=dark] {
+  --bg-window: #2e3440; --surface-card: #2e3440; --surface-card-hover: #3b4252; --surface-card-pressed: #434c5e; --surface-flyout: #2e3440;
+  --fill-control: #3b4252; --fill-control-hover: #434c5e; --fill-control-pressed: #4c566a; --fill-subtle-hover: #3b4252; --fill-subtle-pressed: #434c5e;
+  --fill-sunken: #2e3440; --fill-segment: #434c5e; --switch-off: #3b4252; --switch-thumb: #d8dee9;
+  --separator: #3b4252; --border-subtle: #3b4252; --border-strong: #4c566a;
+  --text-primary: #eceff4; --text-secondary: #d8dee9; --text-tertiary: #7b88a1; --text-disabled: #7b88a1;
+  --accent: #88c0d0; --accent-hover: #88c0d0; --accent-pressed: #81a1c1; --accent-disabled: #434c5e; --on-accent: #2e3440; --accent-text: #88c0d0; --focus-ring: #88c0d0;
+  --success: #a3be8c; --success-text: #a3be8c; --warning: #ebcb8b; --warning-text: #ebcb8b; --warning-subtle: #3b4252;
+  --danger: #bf616a; --danger-text: #bf616a; --on-danger: #eceff4; --close-hover: #bf616a; --live: #d08770; --live-text: #d08770; --live-subtle: #3b4252;
+  --ring-track: #3b4252; --shadow-card: none; --shadow-segment: none; --shadow-thumb: none; --shadow-flyout: none;
+  --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --radius-xl: 0; --radius-pill: 0;
+  --font-text: "Geist Mono"; --font-display: "Geist Mono"; --font-small: "Geist Mono";
+}
+*, *::before, *::after { border-radius: 0 !important; }

@@ -1,0 +1,72 @@
+@define-color window_bg_color #2e3440;
+@define-color window_fg_color #d8dee9;
+@define-color view_bg_color #2e3440;
+@define-color view_fg_color #d8dee9;
+@define-color headerbar_bg_color #2e3440;
+@define-color headerbar_fg_color #d8dee9;
+@define-color headerbar_border_color #3b4252;
+@define-color headerbar_backdrop_color #2e3440;
+@define-color headerbar_shade_color #3b4252;
+@define-color sidebar_bg_color #2e3440;
+@define-color sidebar_fg_color #d8dee9;
+@define-color sidebar_backdrop_color #2e3440;
+@define-color sidebar_border_color #3b4252;
+@define-color card_bg_color #3b4252;
+@define-color card_fg_color #d8dee9;
+@define-color popover_bg_color #2e3440;
+@define-color popover_fg_color #d8dee9;
+@define-color dialog_bg_color #2e3440;
+@define-color dialog_fg_color #d8dee9;
+@define-color accent_color #88c0d0;
+@define-color accent_bg_color #4c566a;
+@define-color accent_fg_color #eceff4;
+@define-color destructive_color #bf616a;
+@define-color destructive_bg_color #bf616a;
+@define-color destructive_fg_color #eceff4;
+@define-color borders #4c566a;
+
+:root {
+  --window-bg-color: #2e3440;
+  --window-fg-color: #d8dee9;
+  --view-bg-color: #2e3440;
+  --view-fg-color: #d8dee9;
+  --headerbar-bg-color: #2e3440;
+  --headerbar-fg-color: #d8dee9;
+  --headerbar-border-color: #3b4252;
+  --headerbar-backdrop-color: #2e3440;
+  --headerbar-shade-color: #3b4252;
+  --headerbar-darker-shade-color: #3b4252;
+  --sidebar-bg-color: #2e3440;
+  --sidebar-fg-color: #d8dee9;
+  --sidebar-backdrop-color: #2e3440;
+  --sidebar-border-color: #3b4252;
+  --card-bg-color: #3b4252;
+  --card-fg-color: #d8dee9;
+  --popover-bg-color: #2e3440;
+  --popover-fg-color: #d8dee9;
+  --dialog-bg-color: #2e3440;
+  --dialog-fg-color: #d8dee9;
+  --accent-color: #88c0d0;
+  --accent-bg-color: #4c566a;
+  --accent-fg-color: #eceff4;
+  --destructive-color: #bf616a;
+  --destructive-bg-color: #bf616a;
+  --window-radius: 0px;
+}
+
+* {
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  transition: none;
+  font-family: "Geist Mono";
+}
+
+window.csd,
+popover > contents {
+  border: 1px solid #4c566a;
+}
+
+windowcontrols > button > image {
+  background: none;
+}

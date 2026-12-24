@@ -3,12 +3,15 @@
   { "name": "powershell", "from": "powershell", "to": "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\LocalState", "skip": ["*.ps1"] },
   { "name": "powershell", "from": "powershell", "to": "%DOCUMENTS%\\WindowsPowerShell", "skip": ["*.json"] },
   { "name": "zed", "from": "zed", "to": "%APPDATA%\\Zed" },
-  { "name": "discord", "from": "discord", "to": "%APPDATA%\\RustCord\\RustCord\\config", "skip": ["minimal.patch", ".gitattributes"], "expand": ["rencord.json"] },
+  { "name": "discord", "from": "discord", "to": "%APPDATA%\\RustCord\\RustCord\\config", "expand": ["rencord.json"] },
   { "name": "altsnap", "from": "altsnap", "to": "%APPDATA%\\AltSnap" },
   { "name": "ahk", "from": "ahk", "to": "%LOCALAPPDATA%\\Programs\\AutoHotkey" },
   { "name": "mpv", "from": "mpv", "to": "%APPDATA%\\mpv" },
   { "name": "rtk", "from": "rtk", "to": "%APPDATA%\\rtk" },
-  { "name": "wpods", "from": "wpods", "to": "%LOCALAPPDATA%\\WPods", "skip": ["*.exe"] },
-  { "name": "localsend", "from": "localsend", "to": "%APPDATA%\\LocalSend" },
-  { "name": "prism", "from": "prism", "to": "%APPDATA%\\PrismLauncher", "skip": ["*\\saves\\*"] }
+  { "name": "rnote", "from": "gtk", "to": "%LOCALAPPDATA%\\gtk-4.0" },
+  { "name": "wpods", "from": "private\\wpods", "to": "%LOCALAPPDATA%\\WPods", "merge": ["*"] },
+  { "name": "wpods", "from": "wpods", "to": "%LOCALAPPDATA%\\WPods", "skip": ["*.exe"], "merge": ["*"] },
+  { "name": "localsend", "from": "private\\localsend", "to": "%APPDATA%\\LocalSend", "merge": ["*"] },
+  { "name": "localsend", "from": "localsend", "to": "%APPDATA%\\LocalSend", "merge": ["*"] },
+  { "name": "prism", "from": "prism", "to": "%APPDATA%\\PrismLauncher", "skip": ["*\\saves\\*"], "merge": ["*.cfg"] }
 ]

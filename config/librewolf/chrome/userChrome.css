@@ -134,10 +134,32 @@ menu[_moz-menuactive] {
 #alltabs-button,
 #firefox-view-button,
 #tracking-protection-icon-container,
-#star-button-box,
 #reader-mode-button,
+#translations-button,
+#taskbar-tabs-button,
 #library-button,
 #fxa-toolbar-menu-button,
-.titlebar-spacer {
+.titlebar-spacer,
+#PlacesToolbarItems .toolbarbutton-text,
+#PlacesChevron,
+.tools-and-extensions,
+.bottom-actions {
   display: none !important;
+}
+
+sidebar-main {
+  min-width: 50px !important;
+}
+
+#PersonalToolbar {
+  padding: 2px 6px !important;
+}
+
+#PlacesToolbarItems .bookmark-item {
+  padding: 4px 6px !important;
+  margin: 0 !important;
+}
+
+#PlacesToolbarItems .toolbarbutton-icon {
+  margin: 0 !important;
 }

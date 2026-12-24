@@ -1,55 +1,76 @@
 $env:DOCUMENTS = [Environment]::GetFolderPath('MyDocuments', 'DoNotVerify')
 $places = 'LOCALAPPDATA', 'APPDATA', 'DOCUMENTS', 'USERPROFILE'
 
-function Get-Configs($names) {
-    $all = Read-Json (Join-Path $config 'files.json')
-    if (-not $names) { return $all }
-    foreach ($name in $names) {
-        $found = $all | Where-Object { $_.name -eq $name }
-        if (-not $found) { throw "no config called $name, there is $($all.name -join ', ')" }
-        $found
-    }
-}
-
-function Get-Tree($folder, $under = '') {
-    foreach ($entry in Get-ChildItem -LiteralPath $folder -Force) {
-        $path = $(if ($under) { "$under\$($entry.Name)" } else { $entry.Name })
-        if ($entry.PSIsContainer) { Get-Tree $entry.FullName $path }
-        else { [pscustomobject]@{ Path = $path; Full = $entry.FullName } }
-    }
+function Test-Match($path, $patterns) {
+    [bool]($patterns | Where-Object { $path -like $_ })
 }
 
 function Get-ConfigFiles($item) {
     $from = Join-Path $config $item.from
     if (-not (Test-Path -LiteralPath $from)) { return }
     $to = [Environment]::ExpandEnvironmentVariables($item.to)
-    foreach ($entry in Get-Tree $from) {
-        $skipped = $item.skip | Where-Object { $entry.Path -like $_ }
-        if ($skipped) { continue }
+    foreach ($file in Get-ChildItem -LiteralPath $from -Recurse -File -Force) {
+        $path = $file.FullName.Substring($from.Length + 1)
+        if (Test-Match $path $item.skip) { continue }
         [pscustomobject]@{
-            Path   = $entry.Path
-            Repo   = $entry.Full
-            Live   = Join-Path $to $entry.Path
-            Expand = [bool]($item.expand -contains $entry.Path)
+            Path   = $path
+            Repo   = $file.FullName
+            Live   = Join-Path $to $path
+            Expand = Test-Match $path $item.expand
+            Merge  = Test-Match $path $item.merge
         }
     }
 }
 
-function Read-Config($file, [switch]$FromRepo) {
-    $path = if ($FromRepo) { $file.Repo } else { $file.Live }
-    $text = [IO.File]::ReadAllText($path)
+function Join-Json($old, $new, [switch]$Known) {
+    foreach ($p in $new.PSObject.Properties) {
+        $now = $old.PSObject.Properties[$p.Name]
+        if ($now -and $now.Value -is [Management.Automation.PSCustomObject] -and $p.Value -is [Management.Automation.PSCustomObject]) {
+            Join-Json $now.Value $p.Value -Known:$Known
+        } elseif ($now) {
+            $now.Value = $p.Value
+        } elseif (-not $Known) {
+            $old | Add-Member NoteProperty $p.Name $p.Value
+        }
+    }
+}
+
+function Join-Text($old, $new, $path, [switch]$Known) {
+    if ($path -like '*.json') {
+        $all = $old | ConvertFrom-Json
+        Join-Json $all ($new | ConvertFrom-Json) -Known:$Known
+        return $all | ConvertTo-Json -Depth 50
+    }
+    $lines = [Collections.Generic.List[string]]($old.TrimEnd() -split '\r?\n')
+    foreach ($line in $new.TrimEnd() -split '\r?\n') {
+        if ($line -notmatch '^([^=\[]+)=') { continue }
+        $key = $matches[1]
+        $at = $lines.FindIndex([Predicate[string]] { param($l) $l.StartsWith("$key=") })
+        if ($at -ge 0) { $lines[$at] = $line } elseif (-not $Known) { $lines.Add($line) }
+    }
+    ($lines -join "`n") + "`n"
+}
+
+function Convert-Places($text, [switch]$Back) {
     foreach ($place in $places) {
         $real = [Environment]::GetEnvironmentVariable($place).Replace('\', '\\')
-        $text = if ($FromRepo) { $text.Replace("%$place%", $real) } else { $text.Replace($real, "%$place%") }
+        $text = if ($Back) { $text.Replace($real, "%$place%") } else { $text.Replace("%$place%", $real) }
     }
-    [Text.Encoding]::UTF8.GetBytes($text)
+    $text
+}
+
+function Get-Wanted($file) {
+    $text = [IO.File]::ReadAllText($file.Repo)
+    if ($file.Expand) { $text = Convert-Places $text }
+    if (-not $file.Merge -or -not (Test-Path -LiteralPath $file.Live)) { return $text }
+    $live = [IO.File]::ReadAllText($file.Live)
+    $joined = Join-Text $live $text $file.Path
+    if ($joined -ceq (Join-Text $live $live $file.Path)) { $live } else { $joined }
 }
 
 function Test-Same($file) {
     if (-not (Test-Path -LiteralPath $file.Live)) { return $false }
-    if ($file.Expand) {
-        return [Convert]::ToBase64String((Read-Config $file -FromRepo)) -eq [Convert]::ToBase64String([IO.File]::ReadAllBytes($file.Live))
-    }
+    if ($file.Expand -or $file.Merge) { return [IO.File]::ReadAllText($file.Live) -ceq (Get-Wanted $file) }
     (Get-FileHash -LiteralPath $file.Repo).Hash -eq (Get-FileHash -LiteralPath $file.Live).Hash
 }
 
@@ -58,15 +79,16 @@ function Copy-Config($item) {
     $stamp = Get-Date -Format 'yyyy-MM-dd-HHmmss'
     foreach ($file in Get-ConfigFiles $item) {
         if (Test-Same $file) { continue }
+        $changed++
+        if ($Plan) { continue }
         if (Test-Path -LiteralPath $file.Live) {
             $keep = Join-Path $state "backup\$stamp\$($item.name)\$($file.Path)"
             [void](New-Folder (Split-Path $keep))
             Copy-Item -LiteralPath $file.Live $keep -Force
         }
         [void](New-Folder (Split-Path $file.Live))
-        if ($file.Expand) { [IO.File]::WriteAllBytes($file.Live, (Read-Config $file -FromRepo)) }
+        if ($file.Expand -or $file.Merge) { [IO.File]::WriteAllText($file.Live, (Get-Wanted $file)) }
         else { Copy-Item -LiteralPath $file.Repo $file.Live -Force; Unblock-File -LiteralPath $file.Live }
-        $changed++
     }
     if ($changed) { "$changed files" } else { 'up to date' }
 }
@@ -75,9 +97,12 @@ function Save-Config($item) {
     $changed = 0
     foreach ($file in Get-ConfigFiles $item) {
         if (-not (Test-Path -LiteralPath $file.Live) -or (Test-Same $file)) { continue }
-        if ($file.Expand) { [IO.File]::WriteAllBytes($file.Repo, (Read-Config $file)) }
-        else { Copy-Item -LiteralPath $file.Live $file.Repo -Force }
         $changed++
+        if (-not $file.Expand -and -not $file.Merge) { Copy-Item -LiteralPath $file.Live $file.Repo -Force; continue }
+        $text = [IO.File]::ReadAllText($file.Live)
+        if ($file.Merge) { $text = Join-Text ([IO.File]::ReadAllText($file.Repo)) $text $file.Path -Known }
+        if ($file.Expand) { $text = Convert-Places $text -Back }
+        [IO.File]::WriteAllText($file.Repo, $text)
     }
     if ($changed) { "$changed files" } else { 'no changes' }
 }
@@ -86,52 +111,121 @@ function Sync-Saves {
     $world = 'instances\26.1.2\minecraft\saves\main'
     $live = Join-Path $env:APPDATA "PrismLauncher\$world"
     $repo = Join-Path $config "prism\$world"
-    if (-not (Test-Path -LiteralPath $live) -and (Test-Path -LiteralPath $repo)) {
-        Run "$env:SystemRoot\System32\robocopy.exe" @($repo, $live, '/E', '/NJH', '/NJS', '/NFL', '/NDL') -ok (0..7) -log 'saves'
-        return 'copied'
-    }
-    if ((Test-Path -LiteralPath $live) -and -not (Test-Path -LiteralPath $repo)) {
-        [void](New-Folder (Split-Path $repo))
-        [void](New-Item -ItemType Junction -Path $repo -Target $live)
-        return 'linked into the repo'
-    }
-    'left alone'
+    if ((Test-Path -LiteralPath $live) -or -not (Test-Path -LiteralPath $repo)) { return 'left alone' }
+    Run "$env:SystemRoot\System32\robocopy.exe" @($repo, $live, '/E', '/NJH', '/NJS', '/NFL', '/NDL') -ok (0..7) -log 'saves'
+    'copied'
 }
 
 function Set-Startup {
     $folder = [Environment]::GetFolderPath('Startup', 'Create')
-    foreach ($old in 'AltSnap.exe - Shortcut.lnk', 'wm.ahk - Shortcut.lnk') {
-        $path = Join-Path $folder $old
-        if (Test-Path -LiteralPath $path) { Move-Item -LiteralPath $path (New-Folder (Join-Path $state 'backup\startup')) -Force }
-    }
     New-Shortcut (Join-Path $folder 'AltSnap.lnk') (Join-Path $env:APPDATA 'AltSnap\AltSnap.exe')
     $ahk = Join-Path $programs 'AutoHotkey'
     New-Shortcut (Join-Path $folder 'wm.lnk') (Join-Path $ahk 'AutoHotkey64.exe') '"wm.ahk"' $ahk
     'altsnap and wm'
 }
 
-function Invoke-Config($names) {
-    Write-Title 'config'
-    $browsers = @('helium', 'librewolf' | Where-Object { -not $names -or $names -contains $_ })
-    $configs = @($names | Where-Object { $_ -and $_ -notin 'helium', 'librewolf' })
-    foreach ($item in $(if ($configs -or -not $names) { Get-Configs $configs })) {
-        if ($Plan) {
-            $files = @(Get-ConfigFiles $item)
-            $new = @($files | Where-Object { -not (Test-Same $_) }).Count
-            Step $item.name "$new of $($files.Count) files to $($item.to)" { }
-        } else {
-            Step $item.name $item.to { Copy-Config $item }
+function Set-Policy($key, $extensions) {
+    if (-not (Test-Path $key)) { [void](New-Item $key -Force) }
+    Set-ItemProperty $key ExtensionSettings ($extensions | ConvertTo-Json -Depth 5 -Compress)
+}
+
+function Get-Extensions($browser) {
+    (Read-Json (Join-Path $config 'extensions.json')).$browser.PSObject.Properties
+}
+
+function Get-Bookmarks {
+    $html = [IO.File]::ReadAllText((Join-Path $config 'helium\bookmarks.html'))
+    $id = 3
+    $links = foreach ($link in [regex]::Matches($html, '<A HREF="([^"]+)"[^>]*>([^<]*)</A>')) {
+        $id++
+        @{ id = "$id"; type = 'url'; name = [Net.WebUtility]::HtmlDecode($link.Groups[2].Value); url = [Net.WebUtility]::HtmlDecode($link.Groups[1].Value) }
+    }
+    $folder = { param($number, $name, $children) @{ id = "$number"; type = 'folder'; name = $name; children = @($children) } }
+    @{
+        version = 1
+        roots   = @{
+            bookmark_bar = & $folder 1 'Bookmarks bar' $links
+            other        = & $folder 2 'Other bookmarks' @()
+            synced       = & $folder 3 'Mobile bookmarks' @()
+        }
+    } | ConvertTo-Json -Depth 8
+}
+
+function Set-Helium {
+    $data = Join-Path $env:LOCALAPPDATA 'imput\Helium\User Data'
+    if (Test-Path (Join-Path $data 'Local State')) { return 'your profile is left alone' }
+    $default = New-Folder (Join-Path $data 'Default')
+    $flags = (Read-Json (Join-Path $config 'helium\flags.json')).enabled_flags
+    [IO.File]::WriteAllText((Join-Path $data 'Local State'), (@{ browser = @{ enabled_labs_experiments = $flags } } | ConvertTo-Json -Depth 5))
+    [IO.File]::WriteAllText((Join-Path $default 'Bookmarks'), (Get-Bookmarks))
+    Copy-Item (Join-Path $config 'helium\preferences.json') (Join-Path $default 'Preferences')
+    [IO.File]::WriteAllText((Join-Path $data 'First Run'), '')
+    'flags, layout and bookmarks'
+}
+
+function Get-LibreWolfProfile {
+    $base = Join-Path $env:APPDATA 'librewolf'
+    $ini = Join-Path $base 'profiles.ini'
+    if (-not (Test-Path $ini)) { return }
+    $section = ''
+    $default = $null
+    foreach ($line in [IO.File]::ReadAllLines($ini)) {
+        if ($line -match '^\[(.+)\]') { $section = $matches[1] }
+        elseif ($section -like 'Install*' -and $line -match '^Default=(.+)$') { $default = $matches[1] }
+    }
+    if (-not $default) { return }
+    if ([IO.Path]::IsPathRooted($default)) { $default } else { Join-Path $base $default.Replace('/', '\') }
+}
+
+function Set-LibreWolf {
+    $exe = Join-Path $env:ProgramFiles 'LibreWolf\librewolf.exe'
+    if (-not (Test-Path $exe)) { throw 'librewolf is not installed' }
+    $settings = [ordered]@{ '*' = @{ installation_mode = 'allowed'; allowed_types = @('dictionary', 'extension', 'sitepermission', 'theme') } }
+    foreach ($extension in Get-Extensions 'librewolf') {
+        $settings[$extension.Value] = @{
+            installation_mode = 'normal_installed'
+            install_url       = "https://addons.mozilla.org/firefox/downloads/latest/$($extension.Name)/latest.xpi"
+            private_browsing  = $extension.Name -eq 'ublock-origin'
         }
     }
-    if (-not $names -or $names -contains 'prism') { Step 'saves' 'minecraft world, only if there is none' { Sync-Saves } }
-    if (-not $names) { Step 'startup' 'altsnap and wm at login' { Set-Startup } }
-    Set-Browsers $browsers
+    Set-Policy 'HKLM:\SOFTWARE\Policies\Mozilla\LibreWolf' $settings
+    Set-ItemProperty 'HKLM:\SOFTWARE\Policies\Mozilla\LibreWolf' NoDefaultBookmarks 0 -Type DWord
+    $overrides = New-Folder (Join-Path $env:USERPROFILE '.librewolf')
+    Copy-Item (Join-Path $config 'librewolf\librewolf.overrides.cfg'), (Join-Path $config 'helium\bookmarks.html') $overrides -Force
+    $folder = Get-LibreWolfProfile
+    if (-not $folder) {
+        $first = Start-Process $exe @('--headless', 'about:blank') -PassThru
+        $deadline = (Get-Date).AddSeconds(60)
+        while (-not ($folder = Get-LibreWolfProfile) -and (Get-Date) -lt $deadline) { Start-Sleep 1 }
+        Start-Sleep 5
+        Get-CimInstance Win32_Process -Filter "Name = 'librewolf.exe'" | Where-Object { $_.CommandLine -like '*--headless*' -or $_.ParentProcessId -eq $first.Id } |
+            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+        if (-not $folder) { throw 'librewolf made no profile, open it once and run setup config again' }
+    }
+    Copy-Item (Join-Path $config 'librewolf\chrome') $folder -Recurse -Force
+    'extensions, settings and theme'
+}
+
+function Open-Extensions {
+    $helium = Join-Path $env:LOCALAPPDATA 'imput\Helium\Application\chrome.exe'
+    Start-Process $helium (Get-Extensions 'helium' | ForEach-Object { "https://chromewebstore.google.com/detail/$($_.Value)" })
+}
+
+function Invoke-Config($names) {
+    Write-Title 'config'
+    $special = [ordered]@{ 'helium' = { Set-Helium }; 'librewolf' = { Set-LibreWolf }; 'saves' = { Sync-Saves }; 'startup' = { Set-Startup } }
+    $files = @($names | Where-Object { $_ -and -not $special.Contains($_) })
+    foreach ($item in $(if ($files -or -not $names) { Select-Named (Read-Json (Join-Path $config 'files.json')) $files 'config' })) {
+        Step $item.name $(if ($Plan) { "$(Copy-Config $item), $($item.to)" }) { Copy-Config $item }
+    }
+    foreach ($name in $special.Keys) {
+        if (-not $names -or $names -contains $name) { Step $name 'set up' $special[$name] }
+    }
 }
 
 function Invoke-Save($names) {
     Write-Title 'save'
-    foreach ($item in Get-Configs $names) {
-        if ($item.nosave) { continue }
-        Step $item.name "copy back into config\$($item.from)" { Save-Config $item }
+    foreach ($item in Select-Named (Read-Json (Join-Path $config 'files.json')) $names 'config') {
+        if (-not $item.nosave) { Step $item.name "copy back into config\$($item.from)" { Save-Config $item } }
     }
 }

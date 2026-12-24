@@ -1,5 +1,4 @@
 {
-  "lastUsed": "340E22291E2A",
   "ui": {
     "theme": "dark",
     "useAccent": false,
@@ -32,47 +31,7 @@
     "bindings": null,
     "sounds": true
   },
-  "devices": {
-    "340E22291E2A": {
-      "disableHandsFree": true,
-      "lowLatency": true,
-      "lowLatencyMic": true,
-      "micMode": "VoiceIsolation",
-      "duckPercent": 40,
-      "hdVoice": false
-    }
-  },
-  "models": {
-    "340E22291E2A": {
-      "number": "A3063",
-      "name": "AirPods Pro 3"
-    }
-  },
-  "capabilities": {
-    "340E22291E2A": "ListeningMode, Adaptive, ConversationAwareness, OneBudAnc, PersonalizedVolume, PressSpeed, HoldDuration, ToneVolume, HearingAid, HeartRate, MediaAssist"
-  },
   "stemModes": {},
   "earDetection": {},
-  "allowOff": {
-    "340E22291E2A": true
-  },
-  "micSide": {},
-  "podSettings": {
-    "340E22291E2A": {
-      "listeningMode": "Transparency",
-      "conversationAwareness": false,
-      "personalizedVolume": true,
-      "oneBudAnc": true,
-      "pressSpeed": "Default",
-      "holdDuration": "Shortest",
-      "toneVolume": 21,
-      "hearingAidEnrolled": false,
-      "hearingAidEnabled": false,
-      "mediaAssistCalls": false,
-      "mediaAssistMedia": false
-    }
-  },
-  "pairingDates": {
-    "340E22291E2A": "2026-11-27T10:33:14.3568806Z"
-  }
+  "micSide": {}
 }

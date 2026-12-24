@@ -37,6 +37,30 @@
       ]
     },
     {
+      "target": "Border",
+      "styles": [
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "Grid",
+      "styles": [
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "ContentPresenter",
+      "styles": [
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "Button",
+      "styles": [
+        "CornerRadius=0"
+      ]
+    },
+    {
       "target": "SplitView#RootSplitView > Grid > Grid#ContentRoot > Border > Grid#ContentGrid",
       "styles": [
         "Background=$bg"

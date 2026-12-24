@@ -10,9 +10,11 @@
   { "name": "yt-dlp", "source": "yt-dlp/yt-dlp", "check": "%LOCALAPPDATA%\\Programs\\bin\\yt-dlp.exe" },
   { "name": "altsnap", "source": "RamonUnch/AltSnap", "check": "%APPDATA%\\AltSnap\\AltSnap.exe" },
   { "name": "autohotkey", "source": "AutoHotkey/AutoHotkey", "check": "%LOCALAPPDATA%\\Programs\\AutoHotkey\\AutoHotkey64.exe" },
-  { "name": "discord", "source": "VRonGitHub/RustCord", "tag": "v0.4.54", "patch": "discord\\minimal.patch", "check": "%LOCALAPPDATA%\\Programs\\Discord\\rustcord.exe" },
+  { "name": "discord", "source": "VRonGitHub/RustCord", "tag": "v0.4.54", "patch": "patches\\discord.patch", "check": "%LOCALAPPDATA%\\Programs\\Discord\\rustcord.exe" },
+  { "name": "localsend", "source": "localsend/localsend", "tag": "v1.19.1", "patch": "patches\\localsend.patch", "check": "%LOCALAPPDATA%\\Programs\\LocalSend\\localsend_app.exe" },
   { "name": "lightcraft", "source": "storytold/lightcraft", "extra": true, "check": "%LOCALAPPDATA%\\Programs\\LightCraft\\lightcraft.exe" },
 
+  { "name": "manga", "repo": "Girbons/comics-downloader", "asset": "^comics-downloader-win-x86-64\\.exe$", "bin": ["comics-downloader-win-x86-64.exe"], "check": "%LOCALAPPDATA%\\Programs\\bin\\comics-downloader-win-x86-64.exe" },
   { "name": "ffmpeg", "repo": "yt-dlp/FFmpeg-Builds", "asset": "^ffmpeg-master-latest-win64-gpl\\.zip$", "bin": ["ffmpeg.exe", "ffprobe.exe"], "check": "%LOCALAPPDATA%\\Programs\\bin\\ffmpeg.exe" },
   { "name": "deno", "repo": "denoland/deno", "asset": "^deno-x86_64-pc-windows-msvc\\.zip$", "bin": ["deno.exe"], "check": "%LOCALAPPDATA%\\Programs\\bin\\deno.exe" },
   { "name": "terminal", "winget": "Microsoft.WindowsTerminal", "check": "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\wt.exe" },
@@ -25,10 +27,8 @@
   { "name": "qview", "repo": "jurplel/qView", "asset": "-win64\\.exe$", "args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER", "check": "%LOCALAPPDATA%\\Programs\\qView\\qView.exe" },
   { "name": "rnote", "repo": "flxzt/rnote", "asset": "-x86_64\\.exe$", "args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART", "check": "%ProgramFiles%\\Rnote\\bin\\rnote.exe" },
   { "name": "prism", "repo": "PrismLauncher/PrismLauncher", "asset": "^PrismLauncher-Windows-MSVC-Setup-[\\d.]+\\.exe$", "args": "/S", "check": "%LOCALAPPDATA%\\Programs\\PrismLauncher\\prismlauncher.exe" },
-  { "name": "localsend", "repo": "localsend/localsend", "asset": "^LocalSend-[\\d.]+-windows-x86-64\\.exe$", "args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER", "check": "%LOCALAPPDATA%\\Programs\\LocalSend\\localsend_app.exe" },
   { "name": "7zip", "repo": "ip7z/7zip", "asset": "-x64\\.msi$", "check": "%ProgramFiles%\\7-Zip\\7z.exe" },
   { "name": "calibre", "repo": "kovidgoyal/calibre", "asset": "^calibre-64bit-[\\d.]+\\.msi$", "check": "%ProgramFiles%\\Calibre2\\calibre.exe" },
-  { "name": "keepassxc", "winget": "KeePassXCTeam.KeePassXC", "check": "%ProgramFiles%\\KeePassXC\\KeePassXC.exe" },
   { "name": "protonvpn", "repo": "ProtonVPN/win-app", "asset": "_x64\\.exe$", "args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART", "check": "%ProgramFiles%\\Proton\\VPN\\ProtonVPN.Launcher.exe" },
   { "name": "wpods", "repo": "FPNDev/wpods", "asset": "^WPods-Setup\\.exe$", "args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART", "check": "%ProgramFiles%\\WPods\\WPods.exe" },
   { "name": "onenote", "winget": "XPFFZHVGQWWLHB", "store": true }

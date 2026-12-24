@@ -29,3 +29,13 @@ if (Get-Module PSReadLine) {
     Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
     Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
 }
+
+$media = "$HOME\Desktop\windows-main\media"
+
+function music($playlist) {
+    while ($url = Read-Host 'url') { yt-dlp -x --audio-format mp3 --embed-metadata --embed-thumbnail --convert-thumbnails jpg -o "$media\music\$playlist\%(title)s.%(ext)s" $url }
+}
+
+function manga($name, $url) {
+    comics-downloader-win-x86-64 -format=epub "-custom-comic-name=$name" "-url=$url" "-output=$media\manga"
+}

@@ -83,11 +83,33 @@
       ]
     },
     {
+      "target": "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Grid > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon",
+      "styles": [
+        "Visibility=Collapsed"
+      ]
+    },
+    {
+      "target": "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Grid > Border#BackgroundElement, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Border#BackgroundElement",
+      "styles": [
+        "Width=10",
+        "Height=10",
+        "CornerRadius=0",
+        "BorderThickness=0",
+        "Background=$faint"
+      ]
+    },
+    {
       "target": "TextBlock#LabelControl",
       "styles": [
         "FontFamily=Geist Mono",
         "FontSize=12",
         "Foreground=$text"
+      ]
+    },
+    {
+      "target": "SystemTray.LanguageTextIconContent",
+      "styles": [
+        "Visibility=Collapsed"
       ]
     },
     {
@@ -101,9 +123,7 @@
     {
       "target": "TextBlock#DateInnerTextBlock",
       "styles": [
-        "FontFamily=Geist Mono",
-        "FontSize=12",
-        "Foreground=$faint"
+        "Visibility=Collapsed"
       ]
     },
     {

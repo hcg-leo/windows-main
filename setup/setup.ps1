@@ -1,74 +1,135 @@
-param(
-    [string]$Command,
-    [Parameter(ValueFromRemainingArguments = $true)][string[]]$Names
-)
+param([string]$Command, [Parameter(ValueFromRemainingArguments = $true)][string[]]$Names)
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
 
-$Plan = $Names -contains 'plan'
-$Force = $Names -contains 'force'
-$Names = @($Names | Where-Object { $_ -and $_ -notin 'plan', 'force' })
-if ($Command -eq 'plan') { $Plan = $true; $Command = 'all' }
+$root = Split-Path $PSScriptRoot
+$config = Join-Path $root 'config'
+$state = Join-Path $env:LOCALAPPDATA 'windows-setup'
+$build = Join-Path $env:ProgramData 'windows-setup'
+$programs = Join-Path $env:LOCALAPPDATA 'Programs'
+$bin = Join-Path $programs 'bin'
+$failed = New-Object System.Collections.ArrayList
+$nord = @{ text = '216;222;233'; muted = '123;136;161'; frost = '136;192;208'; red = '191;97;106' }
 
-foreach ($part in 'lib', 'build', 'apps', 'browsers', 'config', 'windows', 'windhawk', 'tools') { . (Join-Path $PSScriptRoot "$part.ps1") }
+function Write-Color($text, $color = 'text', [switch]$NoNewline) {
+    $esc = [char]27
+    Write-Host "${esc}[38;2;$($nord[$color])m$text${esc}[0m" -NoNewline:$NoNewline
+}
+
+function Write-Title($text) {
+    Write-Host ''
+    Write-Color $text frost
+}
+
+function Step($name, $does, [scriptblock]$work) {
+    Write-Color ('  ' + $name.PadRight(32)) text -NoNewline
+    if ($Plan) { return Write-Color $does muted }
+    try {
+        $said = & $work | Select-Object -Last 1
+        Write-Color $(if ($said -is [string]) { $said } else { $does }) muted
+    } catch {
+        Write-Color $_.Exception.Message red
+        [void]$failed.Add($name)
+    }
+}
+
+function Format-Args([object[]]$list) {
+    ($list | ForEach-Object { if ("$_" -match '\s' -and "$_" -notmatch '"') { "`"$_`"" } else { "$_" } }) -join ' '
+}
+
+function Run($exe, [object[]]$list = @(), $dir = $state, $ok = @(0), $log) {
+    $start = @{ FilePath = $exe; WorkingDirectory = $dir; PassThru = $true }
+    if ($list) { $start.ArgumentList = Format-Args $list }
+    if ($log) {
+        $logs = New-Folder (Join-Path $state 'logs')
+        $start.NoNewWindow = $true
+        $start.RedirectStandardOutput = Join-Path $logs "$log.out.log"
+        $start.RedirectStandardError = Join-Path $logs "$log.log"
+    }
+    $process = Start-Process @start
+    $null = $process.Handle
+    $process.WaitForExit()
+    if ($ok -notcontains $process.ExitCode) {
+        $where = if ($log) { ", see $(Join-Path $state "logs\$log.log")" }
+        throw "$(Split-Path $exe -Leaf) failed with $($process.ExitCode)$where"
+    }
+}
+
+function New-Folder($path) {
+    if (-not (Test-Path -LiteralPath $path)) { [void](New-Item -ItemType Directory -Force -Path $path) }
+    $path
+}
+
+function New-Shortcut($path, $target, $arguments, $folder) {
+    $link = (New-Object -ComObject WScript.Shell).CreateShortcut($path)
+    $link.TargetPath = $target
+    if ($arguments) { $link.Arguments = $arguments }
+    if ($folder) { $link.WorkingDirectory = $folder }
+    $link.Save()
+}
+
+function Read-Json($path) {
+    $read = [IO.File]::ReadAllText($path) | ConvertFrom-Json
+    $read
+}
+
+function Select-Named($list, $names, $what) {
+    if (-not $names) { return $list | Where-Object { -not $_.extra } }
+    foreach ($name in $names) {
+        $found = $list | Where-Object { $_.name -eq $name }
+        if (-not $found) { throw "no $what called $name, there is $(($list.name | Select-Object -Unique) -join ', ')" }
+        $found
+    }
+}
+
+function Wait-Network {
+    while ($true) {
+        $client = New-Object Net.Sockets.TcpClient
+        try { if ($client.ConnectAsync('github.com', 443).Wait(5000)) { return } } catch { } finally { $client.Close() }
+        Start-Process 'ms-settings:network-wifi'
+        [void](Read-Host '  connect to the internet, then press enter')
+    }
+}
+
+foreach ($part in 'apps', 'config', 'windows') { . (Join-Path $PSScriptRoot "$part.ps1") }
 
 $commands = [ordered]@{
-    'all'      = 'everything below, in order'
-    'windows'  = 'nord theme, tweaks, fonts, cursors'
-    'apps'     = 'install or update apps, or just the ones you name'
-    'config'   = 'put configs in place, or just the ones you name'
-    'windhawk' = 'square nord windows, taskbar, start and explorer'
-    'save'     = 'copy the live configs back into this repo'
-    'drivers'  = 'install config\drivers'
-    'ssh'      = 'copy keys from a folder into .ssh'
-    'pages'    = 'settings and helium extensions you have to click yourself'
-    'music'    = 'download songs into media\music'
-    'manga'    = 'download manga into media\manga'
+    'all'        = 'everything'
+    'plan'       = 'show what all would do'
+    'windows'    = 'theme, tweaks, fonts, cursors, windhawk'
+    'apps'       = 'install or update apps'
+    'config'     = 'put configs in place'
+    'save'       = 'copy the live configs back into here'
+    'extensions' = 'open the helium extensions to add'
 }
 
-function Show-Menu {
-    Write-Title 'windows'
-    $i = 0
-    foreach ($name in $commands.Keys) {
-        Write-Color ('  ' + "$i".PadRight(4)) frost -NoNewline
-        Write-Color $name.PadRight(12) strong -NoNewline
-        Write-Color $commands[$name] muted
-        $i++
-    }
-    Write-Host ''
-    Write-Color '  add plan to see what a command would do, like setup apps plan' muted
-    Write-Host ''
-    Write-Color '  > ' frost -NoNewline
-    $words = (Read-Host) -split '\s+' | Where-Object { $_ }
-    if (-not $words) { exit }
-    $first = @($words)[0]
-    if ($first -match '^\d+$' -and [int]$first -lt $commands.Count) { $first = @($commands.Keys)[[int]$first] }
-    & $PSCommandPath $first @(@($words) | Select-Object -Skip 1)
-    exit
-}
+$Plan = $Command -eq 'plan' -or $Names -contains 'plan'
+if ($Command -eq 'plan') { $Command = 'all' }
+$user = $Names | Where-Object { $_ -like 'user=*' }
+$Names = @($Names | Where-Object { $_ -and $_ -ne 'plan' -and $_ -notlike 'user=*' })
 
-if (-not $Command) { Show-Menu }
 if (-not $commands.Contains($Command)) {
-    Write-Color "no command called $Command, there is $($commands.Keys -join ', ')" red
+    Write-Host ''
+    foreach ($name in $commands.Keys) {
+        Write-Color "  setup $($name.PadRight(12))" text -NoNewline
+        Write-Color $commands[$name] muted
+    }
     exit 1
 }
 
-if (-not $Plan -and $Command -in 'all', 'windows', 'apps', 'config', 'windhawk', 'drivers' -and -not (Test-Admin)) {
-    $list = @('-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath, $Command) + $Names + $(if ($Force) { 'force' }) + "user=$env:USERPROFILE"
+$me = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
+if (-not $Plan -and $Command -notin 'save', 'extensions' -and -not $me.IsInRole('Administrators')) {
+    $list = @('-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath, $Command) + $Names + "user=$env:USERPROFILE"
     try { Start-Process powershell -Verb RunAs -ArgumentList (Format-Args ($list | Where-Object { $_ })) } catch { Write-Color 'needs admin' red; exit 1 }
     exit
 }
-
-$asked = $Names | Where-Object { $_ -like 'user=*' }
-$Names = @($Names | Where-Object { $_ -notlike 'user=*' })
-if ($asked -and $asked.Substring(5) -ne $env:USERPROFILE) {
-    Write-Color "admin is a different account here, sign in as an admin and run this again" red
+if ($user -and $user.Substring(5) -ne $env:USERPROFILE) {
+    Write-Color 'admin is a different account here, sign in as an admin and run this again' red
     [void](Read-Host)
     exit 1
 }
-
 if (-not $Plan) { [void](New-Folder $state) }
 
 try {
@@ -76,23 +137,16 @@ try {
         'all' {
             if (-not $Plan) { Wait-Network }
             Invoke-Drivers
-            Invoke-Windows
             Invoke-Apps
             Invoke-Config
-            Invoke-WindhawkSetup
-            Invoke-Finish
+            Invoke-Windows
             if (-not $Plan) { Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' 'windows-setup' -ErrorAction SilentlyContinue }
         }
-        'windows' { Invoke-Windows; Invoke-Finish }
+        'windows' { Invoke-Windows $Names }
         'apps' { Invoke-Apps $Names }
         'config' { Invoke-Config $Names }
-        'windhawk' { Invoke-WindhawkSetup $Names }
         'save' { Invoke-Save $Names }
-        'drivers' { Invoke-Drivers }
-        'ssh' { Invoke-Ssh $Names }
-        'pages' { Invoke-Pages }
-        'music' { Invoke-Music $Names }
-        'manga' { Invoke-Manga }
+        'extensions' { Open-Extensions }
     }
 } catch {
     Write-Color "  $($_.Exception.Message)" red
@@ -100,8 +154,6 @@ try {
 }
 
 Write-Host ''
-if ($failed.Count) { Write-Color "  failed: $($failed -join ', ')" red }
-elseif ($Plan) { Write-Color '  nothing was changed' muted }
-else { Write-Color '  done' green }
-if (-not $Plan -and $asked) { [void](Read-Host) }
+if ($failed.Count) { Write-Color "  failed: $($failed -join ', ')" red } else { Write-Color $(if ($Plan) { '  nothing was changed' } else { '  done' }) muted }
+if ($user) { [void](Read-Host) }
 if ($failed.Count) { exit 1 }

@@ -13,19 +13,62 @@
   ],
   "controlStyles": [
     {
+      "target": "Frame#StartFrame, StartDocked.NavigationPaneView#NavigationPane, Grid#NavPanePlaceholder, Grid#UndockedRoot, Windows.UI.Xaml.Shapes.Rectangle#MaxHeightEnforcer, Border#AcrylicOverlay",
+      "styles": [
+        "Visibility=Collapsed"
+      ]
+    },
+    {
+      "target": "Border#StartDropShadow, Border#RootGridDropShadow, Border#DropShadow, Border#RightCompanionDropShadow, Border#dropshadow",
+      "styles": [
+        "Visibility=Collapsed"
+      ]
+    },
+    {
+      "target": "Windows.UI.Xaml.Controls.Primitives.ToggleButton#ShowHideCompanion, Grid#RightCompanionContainerGrid",
+      "styles": [
+        "Visibility=Collapsed"
+      ]
+    },
+    {
+      "target": "Grid#MainContent > Grid",
+      "styles": [
+        "Grid.Row=3",
+        "VerticalAlignment=Top"
+      ]
+    },
+    {
+      "target": "Grid#AnimationRoot",
+      "styles": [
+        "Height=100",
+        "VerticalAlignment=Bottom"
+      ]
+    },
+    {
+      "target": "Grid#MainContent",
+      "styles": [
+        "Margin=0,-60,0,0"
+      ]
+    },
+    {
+      "target": "Grid#InnerContent",
+      "styles": [
+        "Margin=0,16,0,0"
+      ]
+    },
+    {
+      "target": "StartDocked.StartSizingFrame",
+      "styles": [
+        "MaxHeight=60",
+        "MinHeight=60"
+      ]
+    },
+    {
       "target": "Border#AcrylicBorder",
       "styles": [
         "Background=$bg",
         "BorderBrush=$strong",
         "BorderThickness=1",
-        "CornerRadius=0"
-      ]
-    },
-    {
-      "target": "Border#AcrylicOverlay",
-      "styles": [
-        "Background=Transparent",
-        "BorderThickness=0",
         "CornerRadius=0"
       ]
     },
@@ -47,73 +90,7 @@
       ]
     },
     {
-      "target": "Border#StartDropShadow, Border#RootGridDropShadow, Border#DropShadow, Border#RightCompanionDropShadow, Border#dropshadow",
-      "styles": [
-        "Visibility=Collapsed"
-      ]
-    },
-    {
-      "target": "Grid#FrameRoot",
-      "styles": [
-        "CornerRadius=0"
-      ]
-    },
-    {
-      "target": "Grid#MainMenu",
-      "styles": [
-        "CornerRadius=0"
-      ]
-    },
-    {
-      "target": "Grid#OuterBorderGrid",
-      "styles": [
-        "CornerRadius=0"
-      ]
-    },
-    {
-      "target": "StartMenu.StartBlendedFlexFrame",
-      "styles": [
-        "CornerRadius=0"
-      ]
-    },
-    {
-      "target": "Grid#TopLevelSuggestionsRoot",
-      "styles": [
-        "Visibility=Collapsed"
-      ]
-    },
-    {
-      "target": "Grid#TopLevelSuggestionsContainer",
-      "styles": [
-        "Visibility=Collapsed"
-      ]
-    },
-    {
-      "target": "Grid#TopLevelSuggestionsListHeader",
-      "styles": [
-        "Visibility=Collapsed"
-      ]
-    },
-    {
-      "target": "Grid#ShowMoreSuggestions",
-      "styles": [
-        "Visibility=Collapsed"
-      ]
-    },
-    {
-      "target": "TextBlock#PinnedListHeaderText",
-      "styles": [
-        "Visibility=Collapsed"
-      ]
-    },
-    {
-      "target": "StartMenu.CategoryControl > Grid > Border",
-      "styles": [
-        "CornerRadius=0"
-      ]
-    },
-    {
-      "target": "StartMenu.ExpandedFolderList > Grid > Border",
+      "target": "Grid#FrameRoot, Grid#MainMenu, Grid#OuterBorderGrid, StartMenu.StartBlendedFlexFrame",
       "styles": [
         "CornerRadius=0"
       ]
@@ -130,30 +107,6 @@
       "target": "Border#TaskbarSearchBackground",
       "styles": [
         "Background=$line",
-        "BorderThickness=0",
-        "CornerRadius=0"
-      ]
-    },
-    {
-      "target": "Border#ContentBorder@CommonStates > Grid > Border#BackgroundBorder",
-      "styles": [
-        "Background@Normal=Transparent",
-        "Background@PointerOver=$line",
-        "Background@Pressed=$press",
-        "BorderThickness=0",
-        "CornerRadius=0"
-      ]
-    },
-    {
-      "target": "Grid#DroppedFlickerWorkaroundWrapper > Border#BackgroundBorder",
-      "styles": [
-        "BorderThickness=0",
-        "CornerRadius=0"
-      ]
-    },
-    {
-      "target": "Grid#ContentBorder > Border#BackgroundBorder",
-      "styles": [
         "BorderThickness=0",
         "CornerRadius=0"
       ]
@@ -242,6 +195,19 @@
       "target": ".curatedSettingsGroup",
       "styles": [
         "display: none !important"
+      ]
+    },
+    {
+      "target": "#qfPreviewPane, .previewContainer, .openPreviewPaneBtn",
+      "styles": [
+        "display: none !important"
+      ]
+    },
+    {
+      "target": ".suggsListContainer, #qfSuggsList, .suggsList, .suggContainer, .groupContainer",
+      "styles": [
+        "width: 100% !important",
+        "max-width: 100% !important"
       ]
     },
     {

@@ -14,6 +14,7 @@
   "librewolf": {
     "ublock-origin": "uBlock0@raymondhill.net",
     "bitwarden-password-manager": "{446900e4-71c2-419f-a6a7-df9c091e268b}",
+    "darkreader": "addon@darkreader.org",
     "nord-firefox": "{f4c9e1d6-6630-4600-ad50-d223eab7f3e7}",
     "sponsorblock": "sponsorBlocker@ajay.app",
     "consent-o-matic": "gdpr@cavi.au.dk",

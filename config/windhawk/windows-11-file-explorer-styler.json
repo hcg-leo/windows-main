@@ -1,5 +1,6 @@
 {
   "backgroundTranslucentEffect": "none",
+  "explorerFrameContainerHeight": 96,
   "styleConstants": [
     "bg=#2e3440",
     "line=#3b4252",
@@ -68,8 +69,7 @@
       "target": "Grid#PART_LayoutRoot",
       "styles": [
         "Background=$bg",
-        "BorderBrush=$line",
-        "BorderThickness=1",
+        "BorderThickness=0",
         "CornerRadius=0"
       ]
     },
@@ -85,23 +85,10 @@
       ]
     },
     {
-      "target": "FileExplorerExtensions.CommandBarControl_Wave1 > Grid, Grid#CommandBarControlRootGrid",
+      "target": "Grid#CommandBarControlRootGrid",
       "styles": [
-        "Background=$bg",
-        "BorderBrush=$line",
-        "BorderThickness=0,0,0,1"
-      ]
-    },
-    {
-      "target": "CommandBar#FileExplorerCommandBar",
-      "styles": [
-        "Background=Transparent"
-      ]
-    },
-    {
-      "target": "CommandBar#FileExplorerSecondaryCommandBar",
-      "styles": [
-        "Background=Transparent"
+        "Height=0",
+        "MinHeight=0"
       ]
     },
     {

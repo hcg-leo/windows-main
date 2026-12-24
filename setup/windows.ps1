@@ -62,22 +62,20 @@ function Export-Key($key) {
     [IO.File]::ReadAllText($file) -replace '\\\r\n\s*', ''
 }
 
-function Backup-Registry($files) {
+function Backup-Registry($file) {
     $lines = @('Windows Registry Editor Version 5.00')
-    foreach ($file in $files) {
-        $now = @{}
-        foreach ($line in [IO.File]::ReadAllLines($file.FullName)) {
-            if ($line -match '^\[(.+)\]$') {
-                $lines += '', $line
-                $now = @{}
-                $inside = $false
-                foreach ($old in (Export-Key $matches[1]) -split '\r\n') {
-                    if ($old -like '`[*') { $inside = $old -eq $line }
-                    elseif ($inside -and $old -match '^(@|"(?:[^"\\]|\\.)*")=') { $now[$matches[1]] = $old }
-                }
-            } elseif ($line -match '^(@|"(?:[^"\\]|\\.)*")=') {
-                $lines += if ($now[$matches[1]]) { $now[$matches[1]] } else { "$($matches[1])=-" }
+    $now = @{}
+    foreach ($line in [IO.File]::ReadAllLines($file)) {
+        if ($line -match '^\[(.+)\]$') {
+            $lines += '', $line
+            $now = @{}
+            $inside = $false
+            foreach ($old in (Export-Key $matches[1]) -split '\r\n') {
+                if ($old -like '`[*') { $inside = $old -eq $line }
+                elseif ($inside -and $old -match '^(@|"(?:[^"\\]|\\.)*")=') { $now[$matches[1]] = $old }
             }
+        } elseif ($line -match '^(@|"(?:[^"\\]|\\.)*")=') {
+            $lines += if ($now[$matches[1]]) { $now[$matches[1]] } else { "$($matches[1])=-" }
         }
     }
     foreach ($key in 'HKEY_CURRENT_USER\Control Panel\Cursors', 'HKEY_CURRENT_USER\AppEvents\Schemes') {
@@ -88,27 +86,123 @@ function Backup-Registry($files) {
     "saved to $to"
 }
 
-function Invoke-Windows {
-    Write-Title 'windows'
-    Step 'backup' 'save the registry values this changes' { Backup-Registry (Get-ChildItem (Join-Path $config 'registry') -Filter *.reg) }
-    foreach ($file in Get-ChildItem (Join-Path $config 'registry') -Filter *.reg) {
-        Step $file.BaseName "import config\registry\$($file.Name)" { Import-Reg $file.FullName }
-    }
-    Step 'mouse' 'speed 4, no acceleration' { Invoke-SystemParameter 113 ([IntPtr]4) 3 }
-    Step 'fonts' 'geist and geist mono' { Install-Fonts }
-    Step 'cursors' 'square nord cursors' { Install-Cursors }
-    Step 'sounds' 'none' { Disable-Sounds }
-    Step 'name' "call this pc main" {
-        if ($env:COMPUTERNAME -ne 'main') { Rename-Computer -NewName 'main' -Force -WarningAction SilentlyContinue; 'main after a restart' } else { 'already main' }
+function Get-Windhawk {
+    $exe = Join-Path $env:ProgramFiles 'Windhawk\windhawk-cli.exe'
+    if (Test-Path $exe) { $exe }
+}
+
+function Invoke-Windhawk([object[]]$list) {
+    $ErrorActionPreference = 'Continue'
+    $out = & $script:windhawk --json @list 2>$null | Select-Object -Last 1
+    $reply = if ($out) { $out | ConvertFrom-Json }
+    if (-not $reply) { throw "windhawk gave no answer to $($list -join ' ')" }
+    if (-not $reply.success) { throw $reply.error.message }
+    $reply.data
+}
+
+function Expand-Setting($value, $name, $into) {
+    if ($value -is [Management.Automation.PSCustomObject]) {
+        foreach ($p in $value.PSObject.Properties) {
+            Expand-Setting $p.Value $(if ($name) { "$name.$($p.Name)" } else { $p.Name }) $into
+        }
+    } elseif ($value -is [array]) {
+        for ($i = 0; $i -lt $value.Count; $i++) { Expand-Setting $value[$i] "$name[$i]" $into }
+    } else {
+        $into[$name] = $value
     }
 }
 
-function Invoke-Finish {
-    Write-Title 'finish'
-    Step 'explorer' 'restart it so the theme shows' {
-        Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
-        Start-Sleep 2
-        if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer }
-        'restarted, sign out once for the rest'
+function Set-Mod($file) {
+    $id = $file.BaseName
+    [void](Invoke-Windhawk @('mod', 'install', $id))
+    $settings = @{}
+    Expand-Setting (Invoke-Windhawk @('mod', 'settings', 'defaults', $id)).settings '' $settings
+    Expand-Setting (Read-Json $file.FullName) '' $settings
+    $flat = Join-Path (New-Folder (Join-Path $state 'windhawk')) "$id.json"
+    [IO.File]::WriteAllText($flat, ($settings | ConvertTo-Json))
+    [void](Invoke-Windhawk @('mod', 'settings', 'write', $id, $flat))
+    [void](Invoke-Windhawk @('mod', 'enable', $id))
+}
+
+function Install-Windhawk {
+    $release = Get-Release 'ramensoftware/windhawk' '^windhawk_setup_offline\.exe$' -Beta
+    $setup = Get-Asset $release.Asset
+    Run $setup @('/S', '/STANDARD')
+    $deadline = (Get-Date).AddMinutes(3)
+    while (-not (Get-Windhawk)) {
+        if ((Get-Date) -gt $deadline) { throw 'windhawk did not install' }
+        Start-Sleep 1
     }
+    "windhawk $($release.Tag)"
+}
+
+function Copy-Icons {
+    $to = New-Folder (Join-Path $build 'icons')
+    foreach ($file in Get-ChildItem (Join-Path $config 'icons')) {
+        $copy = Join-Path $to $file.Name
+        if ((Test-Path $copy) -and (Get-FileHash $copy).Hash -eq (Get-FileHash $file.FullName).Hash) { continue }
+        if (Test-Path $copy) { Move-Item $copy "$copy.$(Get-Date -Format HHmmss).old" }
+        Copy-Item $file.FullName $copy
+    }
+    'done'
+}
+
+function Set-Wallpaper {
+    $to = Join-Path (New-Folder (Join-Path $state 'images')) 'forest.jpg'
+    Copy-Item (Join-Path $config 'images\forest.jpg') $to -Force
+    Set-ItemProperty 'HKCU:\Control Panel\Desktop' WallpaperStyle '10'
+    $text = [Runtime.InteropServices.Marshal]::StringToHGlobalUni($to)
+    Invoke-SystemParameter 20 $text 3
+    'forest'
+}
+
+function Restart-Explorer {
+    Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
+    Start-Sleep 1
+    Remove-Item "$env:LOCALAPPDATA\Microsoft\Windows\Explorer\iconcache_*.db" -ErrorAction SilentlyContinue
+    Start-Sleep 1
+    if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer }
+    'restarted, sign out once for the rest'
+}
+
+function Invoke-Drivers {
+    $folder = Join-Path $config 'drivers'
+    $found = @(Get-ChildItem $folder -Recurse -Filter *.inf -ErrorAction SilentlyContinue)
+    if (-not $found) { return }
+    Write-Title 'drivers'
+    Step 'drivers' "$($found.Count) from config\drivers" {
+        Run "$env:SystemRoot\System32\pnputil.exe" @('/add-driver', "$folder\*.inf", '/subdirs', '/install') -ok @(0, 259, 3010) -log 'drivers'
+    }
+}
+
+function Invoke-Windows($names) {
+    Write-Title 'windows'
+    $reg = Join-Path $config 'windows.reg'
+    $steps = [ordered]@{
+        'backup'    = { Backup-Registry $reg }
+        'registry'  = { Run "$env:SystemRoot\System32\reg.exe" @('import', $reg) -log 'reg'; 'done' }
+        'mouse'     = { Invoke-SystemParameter 113 ([IntPtr]4) 3; 'speed 4' }
+        'fonts'     = { Install-Fonts }
+        'cursors'   = { Install-Cursors }
+        'sounds'    = { Disable-Sounds }
+        'wallpaper' = { Set-Wallpaper }
+        'name'      = { if ($env:COMPUTERNAME -eq 'main') { 'main' } else { Rename-Computer -NewName 'main' -Force -WarningAction SilentlyContinue; 'main after a restart' } }
+        'icons'     = { Copy-Icons }
+        'windhawk'  = { if (Get-Windhawk) { 'installed' } else { Install-Windhawk } }
+    }
+    foreach ($name in $steps.Keys) {
+        if (-not $names -or $names -contains $name) { Step $name 'set up' $steps[$name] }
+    }
+    if ($names -and $names -notcontains 'windhawk') { return }
+    $script:windhawk = Get-Windhawk
+    if ($Plan -or $script:windhawk) {
+        foreach ($file in Get-ChildItem (Join-Path $config 'windhawk') -Filter *.json) {
+            Step ($file.BaseName -replace '^windows-(11-)?|-styler$') 'mod' { Set-Mod $file; 'done' }
+        }
+        Step 'games' 'keep windhawk out' {
+            [void](Invoke-Windhawk @('app', 'settings', 'set', '--confirm-app-restart', 'engine.injectIntoGames', 'false'))
+            Run (Join-Path (Split-Path $script:windhawk) 'windhawk.exe') @('-restart', '-tray-only')
+        }
+    }
+    Step 'explorer' 'restart it' { Restart-Explorer }
 }
