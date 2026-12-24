@@ -1,0 +1,40 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-/": "command_palette::Toggle",
+      "alt-h": "workspace::ActivatePaneLeft",
+      "alt-j": "workspace::ActivatePaneDown",
+      "alt-k": "workspace::ActivatePaneUp",
+      "alt-l": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-shift-p": "command_palette::Toggle"
+    }
+  },
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "space space": "file_finder::Toggle",
+      "space /": "pane::DeploySearch",
+      "space e": "project_panel::ToggleFocus",
+      "space g": "git_panel::ToggleFocus",
+      "space t": "terminal_panel::Toggle",
+      "space o": "outline::Toggle",
+      "space s": "project_symbols::Toggle",
+      "space b": "tab_switcher::Toggle",
+      "space p": "projects::OpenRecent",
+      "space r": "editor::Rename",
+      "space a": "editor::ToggleCodeActions",
+      "space f": "editor::Format",
+      "space w": "workspace::Save",
+      "space q": "pane::CloseActiveItem",
+      "space v": "pane::SplitRight",
+      "space x": "pane::SplitDown",
+      "space ,": "zed::OpenSettings"
+    }
+  }
+]

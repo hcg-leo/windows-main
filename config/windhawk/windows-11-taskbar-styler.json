@@ -1,0 +1,226 @@
+{
+  "styleConstants": [
+    "bg=#2e3440",
+    "line=#3b4252",
+    "press=#434c5e",
+    "strong=#4c566a",
+    "faint=#7b88a1",
+    "text=#d8dee9",
+    "bright=#eceff4",
+    "frost=#88c0d0",
+    "red=#bf616a",
+    "clear=#002e3440"
+  ],
+  "controlStyles": [
+    {
+      "target": "Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill",
+      "styles": [
+        "Fill=$bg"
+      ]
+    },
+    {
+      "target": "Rectangle#BackgroundStroke",
+      "styles": [
+        "Fill=$line"
+      ]
+    },
+    {
+      "target": "Taskbar.TaskListButton",
+      "styles": [
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "Taskbar.ExperienceToggleButton",
+      "styles": [
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "Grid#IconPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@CommonStates > Border#BackgroundElement",
+      "styles": [
+        "CornerRadius=0",
+        "BorderThickness=0",
+        "Background@ActiveNormal=$line",
+        "Background@ActivePointerOver=$press",
+        "Background@ActivePressed=$press",
+        "Background@InactiveNormal=Transparent",
+        "Background@InactivePointerOver=$line",
+        "Background@InactivePressed=$press",
+        "Background@RequestingAttention=$red"
+      ]
+    },
+    {
+      "target": "Taskbar.TaskListButtonPanel@CommonStates > Grid > Border#BackgroundElement, Taskbar.TaskListButtonPanel@CommonStates > Border#BackgroundElement",
+      "styles": [
+        "CornerRadius=0",
+        "BorderThickness=0",
+        "Background@ActiveNormal=$line",
+        "Background@ActivePointerOver=$press",
+        "Background@ActivePressed=$press",
+        "Background@InactiveNormal=Transparent",
+        "Background@InactivePointerOver=$line",
+        "Background@InactivePressed=$press"
+      ]
+    },
+    {
+      "target": "Grid#IconPanel > Border#MultiWindowElement, Taskbar.TaskListLabeledButtonPanel > Border#MultiWindowElement",
+      "styles": [
+        "CornerRadius=0",
+        "BorderThickness=0",
+        "Background=Transparent"
+      ]
+    },
+    {
+      "target": "Grid#IconPanel@RunningIndicatorStates > Rectangle#RunningIndicator, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator",
+      "styles": [
+        "Height=2",
+        "RadiusX=0",
+        "RadiusY=0",
+        "Fill@ActiveRunningIndicator=$frost",
+        "Fill@InactiveRunningIndicator=$strong",
+        "Fill@RequestingAttentionRunningIndicator=$red"
+      ]
+    },
+    {
+      "target": "TextBlock#LabelControl",
+      "styles": [
+        "FontFamily=Geist Mono",
+        "FontSize=12",
+        "Foreground=$text"
+      ]
+    },
+    {
+      "target": "TextBlock#TimeInnerTextBlock",
+      "styles": [
+        "FontFamily=Geist Mono",
+        "FontSize=12",
+        "Foreground=$text"
+      ]
+    },
+    {
+      "target": "TextBlock#DateInnerTextBlock",
+      "styles": [
+        "FontFamily=Geist Mono",
+        "FontSize=12",
+        "Foreground=$faint"
+      ]
+    },
+    {
+      "target": "SystemTray.TextIconContent > Grid#ContainerGrid > SystemTray.AdaptiveTextBlock#Base > TextBlock#InnerTextBlock",
+      "styles": [
+        "Foreground=$text"
+      ]
+    },
+    {
+      "target": "SystemTray.OmniButton > Grid@CommonStates > Border#BackgroundBorder",
+      "styles": [
+        "CornerRadius=0",
+        "BorderThickness=0",
+        "Background@Normal=Transparent",
+        "Background@PointerOver=$line",
+        "Background@Pressed=$press",
+        "Background@Checked=$line",
+        "Background@CheckedPointerOver=$press",
+        "Background@CheckedPressed=$press"
+      ]
+    },
+    {
+      "target": "Grid#OverflowRootGrid > Border",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$strong",
+        "BorderThickness=1",
+        "CornerRadius=0",
+        "Shadow:="
+      ]
+    },
+    {
+      "target": "Border#OverflowFlyoutBackgroundBorder",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$strong",
+        "BorderThickness=1",
+        "CornerRadius=0",
+        "Shadow:="
+      ]
+    },
+    {
+      "target": "Border#HoverFlyoutBackground",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$strong",
+        "BorderThickness=1",
+        "CornerRadius=0",
+        "Shadow:="
+      ]
+    },
+    {
+      "target": "Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl > Grid > Rectangle#BackgroundFill",
+      "styles": [
+        "Fill=$bg"
+      ]
+    },
+    {
+      "target": "Grid#ConfirmatorMainGrid",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$strong",
+        "BorderThickness=1",
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "Border#SnapPickerBorder",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$strong",
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "Border#SnapBarBorder",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$strong",
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement > WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemList",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$strong",
+        "BorderThickness=1",
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "MenuFlyoutPresenter",
+      "styles": [
+        "Background=$bg",
+        "CornerRadius=0",
+        "BorderThickness=0",
+        "Shadow:="
+      ]
+    },
+    {
+      "target": "MenuFlyoutPresenter > Border",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$strong",
+        "BorderThickness=1",
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "ToolTip > ContentPresenter#LayoutRoot",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$strong",
+        "BorderThickness=1",
+        "CornerRadius=0"
+      ]
+    }
+  ]
+}

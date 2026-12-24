@@ -1,0 +1,171 @@
+{
+  "backgroundTranslucentEffect": "none",
+  "styleConstants": [
+    "bg=#2e3440",
+    "line=#3b4252",
+    "press=#434c5e",
+    "strong=#4c566a",
+    "faint=#7b88a1",
+    "text=#d8dee9",
+    "bright=#eceff4",
+    "frost=#88c0d0",
+    "red=#bf616a",
+    "clear=#002e3440"
+  ],
+  "controlStyles": [
+    {
+      "target": "TabViewItem",
+      "styles": [
+        "Margin=0"
+      ]
+    },
+    {
+      "target": "TabViewItem > Grid#LayoutRoot@CommonStates",
+      "styles": [
+        "CornerRadius=0",
+        "Background@Normal=$bg",
+        "Background@PointerOver=$line",
+        "Background@Pressed=$press",
+        "Background@Selected=$line",
+        "Background@PointerOverSelected=$line",
+        "Background@PressedSelected=$press"
+      ]
+    },
+    {
+      "target": "TabViewItem > Grid#LayoutRoot > Canvas",
+      "styles": [
+        "Visibility=Collapsed"
+      ]
+    },
+    {
+      "target": "TabViewItem > Grid#LayoutRoot > Grid#TabContainer",
+      "styles": [
+        "Background=Transparent",
+        "BorderThickness=0",
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "Grid#TabContainerGrid > Border#LeftBottomBorderLine",
+      "styles": [
+        "Visibility=Collapsed"
+      ]
+    },
+    {
+      "target": "Grid#TabContainerGrid > Border#RightBottomBorderLine",
+      "styles": [
+        "Visibility=Collapsed"
+      ]
+    },
+    {
+      "target": "Grid#NavigationBarControlGrid",
+      "styles": [
+        "Background=$bg",
+        "BorderThickness=0"
+      ]
+    },
+    {
+      "target": "Grid#PART_LayoutRoot",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$line",
+        "BorderThickness=1",
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "AutoSuggestBox#FileExplorerSearchBox > Grid#LayoutRoot > TextBox > Grid@CommonStates > Border#BorderElement",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush@Normal=$line",
+        "BorderBrush@PointerOver=$strong",
+        "BorderBrush@Focused=$frost",
+        "BorderThickness=1",
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "FileExplorerExtensions.CommandBarControl_Wave1 > Grid, Grid#CommandBarControlRootGrid",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$line",
+        "BorderThickness=0,0,0,1"
+      ]
+    },
+    {
+      "target": "CommandBar#FileExplorerCommandBar",
+      "styles": [
+        "Background=Transparent"
+      ]
+    },
+    {
+      "target": "CommandBar#FileExplorerSecondaryCommandBar",
+      "styles": [
+        "Background=Transparent"
+      ]
+    },
+    {
+      "target": "AppBarButton > Grid#Root@CommonStates > Border#AppBarButtonInnerBorder",
+      "styles": [
+        "CornerRadius=0",
+        "Background@PointerOver=$line",
+        "Background@Pressed=$press"
+      ]
+    },
+    {
+      "target": "Grid#HomeViewRootGrid",
+      "styles": [
+        "Background=$bg",
+        "BorderThickness=0",
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "FileExplorerExtensions.GalleryViewControl#GalleryViewControl > Grid",
+      "styles": [
+        "Background=$bg",
+        "BorderThickness=0",
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "FileExplorerExtensions.GalleryViewControl#GalleryViewControl > Grid > Grid#GalleryRootGrid",
+      "styles": [
+        "Background=$bg"
+      ]
+    },
+    {
+      "target": "MenuFlyoutPresenter",
+      "styles": [
+        "Background=$bg",
+        "CornerRadius=0",
+        "BorderThickness=0",
+        "Shadow:="
+      ]
+    },
+    {
+      "target": "MenuFlyoutPresenter > Border",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$strong",
+        "BorderThickness=1",
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "ToolTip > ContentPresenter#LayoutRoot",
+      "styles": [
+        "Background=$bg",
+        "BorderBrush=$strong",
+        "BorderThickness=1",
+        "CornerRadius=0"
+      ]
+    }
+  ],
+  "themeResourceVariables": [
+    "SolidBackgroundFillColorBase@Dark=#2e3440",
+    "SolidBackgroundFillColorSecondary@Dark=#2e3440",
+    "LayerFillColorDefault@Dark=#2e3440",
+    "ApplicationPageBackgroundThemeBrush@Dark=#2e3440"
+  ]
+}

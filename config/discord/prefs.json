@@ -8,7 +8,7 @@
   "desktop_notifications": true,
   "experiments": {
     "emoji_sync": false,
-    "game_detection": false,
+    "game_detection": true,
     "macos_cameras": false,
     "request_log": false,
     "spam_warnings": false,

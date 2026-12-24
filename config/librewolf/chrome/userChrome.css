@@ -1,0 +1,143 @@
+:root {
+  --bg: #2e3440;
+  --line: #3b4252;
+  --press: #434c5e;
+  --strong: #4c566a;
+  --faint: #7b88a1;
+  --text: #d8dee9;
+  --bright: #eceff4;
+  --frost: #88c0d0;
+
+  --border-radius-xsmall: 0 !important;
+  --border-radius-small: 0 !important;
+  --border-radius-medium: 0 !important;
+  --border-radius-large: 0 !important;
+  --border-radius-xlarge: 0 !important;
+  --border-radius-circle: 0 !important;
+  --tab-border-radius: 0 !important;
+  --button-border-radius: 0 !important;
+  --toolbarbutton-border-radius: 0 !important;
+  --arrowpanel-border-radius: 0 !important;
+  --arrowpanel-menuitem-border-radius: 0 !important;
+  --urlbar-container-border-radius: 0 !important;
+
+  --lwt-accent-color: var(--bg) !important;
+  --lwt-accent-color-inactive: var(--bg) !important;
+  --lwt-text-color: var(--text) !important;
+  --toolbox-bgcolor: var(--bg) !important;
+  --toolbox-bgcolor-inactive: var(--bg) !important;
+  --toolbox-textcolor: var(--text) !important;
+  --toolbar-bgcolor: var(--bg) !important;
+  --toolbar-color: var(--text) !important;
+  --toolbar-field-background-color: var(--line) !important;
+  --toolbar-field-color: var(--text) !important;
+  --toolbar-field-border-color: var(--line) !important;
+  --toolbar-field-focus-background-color: var(--bg) !important;
+  --toolbar-field-focus-color: var(--bright) !important;
+  --toolbar-field-focus-border-color: var(--strong) !important;
+  --toolbarbutton-icon-fill: var(--faint) !important;
+  --toolbarbutton-hover-background: var(--line) !important;
+  --toolbarbutton-active-background: var(--press) !important;
+  --chrome-content-separator-color: var(--line) !important;
+  --sidebar-background-color: var(--bg) !important;
+  --sidebar-text-color: var(--text) !important;
+  --sidebar-border-color: var(--line) !important;
+  --tab-selected-bgcolor: var(--line) !important;
+  --tab-selected-textcolor: var(--bright) !important;
+  --tab-hover-background-color: var(--line) !important;
+  --tab-loading-fill: var(--frost) !important;
+  --arrowpanel-background: var(--bg) !important;
+  --arrowpanel-color: var(--text) !important;
+  --arrowpanel-border-color: var(--strong) !important;
+  --urlbarView-highlight-background: var(--line) !important;
+  --urlbarView-highlight-color: var(--bright) !important;
+  --focus-outline-color: var(--frost) !important;
+  --color-accent-primary: var(--frost) !important;
+  --color-accent-primary-hover: #8fbcbb !important;
+  --panel-shadow: none !important;
+  --tabs-navbar-shadow-size: 0 !important;
+}
+
+* {
+  border-radius: 0 !important;
+  transition: none !important;
+}
+
+*:not(.titlebar-button, .titlebar-button *) {
+  font-family: "Geist Mono", "Segoe UI", sans-serif !important;
+}
+
+body,
+#browser,
+#sidebar-main,
+#sidebar-box,
+#navigator-toolbox {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+.tab-background {
+  background-image: none !important;
+  border-color: transparent !important;
+}
+
+.tab-background[selected],
+.tab-background[multiselected] {
+  background-color: var(--press) !important;
+}
+
+.tabbrowser-tab:hover .tab-background:not([selected]) {
+  background-color: var(--line) !important;
+}
+
+#navigator-toolbox {
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.tab-background,
+.urlbar-background,
+#searchbar {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.urlbar-background {
+  border: 1px solid var(--line) !important;
+}
+
+#urlbar[focused] .urlbar-background,
+#urlbar[open] .urlbar-background {
+  border-color: var(--strong) !important;
+}
+
+menupopup,
+panel {
+  --panel-background: var(--bg) !important;
+  --panel-color: var(--text) !important;
+  --panel-border-color: var(--strong) !important;
+  --panel-border-radius: 0 !important;
+}
+
+menuitem[_moz-menuactive],
+menu[_moz-menuactive] {
+  background-color: var(--line) !important;
+  color: var(--bright) !important;
+}
+
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserStack {
+  background-color: var(--bg) !important;
+  box-shadow: none !important;
+}
+
+#alltabs-button,
+#firefox-view-button,
+#tracking-protection-icon-container,
+#star-button-box,
+#reader-mode-button,
+#library-button,
+#fxa-toolbar-menu-button,
+.titlebar-spacer {
+  display: none !important;
+}

@@ -1,4 +1,8 @@
 {
+  "collaboration_panel": {
+    "button": false
+  },
+  "use_system_path_prompts": true,
   "git": {
     "path_style": "file_name_first",
     "blame": {
@@ -46,7 +50,7 @@
     "show": false
   },
   "outline_panel": {
-    "button": true
+    "button": false
   },
   "title_bar": {
     "button_layout": "platform_default",
@@ -67,6 +71,9 @@
     "button": true
   },
   "terminal": {
+    "scrollbar": {
+      "show": "always"
+    },
     "default_height": 200.0,
     "toolbar": {
       "breadcrumbs": false
@@ -106,6 +113,7 @@
     "enabled": false
   },
   "scrollbar": {
+    "show": "always",
     "axes": {
       "vertical": false,
       "horizontal": true
@@ -157,6 +165,11 @@
   "base_keymap": "VSCode",
   "ui_font_size": 16,
   "buffer_font_size": 15,
+  "ui_font_family": "Geist Mono",
+  "buffer_font_family": "Geist Mono",
+  "which_key": {
+    "enabled": true
+  },
   "theme": {
     "mode": "system",
     "light": "Nord Dark",

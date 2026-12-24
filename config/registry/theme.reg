@@ -1,0 +1,65 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize]
+"AppsUseLightTheme"=dword:00000000
+"SystemUsesLightTheme"=dword:00000000
+"EnableTransparency"=dword:00000000
+"ColorPrevalence"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\DWM]
+"AccentColor"=dword:ff40342e
+"AccentColorInactive"=dword:ff40342e
+"ColorPrevalence"=dword:00000001
+"ColorizationColor"=dword:c42e3440
+"ColorizationAfterglow"=dword:c42e3440
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent]
+"AccentPalette"=hex:8f,bc,bb,00,88,c0,d0,00,81,a1,c1,00,2e,34,40,00,2a,2f,3a,00,26,2b,35,00,22,26,2f,00,bf,61,6a,00
+"StartColorMenu"=dword:ff40342e
+"AccentColorMenu"=dword:ff40342e
+
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"AutoColorization"=dword:00000000
+
+[HKEY_CURRENT_USER\Control Panel\Colors]
+"Background"="46 52 64"
+"Hilight"="76 86 106"
+"HilightText"="236 239 244"
+"HotTrackingColor"="94 129 172"
+"MenuHilight"="76 86 106"
+
+[HKEY_CURRENT_USER\Console]
+"ColorTable00"=dword:0040342e
+"ColorTable01"=dword:00ac815e
+"ColorTable02"=dword:008cbea3
+"ColorTable03"=dword:00d0c088
+"ColorTable04"=dword:006a61bf
+"ColorTable05"=dword:00ad8eb4
+"ColorTable06"=dword:008bcbeb
+"ColorTable07"=dword:00e9ded8
+"ColorTable08"=dword:006a564c
+"ColorTable09"=dword:00c1a181
+"ColorTable10"=dword:008cbea3
+"ColorTable11"=dword:00bbbc8f
+"ColorTable12"=dword:006a61bf
+"ColorTable13"=dword:00ad8eb4
+"ColorTable14"=dword:008bcbeb
+"ColorTable15"=dword:00f4efec
+"FaceName"="Geist Mono"
+"FontFamily"=dword:00000036
+"FontSize"=dword:00100000
+"ScreenColors"=dword:00000007
+"PopupColors"=dword:00000087
+"WindowAlpha"=dword:000000ff
+"CursorColor"=dword:00d0c088
+
+[HKEY_CURRENT_USER\Console\%SystemRoot%_System32_WindowsPowerShell_v1.0_powershell.exe]
+"ScreenColors"=dword:00000007
+"PopupColors"=dword:00000087
+"ColorTable05"=dword:00ad8eb4
+"ColorTable06"=dword:008bcbeb
+"FaceName"="Geist Mono"
+
+[HKEY_CURRENT_USER\Console\%%Startup]
+"DelegationConsole"="{2EACA947-7F5F-4CFA-BA87-8F7FBEEFBE69}"
+"DelegationTerminal"="{E12CFF52-A866-4C77-9A90-F570A7AA2C6B}"

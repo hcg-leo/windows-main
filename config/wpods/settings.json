@@ -4,7 +4,7 @@
     "theme": "dark",
     "useAccent": false,
     "language": "system",
-    "windowHeight": 640,
+    "windowHeight": 480,
     "firstRunDone": true,
     "dismissedUpdate": null,
     "mixerHideDisconnected": false,
@@ -21,7 +21,7 @@
       "voiceIsolation": "dpdfnet8",
       "wideSpectrum": "webrtc-ns"
     },
-    "enhancement": "clearAuto"
+    "enhancement": null
   },
   "mixer": {
     "sources": [],
@@ -44,7 +44,7 @@
   },
   "models": {
     "340E22291E2A": {
-      "number": "A3064",
+      "number": "A3063",
       "name": "AirPods Pro 3"
     }
   },
@@ -73,6 +73,6 @@
     }
   },
   "pairingDates": {
-    "340E22291E2A": "2026-11-26T21:12:45.0021542Z"
+    "340E22291E2A": "2026-11-27T10:33:14.3568806Z"
   }
 }

@@ -5,3 +5,6 @@
 	provider = generic
 	oauthAuthorizeEndpoint = //
 	username = hcg-leo
+[hook "no-force-push"]
+	event = pre-push
+	command = "f() { while read -r src new dst old; do case $old$new in *0000000000000000000000000000000000000000*) continue;; esac; git merge-base --is-ancestor $old $new || { echo \"force push to $dst blocked, make a new commit instead\" >&2; exit 1; }; done; }; f"

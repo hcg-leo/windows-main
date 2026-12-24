@@ -1988,6 +1988,49 @@ index 4bacab0..8804db2 100644
  }
  
  // ---- Shared strings for what is drawn every frame ------------------------------
+diff --git a/apps/rustcord/src/games.rs b/apps/rustcord/src/games.rs
+index dea3f69..ac2752a 100644
+--- a/apps/rustcord/src/games.rs
++++ b/apps/rustcord/src/games.rs
+@@ -50,6 +50,8 @@ const SYSTEMS: &[&str] = if cfg!(windows) {
+     &["linux", "win32"]
+ };
+ 
++const MINECRAFT: (&str, &str) = ("1402418491272986635", "Minecraft");
++
+ /// The game being played now.
+ #[derive(Clone, Debug, PartialEq)]
+ pub struct Playing {
+@@ -416,8 +418,10 @@ struct Process {
+ 
+ impl Process {
+     fn listed<'a>(&self, catalog: &'a Catalog) -> Option<(&'a str, &'a str)> {
+-        catalog.find(self.wine, &self.name, &mut || {
+-            self.path.as_deref().map(list_form).or_else(|| os::path(self.pid).map(|s| list_form(&s)))
++        let mut path = || self.path.as_deref().map(list_form).or_else(|| os::path(self.pid).map(|s| list_form(&s)));
++        catalog.find(self.wine, &self.name, &mut path).or_else(|| {
++            let java = self.name == "javaw.exe" && path().is_some_and(|p| p.contains("/java-runtime-") || p.contains("/jre-legacy/"));
++            java.then_some(MINECRAFT)
+         })
+     }
+ }
+@@ -1071,6 +1075,16 @@ mod tests {
+ 
+     /// A service that shares a listed game's file name (Intel's `LMS.exe`
+     /// and "Last Man Standing") isn't played; the user's own program is.
++    #[test]
++    fn minecraft_is_found_by_its_java() {
++        let java = |path: &str| Process { wine: false, name: "javaw.exe".into(), path: Some(path.into()), pid: 7 };
++        let found = |path: &str| scan(&[java(path)], &Catalog::default(), &[], None, |_| true).map(|g| (g.name, g.application_id));
++        let minecraft = Some((MINECRAFT.1.to_string(), Some(MINECRAFT.0.to_string())));
++        assert_eq!(found(r"C:\Users\me\AppData\Roaming\PrismLauncher\java\java-runtime-delta\bin\javaw.exe"), minecraft);
++        assert_eq!(found(r"C:\Games\runtime\jre-legacy\windows-x64\jre-legacy\bin\javaw.exe"), minecraft);
++        assert_eq!(found(r"C:\Program Files\Java\jdk-21\bin\javaw.exe"), None);
++    }
++
+     #[test]
+     fn services_are_never_the_listed_game() {
+         let json = br#"[{"id":"1","name":"Last Man Standing","executables":[{"os":"win32","name":"lms.exe"},{"os":"linux","name":"lms.exe"},{"os":"darwin","name":"lms.exe"}]}]"#;
 diff --git a/apps/rustcord/src/golive.rs b/apps/rustcord/src/golive.rs
 index 328612c..a5ded43 100644
 --- a/apps/rustcord/src/golive.rs
@@ -4465,6 +4508,38 @@ index cf49d6d..cfc6d91 100644
              ui.checkbox(&mut st.media, crate::i18n::tr("Pictures & media"));
              ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                  clear = Button::secondary("Clear").size(Size::Sm).show(ui, t).clicked();
+diff --git a/apps/rustcord/src/ui/scroll.rs b/apps/rustcord/src/ui/scroll.rs
+index 75789e2..eaf8143 100644
+--- a/apps/rustcord/src/ui/scroll.rs
++++ b/apps/rustcord/src/ui/scroll.rs
+@@ -49,6 +49,11 @@ fn is_pointer(e: &Event) -> bool {
+ /// a press comes with the switch, that frame's pointer input waits for the
+ /// next one: the first swipe after using the mouse scrolls too.
+ pub fn note_input(ctx: &Context, raw: &mut RawInput) {
++    for e in &mut raw.events {
++        if let Event::MouseWheel { modifiers, .. } = e {
++            (modifiers.ctrl, modifiers.command, modifiers.mac_cmd) = (false, false, false);
++        }
++    }
+     let mut held = std::mem::take(&mut *HELD.lock().unwrap_or_else(|e| e.into_inner()));
+     if !held.is_empty() {
+         held.append(&mut raw.events);
+@@ -97,6 +102,15 @@ mod tests {
+         raw.events
+     }
+ 
++    #[test]
++    fn a_held_ctrl_still_scrolls() {
++        let ctx = Context::default();
++        let delta = eframe::egui::vec2(0.0, -40.0);
++        let mut raw = RawInput { events: vec![Event::MouseWheel { unit: eframe::egui::MouseWheelUnit::Line, delta, modifiers: Modifiers::CTRL | Modifiers::COMMAND }], ..Default::default() };
++        note_input(&ctx, &mut raw);
++        let _ = ctx.run(raw, |ctx| ctx.input(|i| assert!(i.smooth_scroll_delta.y < 0.0 && i.zoom_delta() == 1.0)));
++    }
++
+     #[test]
+     fn only_a_touch_screen_drags_lists() {
+         let at = pos2(10.0, 10.0);
 diff --git a/apps/rustcord/src/ui/server.rs b/apps/rustcord/src/ui/server.rs
 index 848d95d..bea2f0e 100644
 --- a/apps/rustcord/src/ui/server.rs
@@ -6243,7 +6318,7 @@ index 74e5f54..24acd76 100644
              let edit = TextEdit::singleline(&mut dialog.value)
                  .id(field_id)
 diff --git a/apps/rustcord/src/voice_call.rs b/apps/rustcord/src/voice_call.rs
-index f718bd0..da1c590 100644
+index f718bd0..395aa5d 100644
 --- a/apps/rustcord/src/voice_call.rs
 +++ b/apps/rustcord/src/voice_call.rs
 @@ -19,15 +19,15 @@ const PING_HISTORY: usize = 60;
@@ -6265,15 +6340,6 @@ index f718bd0..da1c590 100644
  /// Segoe Fluent Icons used by the voice UI.
  pub const SIGNAL: &str = "\u{EC3B}";
  pub const HANG_UP: &str = "\u{E778}";
-@@ -1171,7 +1171,7 @@ impl RustCord {
-     /// account's settings have arrived (READY doesn't carry them), so a game
-     /// already running at start-up isn't shown while the answer is on its way.
-     pub fn sharing_activity(&self) -> bool {
--        matches!(self.api_results.get("us:settings"), Some(Ok(_))) && self.discord_setting("show_current_game", true)
-+        discord::model::FLAIR && matches!(self.api_results.get("us:settings"), Some(Ok(_))) && self.discord_setting("show_current_game", true)
-     }
- 
-     /// Put the games' Rich Presence in your presence, unless "Share your detected
 @@ -1423,7 +1423,7 @@ impl RustCord {
                          ui.label(RichText::new(crate::i18n::tr(e)).size(12.0).color(t.danger));
                      }

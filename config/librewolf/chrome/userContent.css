@@ -1,0 +1,34 @@
+@-moz-document url-prefix("about:"), url-prefix("chrome://global/content/") {
+  :root {
+    --in-content-page-background: #2e3440 !important;
+    --in-content-page-color: #d8dee9 !important;
+    --in-content-box-background: #3b4252 !important;
+    --in-content-box-border-color: #4c566a !important;
+    --in-content-border-color: #4c566a !important;
+    --in-content-primary-button-background: #88c0d0 !important;
+    --in-content-primary-button-text-color: #2e3440 !important;
+    --in-content-link-color: #88c0d0 !important;
+    --color-accent-primary: #88c0d0 !important;
+    --background-color-canvas: #2e3440 !important;
+    --background-color-box: #3b4252 !important;
+    --text-color: #d8dee9 !important;
+    --newtab-background-color: #2e3440 !important;
+    background-color: #2e3440 !important;
+  }
+
+  html,
+  body {
+    font-family: "Geist Mono", "Segoe UI", sans-serif !important;
+  }
+
+  * {
+    border-radius: 0 !important;
+  }
+}
+
+@-moz-document url("about:blank"), url("about:newtab"), url("about:home") {
+  html,
+  body {
+    background: #2e3440 !important;
+  }
+}

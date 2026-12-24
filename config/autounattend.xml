@@ -80,6 +80,11 @@
         <Description>Enables Network Adapters After OOBE Completes</Description>
         <CommandLine>powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command "Get-NetAdapter | Enable-NetAdapter -Confirm:$false"</CommandLine>
         </SynchronousCommand>
+        <SynchronousCommand>
+        <Order>2</Order>
+        <Description>Starts windows-main setup at the first login after the Winhance restart</Description>
+        <CommandLine>reg.exe add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v windows-setup /d "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File C:\ProgramData\Winhance\Unattend\Scripts\windows-setup.ps1" /f</CommandLine>
+        </SynchronousCommand>
     </FirstLogonCommands>
     </component>
   </settings>
@@ -2789,6 +2794,20 @@ if ($UserCustomizations) {
 Write-Log "================================================================================" "INFO"
 Write-Log "Winhance Windows Optimization & Customization Script Completed" "SUCCESS"
 Write-Log "================================================================================" "INFO"
+]]></File>
+    <File path="C:\ProgramData\Winhance\Unattend\Scripts\windows-setup.ps1"><![CDATA[
+$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$done = (Get-ItemProperty 'HKCU:\Software\Winhance' -ErrorAction SilentlyContinue).UserCustomizationsApplied
+if (-not $done) { exit }
+$to = Join-Path ([Environment]::GetFolderPath('Desktop')) 'windows-main'
+while ($true) {
+    $from = [IO.DriveInfo]::GetDrives() | Where-Object { $_.IsReady } | ForEach-Object { Join-Path $_.Name 'windows-main' } | Where-Object { Test-Path (Join-Path $_ 'setup.bat') } | Select-Object -First 1
+    if ($from) { robocopy $from $to /E /XJ /XO /R:1 /W:1 /NJH /NJS /NFL /NDL }
+    if (Test-Path (Join-Path $to 'setup.bat')) { break }
+    $answer = Read-Host 'plug in the drive with windows-main on it and press enter, or type no to stop asking'
+    if ($answer -eq 'no') { Remove-ItemProperty $run 'windows-setup' -ErrorAction SilentlyContinue; exit }
+}
+Start-Process (Join-Path $to 'setup.bat') 'all'
 ]]></File>
   </Extensions>
 </unattend>

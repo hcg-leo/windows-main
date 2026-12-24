@@ -122,7 +122,7 @@
     }
   },
   "theme": {
-    "source": "C:\\Users\\Aran Thananjayan\\AppData\\Roaming\\RustCord\\RustCord\\config\\themes\\nord.css",
+    "source": "%APPDATA%\\RustCord\\RustCord\\config\\themes\\nord.css",
     "quick_css": "",
     "base": "dark"
   }
