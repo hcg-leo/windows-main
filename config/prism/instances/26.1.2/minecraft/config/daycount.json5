@@ -1,0 +1,14 @@
+{
+	"dayCountEnabled": true,
+	"displayDayCountWhileShowingF3Info": false,
+	"dayOffset": 1,
+	"sizeX": 1.0,
+	"sizeY": 1.0,
+	"locationX": 2.0,
+	"locationY": 2.0,
+	"textColorWithTransparency": "FFFFFFFF",
+	"dayCounterString": "Day: ",
+	"useLocaleFormatting": false,
+	"boxEnabled": false,
+	"boxColorWithTransparency": "80000000"
+}

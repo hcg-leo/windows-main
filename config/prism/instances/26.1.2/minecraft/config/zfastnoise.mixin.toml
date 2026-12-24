@@ -1,0 +1,15 @@
+version = 1
+
+	[mixin.perf]
+		surface = true
+		noise = true
+		biome = true
+
+	[perf.surface]
+		biome = true
+		trivial = true
+
+	[perf.biomes]
+		tree = false
+		end = true
+		fixed = true

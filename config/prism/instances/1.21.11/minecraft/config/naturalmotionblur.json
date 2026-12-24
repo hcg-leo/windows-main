@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "refreshRateScaling": true,
+  "motionBlurStrength": 0.74,
+  "recordingOverlayTargetFPS": 60,
+  "blurAlgorithm": "VELOCITY_BASED",
+  "blurProfile": "UNIFORM"
+}

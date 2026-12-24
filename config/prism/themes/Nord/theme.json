@@ -1,0 +1,29 @@
+{
+    "colors": {
+        "AlternateBase": "#2E3440",
+        "Base": "#2E3440",
+        "BrightText": "#BF616A",
+        "Button": "#3B4252",
+        "ButtonText": "#D8DEE9",
+        "Highlight": "#4C566A",
+        "HighlightedText": "#ECEFF4",
+        "Link": "#88C0D0",
+        "Text": "#D8DEE9",
+        "ToolTipBase": "#2E3440",
+        "ToolTipText": "#D8DEE9",
+        "Window": "#2E3440",
+        "WindowText": "#D8DEE9",
+        "fadeAmount": 0.5,
+        "fadeColor": "#2E3440"
+    },
+    "logColors": {
+        "Launcher": "#B48EAD",
+        "Error": "#BF616A",
+        "Warning": "#EBCB8B",
+        "Debug": "#A3BE8C",
+        "FatalHighlight": "#BF616A",
+        "Fatal": "#2E3440"
+    },
+    "name": "Nord",
+    "widgets": "Fusion"
+}

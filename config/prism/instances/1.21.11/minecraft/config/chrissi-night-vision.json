@@ -1,0 +1,7 @@
+{
+  "resetOnDeath": false,
+  "playSound": false,
+  "showStatusEffect": true,
+  "persistState": true,
+  "lastEnabledState": true
+}

@@ -1,0 +1,18 @@
+{
+    "formatVersion": "1",
+    "groups": {
+        "main": {
+            "hidden": false,
+            "instances": [
+                "1.21.11"
+            ]
+        },
+        "survival": {
+            "hidden": false,
+            "instances": [
+                "Fabulously Optimized(1)",
+                "26.1.2"
+            ]
+        }
+    }
+}

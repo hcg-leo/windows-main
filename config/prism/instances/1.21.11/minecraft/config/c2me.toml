@@ -1,0 +1,50 @@
+version = 3
+defaultGlobalExecutorParallelismExpression = "max(1,min(if(is_client,(cpus/2.66+1),(cpus/1.5)),if(is_j9vm,((mem_gb-(if(is_client,0.5,0.2)))/0.2),((mem_gb-(if(is_client,0.8,0.5)))/0.2))))"
+threadPoolPriority = 3
+globalExecutorParallelism = "default"
+
+	[clientSideConfig.modifyMaxVDConfig]
+		enableExtRenderDistanceProtocol = false
+		enabled = false
+		maxViewDistance = "default"
+
+[noTickViewDistance]
+	maxConcurrentChunkLoads = 2
+	enableExtRenderDistanceProtocol = false
+	ensureChunkCorrectness = "default"
+	chunkSendingSpeedMultiplierPercentage = "default"
+
+[ioSystem]
+	gcFreeChunkSerializer = true
+	chunkDataCacheSoftLimit = "default"
+	chunkDataCacheLimit = "default"
+	replaceImpl = "default"
+
+[chunkSystem]
+	syncPlayerTickets = false
+	asyncSerialization = "default"
+	recoverFromErrors = "default"
+	allowPOIUnloading = "default"
+	suppressGhostMushrooms = "default"
+	fluidPostProcessingToScheduledTick = "default"
+	filterFluidPostProcessing = "default"
+	useLegacyScheduling = "default"
+	lowMemoryMode = "default"
+	delayFullChunkEvents = "default"
+
+[fixes]
+	disableLoggingShutdownHook = "default"
+	enforceSafeWorldRandomAccess = "default"
+
+[vanillaWorldGenOptimizations]
+	useDensityFunctionCompiler = "default"
+	enableBuiltinDFCIntegrations = "default"
+	optimizeAquifer = "default"
+	useEndBiomeCache = "default"
+	optimizeStructureWeightSampler = "default"
+
+[generalOptimizations]
+	midTickChunkTasksInterval = "default"
+
+	[generalOptimizations.autoSave]
+		mode = "default"
