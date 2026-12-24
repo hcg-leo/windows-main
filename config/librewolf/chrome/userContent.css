@@ -1,3 +1,11 @@
+@import url("sites.css");
+
+*,
+::before,
+::after {
+  border-radius: 0 !important;
+}
+
 @-moz-document url-prefix("about:"), url-prefix("chrome://global/content/") {
   :root {
     --in-content-page-background: #2e3440 !important;
@@ -19,10 +27,6 @@
   html,
   body {
     font-family: "Geist Mono", "Segoe UI", sans-serif !important;
-  }
-
-  * {
-    border-radius: 0 !important;
   }
 }
 

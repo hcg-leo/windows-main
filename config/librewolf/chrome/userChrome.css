@@ -110,6 +110,10 @@ body,
   border-color: var(--strong) !important;
 }
 
+.urlbar-input::placeholder {
+  color: transparent !important;
+}
+
 menupopup,
 panel {
   --panel-background: var(--bg) !important;
@@ -142,7 +146,9 @@ menu[_moz-menuactive] {
 .titlebar-spacer,
 #PlacesToolbarItems .toolbarbutton-text,
 #PlacesChevron,
-.tools-and-extensions,
+moz-button[view="viewCustomizeSidebar"],
+#sidebar-tools-and-extensions-splitter,
+.more-tools-button,
 .bottom-actions {
   display: none !important;
 }

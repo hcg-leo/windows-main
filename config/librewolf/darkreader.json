@@ -1,0 +1,28 @@
+{
+  "schemeVersion": 2,
+  "enabledByDefault": true,
+  "fetchNews": false,
+  "detectDarkTheme": false,
+  "theme": {
+    "mode": 1,
+    "brightness": 100,
+    "contrast": 100,
+    "grayscale": 0,
+    "sepia": 0,
+    "engine": "dynamicTheme",
+    "darkSchemeBackgroundColor": "#2e3440",
+    "darkSchemeTextColor": "#d8dee9",
+    "scrollbarColor": "#4c566a",
+    "selectionColor": "#4c566a"
+  },
+  "disabledFor": [
+    "github.com",
+    "youtube.com",
+    "discord.com",
+    "web.whatsapp.com",
+    "*.proton.me",
+    "icloud.com",
+    "claude.ai",
+    "*.hcg-leo.duckdns.org"
+  ]
+}
