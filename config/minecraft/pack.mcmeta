@@ -1,0 +1,21 @@
+{
+  "pack": {
+    "description": "nord",
+    "min_format": 75,
+    "max_format": 84
+  },
+  "overlays": {
+    "entries": [
+      {
+        "min_format": 75,
+        "max_format": 75,
+        "directory": "v75"
+      },
+      {
+        "min_format": 84,
+        "max_format": 84,
+        "directory": "v84"
+      }
+    ]
+  }
+}

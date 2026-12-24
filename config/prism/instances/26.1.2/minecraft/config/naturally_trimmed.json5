@@ -1,26 +1,33 @@
 {
-	enable_trim_mobs: true,
-	enable_trim_loot_tables: true,
-	enable_trim_trades: true,
-	trim_filtering: {
-		texture_validation_filtering: true,
-		vanilla_only: false,
-		material_filter: [],
-		pattern_filter: [
-			"-tooltrims:.*"
+	enableTrimMobs: true,
+	enableTrimLootTables: true,
+	enableTrimTrades: true,
+	trimFiltering: {
+		missingTextureFiltering: "TEXTURE_VALIDATION",
+		vanillaOnly: false,
+		trimFilter: [
+			{
+				direction: "Blacklist",
+				materialSource: ".*",
+				patternSource: "tooltrims:.*"
+			},
+			{
+				direction: "Blacklist",
+				materialSource: ".*",
+				patternSource: "tooltrims:.*"
+			}
 		]
 	},
-	trim_mobs: {
-		trim_system: "RANDOM_TRIMS",
-		no_trims_chance: 25,
-		trim_chance: 75,
-		predefined_trims: []
+	trimMobs: {
+		trimChance: 75,
+		pieceTrimChance: 75
 	},
-	trim_loot_tables: {
-		trim_chance: 50
+	trimLootTables: {
+		trimChance: 50
 	},
-	trim_trades: {
-		trim_chance: 50,
-		min_level: 3
-	}
+	trimTrades: {
+		trimChance: 50,
+		minLevel: 3
+	},
+	_version: 2
 }

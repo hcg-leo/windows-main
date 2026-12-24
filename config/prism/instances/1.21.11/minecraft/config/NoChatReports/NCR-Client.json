@@ -1,8 +1,6 @@
 {
   "defaultSigningMode": "PROMPT",
-  "enableMod": true,
   "showNCRButton": false,
-  "showReloadButton": false,
   "verifiedIconEnabled": false,
   "showServerSafety": true,
   "hideInsecureMessageIndicators": true,

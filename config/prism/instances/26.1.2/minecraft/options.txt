@@ -46,7 +46,7 @@ chatLinksPrompt:true
 discrete_mouse_scroll:false
 invertXMouse:false
 invertYMouse:false
-realmsNotifications:true
+realmsNotifications:false
 showSubtitles:false
 directionalAudio:false
 touchscreen:false
@@ -58,13 +58,13 @@ toggleUse:false
 sprintWindow:7
 darkMojangStudiosBackground:true
 hideLightningFlashes:false
-hideSplashTexts:false
+hideSplashTexts:true
 mouseSensitivity:0.09154929577464789
 damageTiltStrength:0.10211267605633803
 highContrast:false
 highContrastBlockOutline:false
 narratorHotkey:false
-resourcePacks:["vanilla","elytratrails:allaytrails","elytratrails:arrowtrails","file/§6§lVanilla Experience+§0.zip","file/Re-covered.zip","file/Renewed Bookshelf v1.0.1 - 26.2.zip","file/Roman Numerals for Enchant Icons (gray).zip","file/enchant-icons-26.2-v1.3.zip","file/visual_armor_trims_4.2.zip","file/qrafty\u0027s-capitalized-font-3.5.zip","black_icons"]
+resourcePacks:["vanilla","elytratrails:allaytrails","elytratrails:arrowtrails","file/§6§lVanilla Experience+§0.zip","file/Re-covered.zip","file/Renewed Bookshelf v1.0.1 - 26.2.zip","file/Roman Numerals for Enchant Icons (gray).zip","file/enchant-icons-26.2-v1.3.zip","file/visual_armor_trims_4.2.zip","black_icons","file/nord"]
 incompatibleResourcePacks:["file/§6§lVanilla Experience+§0.zip","file/Renewed Bookshelf v1.0.1 - 26.2.zip","file/Roman Numerals for Enchant Icons (gray).zip","file/enchant-icons-26.2-v1.3.zip"]
 lastServer:
 lang:en_gb

@@ -1,9 +1,13 @@
 version = 1
 
 	[mixin.perf]
-		surface = true
 		noise = true
+		ore = true
+		surface = true
 		biome = true
+
+	[mixin.debug]
+		disable_carve_features_and_entities = false
 
 	[perf.surface]
 		biome = true

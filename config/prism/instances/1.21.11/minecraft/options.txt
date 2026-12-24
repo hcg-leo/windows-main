@@ -3,7 +3,7 @@ ao:false
 biomeBlendRadius:0
 chunkSectionFadeInTime:0.75
 cutoutLeaves:false
-enableVsync:true
+enableVsync:false
 entityDistanceScaling:1.0
 entityShadows:false
 forceUnicodeFont:false
@@ -45,7 +45,7 @@ chatLinksPrompt:true
 discrete_mouse_scroll:false
 invertXMouse:false
 invertYMouse:false
-realmsNotifications:true
+realmsNotifications:false
 showSubtitles:false
 directionalAudio:true
 touchscreen:false
@@ -57,13 +57,13 @@ toggleUse:false
 sprintWindow:7
 darkMojangStudiosBackground:true
 hideLightningFlashes:false
-hideSplashTexts:false
+hideSplashTexts:true
 mouseSensitivity:0.09154929577464789
 damageTiltStrength:0.10211267605633803
 highContrast:false
 highContrastBlockOutline:false
 narratorHotkey:false
-resourcePacks:["vanilla","black_icons","elytratrails:arrowtrails","file/shield.zip","file/uhc.zip","file/crystal.zip"]
+resourcePacks:["vanilla","black_icons","elytratrails:arrowtrails","file/shield.zip","file/uhc.zip","file/crystal.zip","file/nord"]
 incompatibleResourcePacks:["file/uhc.zip","file/crystal.zip"]
 lastServer:
 lang:en_gb
