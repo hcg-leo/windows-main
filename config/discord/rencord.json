@@ -77,11 +77,11 @@
       "settings": {}
     },
     "ReadAllNotificationsButton": {
-      "enabled": false,
+      "enabled": true,
       "settings": {}
     },
     "ReverseImageSearch": {
-      "enabled": true,
+      "enabled": false,
       "settings": {}
     },
     "SendTimestamps": {
