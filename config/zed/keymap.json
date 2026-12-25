@@ -2,9 +2,9 @@
   {
     "context": "Workspace || Editor && mode == full",
     "bindings": {
-      "ctrl-s": "project_panel::Toggle",
-      "ctrl-g": "git_panel::Toggle",
-      "ctrl-`": "terminal_panel::Toggle",
+      "ctrl-s": "workspace::ToggleLeftDock",
+      "ctrl-g": "workspace::ToggleRightDock",
+      "ctrl-enter": "workspace::ToggleBottomDock",
       "ctrl-e": "file_finder::Toggle",
       "ctrl-r": "command_palette::Toggle",
       "ctrl-t": "workspace::NewFile",
@@ -21,6 +21,21 @@
       "alt-j": "workspace::ActivatePaneDown",
       "alt-k": "workspace::ActivatePaneUp",
       "alt-l": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "GitPanel || (GitPanel > Editor)",
+    "bindings": {
+      "ctrl-s": "workspace::ToggleLeftDock",
+      "ctrl-g": "workspace::ToggleRightDock",
+      "ctrl-enter": "workspace::ToggleBottomDock",
+      "ctrl-r": "command_palette::Toggle"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-w": "workspace::ToggleZoom"
     }
   }
 ]

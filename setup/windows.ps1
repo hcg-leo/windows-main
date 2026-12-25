@@ -157,7 +157,15 @@ function Set-Wallpaper {
     Set-ItemProperty 'HKCU:\Control Panel\Desktop' WallpaperStyle '10'
     $text = [Runtime.InteropServices.Marshal]::StringToHGlobalUni($to)
     Invoke-SystemParameter 20 $text 3
-    'forest'
+    [void][Windows.Storage.StorageFile, Windows.Storage, ContentType = WindowsRuntime]
+    [void][Windows.System.UserProfile.LockScreen, Windows.System.UserProfile, ContentType = WindowsRuntime]
+    Add-Type -AssemblyName System.Runtime.WindowsRuntime
+    $extensions = [WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 }
+    $read = ($extensions | Where-Object { $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' }).MakeGenericMethod([Windows.Storage.StorageFile]).Invoke($null, @([Windows.Storage.StorageFile]::GetFileFromPathAsync($to)))
+    $image = $read.GetAwaiter().GetResult()
+    $set = ($extensions | Where-Object { $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncAction' }).Invoke($null, @([Windows.System.UserProfile.LockScreen]::SetImageFileAsync($image)))
+    [void]$set.GetAwaiter().GetResult()
+    'forest, on the lock screen too'
 }
 
 function Wait-For([scriptblock]$test, $seconds = 20) {
@@ -189,6 +197,18 @@ function Set-Pins {
     Start-Sleep 2
     Remove-ItemProperty $policy StartLayoutFile, LockedStartLayout
     if (& $pinned) { 'helium, librewolf and discord' } else { throw 'windows did not take the pins' }
+}
+
+function Set-Sidebar {
+    $app = New-Object -ComObject Shell.Application
+    $pinned = { @($app.Namespace('shell:::{679f85cb-0220-4080-b29b-5540cc05aab6}').Items() | Where-Object { $_.ExtendedProperty('System.Home.IsPinned') }) }
+    $places = @{}
+    foreach ($name in 'Desktop', 'MyDocuments', 'MyMusic', 'MyPictures', 'MyVideos') { $places[$name] = [Environment]::GetFolderPath($name, 'DoNotVerify') }
+    & $pinned | Where-Object { $_.Path -in $places.MyDocuments, $places.MyMusic } | ForEach-Object { $_.InvokeVerb('unpinfromhome') }
+    foreach ($path in $places.Desktop, (Join-Path $env:USERPROFILE 'Downloads'), $places.MyPictures, $places.MyVideos) {
+        if ((& $pinned).Path -notcontains $path) { $app.Namespace($path).Self.InvokeVerb('pintohome') }
+    }
+    'desktop, downloads, pictures and videos'
 }
 
 function Restart-Explorer {
@@ -225,6 +245,7 @@ function Invoke-Windows($names) {
         'icons'     = { Copy-Icons }
         'wpods'     = { Show-WPods }
         'pins'      = { Set-Pins }
+        'sidebar'   = { Set-Sidebar }
         'windhawk'  = { if (Get-Windhawk) { 'installed' } else { Install-Windhawk } }
     }
     foreach ($name in $steps.Keys) {

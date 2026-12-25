@@ -157,6 +157,10 @@ sidebar-main {
   min-width: 50px !important;
 }
 
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-close-button {
+  display: none !important;
+}
+
 #PersonalToolbar {
   padding: 2px 6px !important;
 }

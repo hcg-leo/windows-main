@@ -3,16 +3,16 @@
 #NoTrayIcon
 SetWinDelay -1
 
-#q::WinClose("A")
+#q::WinActive("ahk_class Progman") || WinClose("A")
 #w::WinGetMinMax("A") = 1 ? WinRestore("A") : WinMaximize("A")
 #Enter::Run("wt.exe", A_Desktop)
 
-Loop 3 {
+Loop 5 {
     Hotkey("#" A_Index, Desktop.Bind(A_Index, 9))
     Hotkey("#+" A_Index, Desktop.Bind(A_Index, 10))
 }
 
-try Loop 3 {
+try Loop 5 {
     DllCall("combase\WindowsCreateString", "wstr", String(A_Index), "uint", 1, "ptr*", &name := 0)
     ComCall(16, Manager(), "ptr", Target(A_Index), "ptr", name)
     DllCall("combase\WindowsDeleteString", "ptr", name)
@@ -40,7 +40,7 @@ Target(n) {
 Desktop(n, action, *) {
     try ComCall(action, Manager(), "ptr", Target(n))
     catch
-        return Send("^#{Left 2}" (n > 1 ? "^#{Right " (n - 1) "}" : ""))
+        return Send("^#{Left 4}" (n > 1 ? "^#{Right " (n - 1) "}" : ""))
     if action = 9
         FocusTop()
 }
@@ -51,6 +51,7 @@ FocusTop() {
         if !hidden && WinGetTitle(hwnd) != "" && WinGetMinMax(hwnd) != -1 && !(WinGetExStyle(hwnd) & 0x80)
             return DllCall("SetForegroundWindow", "ptr", hwnd)
     }
+    WinActivate("ahk_class Progman")
 }
 
 active := WinExist("A")
@@ -66,11 +67,14 @@ Front(hook, event, hwnd, *) {
         return
     last := active, active := hwnd
     Frame(last), Frame(hwnd)
-    Loop 20
-        SetTimer(Frame.Bind(hwnd), -150 * A_Index)
+    for wait in [150, 600]
+        SetTimer(Frame.Bind(hwnd), -wait)
 }
 
 Frame(hwnd, border := hwnd = active ? 0x6a564c : 0x52423b) {
-    for attribute, value in Map(33, 1, 34, border, 35, 0x40342e, 36, 0xe9ded8)
+    colours := Map(33, 1, 34, border)
+    try if WinGetClass(hwnd) != "CabinetWClass"
+        colours[35] := 0x40342e, colours[36] := 0xe9ded8
+    for attribute, value in colours
         DllCall("dwmapi\DwmSetWindowAttribute", "ptr", hwnd, "int", attribute, "int*", value, "int", 4)
 }

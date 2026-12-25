@@ -2,7 +2,7 @@
   "Add": [
     {
       "Name": "DuckDuckGo",
-      "URLTemplate": "https://duckduckgo.com/?q={searchTerms}&kap=-1&kaa=B48EAD&k7=2E3440&kpsb=-1&kp=-2&kx=A3BE8C&kk=-1&ksn=2&kbj=1&kv=-1&kbn=-1&k8=D8DEE9&kbg=-1&kaq=-1&kau=-1&kbe=0&kao=-1&kbl=0&kay=b&kc=-1&k21=434C5E&kj=3B4252&k5=2&kaj=m&kax=-1&km=m&kak=-1&kae=-1&k1=-1&k9=88C0D0",
+      "URLTemplate": "https://duckduckgo.com/?q={searchTerms}&key=81d9bb37e0382c532f43aaec33f10f1ce04222c3d84e19cbec63ba75c6c87eedfaaefac5e9b1a72ab1432bdbb5c3056b8b426149506db574b2fd0ae4f940a359",
       "SuggestURLTemplate": "https://ac.duckduckgo.com/ac/?q={searchTerms}&type=list",
       "IconURL": "https://duckduckgo.com/favicon.ico"
     }

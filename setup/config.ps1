@@ -114,99 +114,18 @@ function Save-Config($item) {
     if ($changed) { "$changed files" } else { 'no changes' }
 }
 
-function Sync-Saves {
-    $world = 'instances\26.1.2\minecraft\saves\main'
-    $live = Join-Path $env:APPDATA "PrismLauncher\$world"
-    $repo = Join-Path $config "prism\$world"
-    if ((Test-Path -LiteralPath $live) -or -not (Test-Path -LiteralPath $repo)) { return 'left alone' }
-    Run "$env:SystemRoot\System32\robocopy.exe" @($repo, $live, '/E', '/NJH', '/NJS', '/NFL', '/NDL') -ok (0..7) -log 'saves'
-    'copied'
-}
-
-function Get-Modrinth($path, $body) {
-    $call = @{ Uri = "https://api.modrinth.com/v2/$path"; UserAgent = 'windows-setup' }
-    if ($body) { $call += @{ Method = 'Post'; ContentType = 'application/json'; Body = $body | ConvertTo-Json } }
-    Invoke-RestMethod @call
-}
-
-function Get-Hashes($folder) {
-    $files = @{}
-    foreach ($file in Get-ChildItem -LiteralPath $folder -File) { $files[(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA1).Hash.ToLower()] = $file }
-    $files
-}
-
-function Get-Game($instance) { Join-Path $env:APPDATA "PrismLauncher\instances\$instance\minecraft" }
-
-function Sync-Mods {
-    if (Get-CimInstance Win32_Process -Filter "Name like 'java%'" | Where-Object { $_.CommandLine -like '*PrismLauncher*' }) { throw 'close minecraft first' }
-    $keep = Join-Path $state "backup\$(Get-Date -Format 'yyyy-MM-dd-HHmmss')\mods"
-    $new = 0
-    foreach ($instance in (Read-Json (Join-Path $config 'mods.json')).PSObject.Properties) {
-        $game = Get-Game $instance.Name
-        foreach ($kind in 'mods', 'resourcepacks') {
-            $folder = New-Folder (Join-Path $game $kind)
-            $wanted = @($instance.Value.$kind.PSObject.Properties)
-            $versions = Get-Modrinth "versions?ids=$([Uri]::EscapeDataString((ConvertTo-Json @($wanted.Value) -Compress)))"
-            $have = Get-Hashes $folder
-            $missing = foreach ($item in $wanted) {
-                $version = $versions | Where-Object { $_.id -eq $item.Value }
-                if (-not $version) { throw "modrinth has no $($item.Name) $($item.Value)" }
-                $file = $version.files | Sort-Object primary -Descending | Select-Object -First 1
-                $name = if ($kind -eq 'mods') { $file.filename } else { $item.Name }
-                if ($instance.Value.off -contains $item.Name) { $name += '.disabled' }
-                $live = $have[$file.hashes.sha1]
-                if (-not $live) { @{ to = Join-Path $folder $name; url = $file.url; sha1 = $file.hashes.sha1 }; continue }
-                if ($live.Name -cne $name) { Rename-Item -LiteralPath $live.FullName $name }
-                $have.Remove($file.hashes.sha1)
-            }
-            if ($have.Count) {
-                $known = Get-Modrinth 'version_files' @{ hashes = @($have.Keys); algorithm = 'sha1' }
-                foreach ($old in $known.PSObject.Properties) {
-                    if ($versions.project_id -notcontains $old.Value.project_id) { continue }
-                    Move-Item -LiteralPath $have[$old.Name].FullName (New-Folder (Join-Path $keep "$($instance.Name)\$kind")) -Force
-                }
-            }
-            $index = Join-Path $folder '.index'
-            if ($missing -and (Test-Path -LiteralPath $index)) { Move-Item -LiteralPath $index (New-Folder (Join-Path $keep "$($instance.Name)\$kind")) }
-            foreach ($item in $missing) {
-                (New-Object Net.WebClient).DownloadFile($item.url, $item.to)
-                if ((Get-FileHash -LiteralPath $item.to -Algorithm SHA1).Hash -ne $item.sha1) {
-                    Remove-Item -LiteralPath $item.to
-                    throw "$(Split-Path $item.to -Leaf) doesn't match its checksum"
-                }
-                $new++
-            }
+function Set-Minecraft {
+    $copied = foreach ($from in Get-ChildItem (Join-Path $config 'prism\instances\*\minecraft') -Directory) {
+        $to = Join-Path $env:APPDATA "PrismLauncher\instances\$($from.Parent.Name)\minecraft"
+        if (Test-Path -LiteralPath (Join-Path $to 'mods')) { continue }
+        foreach ($name in 'mods', 'resourcepacks', 'saves') {
+            $folder = Join-Path $from.FullName $name
+            if (-not (Test-Path -LiteralPath $folder)) { continue }
+            Run "$env:SystemRoot\System32\robocopy.exe" @($folder, (Join-Path $to $name), '/E', '/NJH', '/NJS', '/NFL', '/NDL') -ok (0..7) -log 'minecraft'
         }
+        $from.Parent.Name
     }
-    if ($new) { "$new new" } else { 'up to date' }
-}
-
-function Save-Mods {
-    $file = Join-Path $config 'mods.json'
-    $unknown = @()
-    $list = foreach ($instance in (Read-Json $file).PSObject.Properties.Name) {
-        $maps = [ordered]@{ mods = @{}; off = @(); resourcepacks = @{} }
-        foreach ($kind in 'mods', 'resourcepacks') {
-            $have = Get-Hashes (Join-Path (Get-Game $instance) $kind)
-            $known = Get-Modrinth 'version_files' @{ hashes = @($have.Keys); algorithm = 'sha1' }
-            $projects = Get-Modrinth "projects?ids=$([Uri]::EscapeDataString((ConvertTo-Json @($known.PSObject.Properties.Value.project_id) -Compress)))"
-            foreach ($hash in $have.Keys) {
-                $name = $have[$hash].Name -replace '\.disabled$'
-                $version = $known.$hash
-                if (-not $version) { $unknown += $name; continue }
-                if ($kind -eq 'mods') { $name = ($projects | Where-Object { $_.id -eq $version.project_id }).slug }
-                $maps[$kind][$name] = $version.id
-                if ($have[$hash].Extension -eq '.disabled') { $maps.off += $name }
-            }
-        }
-        $mods, $packs = foreach ($kind in 'mods', 'resourcepacks') {
-            ($maps[$kind].Keys | Sort-Object | ForEach-Object { '      "{0}": "{1}"' -f $_, $maps[$kind][$_] }) -join ",`n"
-        }
-        $off = ($maps.off | Sort-Object | ForEach-Object { '"{0}"' -f $_ }) -join ', '
-        '  "{0}": {{{4}    "mods": {{{4}{1}{4}    }},{4}    "off": [{2}],{4}    "resourcepacks": {{{4}{3}{4}    }}{4}  }}' -f $instance, $mods, $off, $packs, "`n"
-    }
-    [IO.File]::WriteAllText($file, "{`n$($list -join ",`n")`n}`n")
-    if ($unknown) { "saved, not on modrinth: $($unknown -join ', ')" } else { 'saved' }
+    if ($copied) { "mods, packs and worlds for $($copied -join ' and ')" } else { 'yours are left alone' }
 }
 
 function Set-Startup {
@@ -265,27 +184,27 @@ function Set-LibreWolf {
     }
     Copy-Item (Join-Path $config 'librewolf\chrome'), (Join-Path $config 'librewolf\customKeys.json') $folder -Recurse -Force
     Run (Get-Python) @((Join-Path $PSScriptRoot 'darkreader.py'), (Join-Path $folder 'storage-sync-v2.sqlite'), (Join-Path $config 'librewolf\darkreader.json')) -log 'darkreader'
+    Run (Get-Python) @((Join-Path $PSScriptRoot 'bitwarden.py'), $exe, $folder, (Join-Path $config 'private\bitwarden.json')) -log 'bitwarden'
     'extensions, settings and theme'
 }
 
 function Set-Obsidian {
-    $vault = Join-Path $root 'obsidian'
-    if (-not (Test-Path -LiteralPath $vault)) {
-        Run (Join-Path $env:ProgramFiles 'Git\cmd\git.exe') @('clone', '-o', 'forgejo', 'https://forgejo.hcg-leo.duckdns.org/hcg-leo/obsidian', $vault) -log 'obsidian'
-    }
+    $vault = Join-Path $config 'obsidian'
+    if (-not (Test-Path -LiteralPath $vault)) { throw 'put the vault in config\obsidian first' }
     $file = Join-Path (New-Folder (Join-Path $env:APPDATA 'obsidian')) 'obsidian.json'
     $settings = if (Test-Path $file) { Read-Json $file } else { [pscustomobject]@{ vaults = [pscustomobject]@{}; frame = 'hidden' } }
     $vaults = $settings.vaults.PSObject.Properties
     if (@($vaults | ForEach-Object { $_.Value.path }) -contains $vault) { return 'up to date' }
-    foreach ($old in @($vaults | Where-Object { -not (Test-Path -LiteralPath $_.Value.path) })) { $vaults.Remove($old.Name) }
-    $vaults.Add([Management.Automation.PSNoteProperty]::new([guid]::NewGuid().ToString('n').Substring(0, 16), @{ path = $vault; ts = [DateTimeOffset]::Now.ToUnixTimeMilliseconds(); open = $true }))
+    $moved = $vaults | Where-Object { (Split-Path $_.Value.path -Leaf) -eq 'obsidian' -and -not (Test-Path -LiteralPath $_.Value.path) } | Select-Object -First 1
+    if ($moved) { $moved.Value.path = $vault }
+    else { $vaults.Add([Management.Automation.PSNoteProperty]::new([guid]::NewGuid().ToString('n').Substring(0, 16), @{ path = $vault; ts = [DateTimeOffset]::Now.ToUnixTimeMilliseconds(); open = $true })) }
     [IO.File]::WriteAllText($file, ($settings | ConvertTo-Json -Depth 5 -Compress))
-    'vault added'
+    'config\obsidian'
 }
 
 function Invoke-Config($names) {
     Write-Title 'config'
-    $special = [ordered]@{ 'librewolf' = { Set-LibreWolf }; 'mods' = { Sync-Mods }; 'obsidian' = { Set-Obsidian }; 'saves' = { Sync-Saves }; 'startup' = { Set-Startup } }
+    $special = [ordered]@{ 'librewolf' = { Set-LibreWolf }; 'minecraft' = { Set-Minecraft }; 'obsidian' = { Set-Obsidian }; 'startup' = { Set-Startup } }
     $files = @($names | Where-Object { $_ -and -not $special.Contains($_) })
     foreach ($item in $(if ($files -or -not $names) { Select-Named (Read-Json (Join-Path $config 'files.json')) $files 'config' })) {
         Step $item.name $(if ($Plan) { "$(Copy-Config $item), $($item.to)" }) { Copy-Config $item }
@@ -297,8 +216,6 @@ function Invoke-Config($names) {
 
 function Invoke-Save($names) {
     Write-Title 'save'
-    if (-not $names -or $names -contains 'mods') { Step 'mods' 'list the live mods in config\mods.json' { Save-Mods } }
-    if ($names -and -not ($names = @($names | Where-Object { $_ -ne 'mods' }))) { return }
     foreach ($item in Select-Named (Read-Json (Join-Path $config 'files.json')) $names 'config') {
         if (-not $item.nosave) { Step $item.name "copy back into config\$($item.from)" { Save-Config $item } }
     }

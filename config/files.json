@@ -2,7 +2,6 @@
   { "name": "git", "from": "git", "to": "%USERPROFILE%", "nosave": true },
   { "name": "powershell", "from": "powershell", "to": "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\LocalState", "skip": ["*.ps1"] },
   { "name": "powershell", "from": "powershell", "to": "%DOCUMENTS%\\WindowsPowerShell", "skip": ["*.json"] },
-  { "name": "lazygit", "from": "lazygit", "to": "%LOCALAPPDATA%\\lazygit" },
   { "name": "zed", "from": "zed", "to": "%APPDATA%\\Zed" },
   { "name": "discord", "from": "discord", "to": "%APPDATA%\\RustCord\\RustCord\\config", "expand": ["rencord.json"], "merge": ["prefs.json"] },
   { "name": "altsnap", "from": "altsnap", "to": "%APPDATA%\\AltSnap" },

@@ -14,8 +14,6 @@
   { "name": "localsend", "source": "localsend/localsend", "tag": "v1.19.1", "patch": "patches\\localsend.patch", "check": "%LOCALAPPDATA%\\Programs\\LocalSend\\localsend_app.exe" },
   { "name": "lightcraft", "source": "storytold/lightcraft", "extra": true, "check": "%LOCALAPPDATA%\\Programs\\LightCraft\\lightcraft.exe" },
 
-  { "name": "manga", "repo": "Girbons/comics-downloader", "asset": "^comics-downloader-win-x86-64\\.exe$", "bin": ["comics-downloader-win-x86-64.exe"], "check": "%LOCALAPPDATA%\\Programs\\bin\\comics-downloader-win-x86-64.exe" },
-  { "name": "lazygit", "repo": "jesseduffield/lazygit", "asset": "^lazygit_[\\d.]+_windows_x86_64\\.zip$", "bin": ["lazygit.exe"], "check": "%LOCALAPPDATA%\\Programs\\bin\\lazygit.exe" },
   { "name": "ffmpeg", "repo": "yt-dlp/FFmpeg-Builds", "asset": "^ffmpeg-master-latest-win64-gpl\\.zip$", "bin": ["ffmpeg.exe", "ffprobe.exe"], "check": "%LOCALAPPDATA%\\Programs\\bin\\ffmpeg.exe" },
   { "name": "deno", "repo": "denoland/deno", "asset": "^deno-x86_64-pc-windows-msvc\\.zip$", "bin": ["deno.exe"], "check": "%LOCALAPPDATA%\\Programs\\bin\\deno.exe" },
   { "name": "terminal", "winget": "Microsoft.WindowsTerminal", "check": "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\wt.exe" },

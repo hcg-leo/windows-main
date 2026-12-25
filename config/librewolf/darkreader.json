@@ -23,6 +23,7 @@
     "*.proton.me",
     "icloud.com",
     "claude.ai",
-    "*.hcg-leo.duckdns.org"
+    "*.hcg-leo.duckdns.org",
+    "duckduckgo.com"
   ]
 }

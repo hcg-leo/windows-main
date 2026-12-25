@@ -4,7 +4,6 @@
   "autosave": { "after_delay": { "milliseconds": 1000 } },
   "format_on_save": "modifications",
   "prettier": { "allowed": true },
-  "focus_follows_mouse": { "enabled": true },
   "mouse_wheel_zoom": true,
   "auto_update": false,
   "disable_ai": true,

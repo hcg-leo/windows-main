@@ -13,7 +13,7 @@
   ],
   "controlStyles": [
     {
-      "target": "Frame#StartFrame, StartDocked.NavigationPaneView#NavigationPane, Grid#NavPanePlaceholder, Grid#UndockedRoot, Windows.UI.Xaml.Shapes.Rectangle#MaxHeightEnforcer, Border#AcrylicOverlay",
+      "target": "Frame#StartFrame, StartDocked.UserTileView, StartDocked.AppListView#NavigationPanePlacesListView, Windows.UI.Xaml.Shapes.Rectangle#MaxHeightEnforcer, Border#AcrylicOverlay",
       "styles": [
         "Visibility=Collapsed"
       ]
@@ -35,6 +35,31 @@
       "styles": [
         "Grid.Row=0",
         "VerticalAlignment=Top"
+      ]
+    },
+    {
+      "target": "Grid#NavPanePlaceholder",
+      "styles": [
+        "Grid.Row=0",
+        "VerticalAlignment=Top",
+        "HorizontalAlignment=Right",
+        "Margin=0,-4,-3,0"
+      ]
+    },
+    {
+      "target": "StartDocked.NavigationPaneButton#PowerButton > Grid@CommonStates > Border",
+      "styles": [
+        "CornerRadius=0",
+        "BorderThickness=0",
+        "Background@PointerOver=$press",
+        "Background@Pressed=$strong"
+      ]
+    },
+    {
+      "target": "StartMenu.SearchBoxToggleButton > Grid > Rectangle#TextCaret",
+      "styles": [
+        "Margin=17,0,0,1",
+        "Fill=#e6dcc4"
       ]
     },
     {

@@ -119,6 +119,8 @@
     --color-prettylights-syntax-variable: #d8dee9 !important;
   }
 
+
+  .header-logged-out { background-color: #2e3440 !important; }
 }
 
 @-moz-document domain("youtube.com") {
@@ -635,6 +637,12 @@
   }
 
   .cloudos-toolbar { background-color: #2e3440 !important; }
+
+  .homepage-gradient-background { background: #2e3440 !important; }
+  .homepage-gradient-background::before, .homepage-gradient-background::after { display: none !important; }
+  .header-container-background, .cloudos-toolbar { background: #2e3440 !important; backdrop-filter: none !important; }
+  .tile, .app-library, .tile .content, .tile .banner { background: #3b4252 !important; backdrop-filter: none !important; box-shadow: none !important; }
+  .tile .banner { border-bottom: 1px solid #4c566a !important; }
 }
 
 @-moz-document domain("claude.ai") {
@@ -753,6 +761,16 @@
   }
 
   html, body { background-color: #2e3440 !important; color: #d8dee9 !important; }
+
+  .bg-surface-0, .bg-surface-1 { background-color: #2e3440 !important; }
+  .bg-surface-2, .bg-surface-3 { background-color: #3b4252 !important; }
+}
+
+@-moz-document domain("duckduckgo.com") {
+  [class*="queryWrap"], [class$="sideMenu"], [class*="sideMenu "], .nav-menu--slideout, .set-tab, .set-browser-promo { background: #3b4252 !important; color: #d8dee9 !important; }
+  .set-tab.is-active, .btn--primary, .frm__switch__inp:checked + .frm__switch__label { background: #88c0d0 !important; border-color: #88c0d0 !important; color: #2e3440 !important; }
+  .frm__switch__inp:checked + .frm__switch__label *, .btn--primary * { color: #2e3440 !important; }
+  .set-main a:not(.btn, .set-tab), .cloudsave ~ * a:not(.btn) { color: #88c0d0 !important; }
 }
 
 @-moz-document domain("vaultwarden.hcg-leo.duckdns.org") {
@@ -889,4 +907,246 @@
 
   html, body { background: #2e3440 !important; color: #d8dee9 !important; }
   input, button, select, textarea { background: #3b4252 !important; color: #d8dee9 !important; border: 1px solid #4c566a !important; }
+}
+
+@-moz-document url-prefix("moz-extension://") {
+  html.browser_firefox {
+    color-scheme: dark !important;
+    background: #2e3440 !important;
+    --font-sans: "Geist Mono" !important;
+    --font-serif: "Geist Mono" !important;
+    --font-mono: "Geist Mono" !important;
+    --color-hover-default: rgb(136 192 208 / 0.1) !important;
+    --tw-ring-offset-color: #2e3440 !important;
+    --color-background: 59 66 82 !important;
+    --color-background-alt: 46 52 64 !important;
+    --color-background-alt2: 59 66 82 !important;
+    --color-background-alt3: 59 66 82 !important;
+    --color-background-alt4: 46 52 64 !important;
+    --color-primary-100: 67 76 94 !important;
+    --color-primary-300: 76 86 106 !important;
+    --color-primary-600: 136 192 208 !important;
+    --color-primary-700: 143 188 187 !important;
+    --color-secondary-100: 67 76 94 !important;
+    --color-secondary-300: 76 86 106 !important;
+    --color-secondary-500: 123 136 161 !important;
+    --color-secondary-600: 123 136 161 !important;
+    --color-secondary-700: 216 222 233 !important;
+    --color-success-100: 67 76 94 !important;
+    --color-success-600: 163 190 140 !important;
+    --color-success-700: 163 190 140 !important;
+    --color-danger-100: 67 76 94 !important;
+    --color-danger-600: 191 97 106 !important;
+    --color-danger-700: 191 97 106 !important;
+    --color-warning-100: 67 76 94 !important;
+    --color-warning-600: 235 203 139 !important;
+    --color-warning-700: 235 203 139 !important;
+    --color-info-100: 67 76 94 !important;
+    --color-info-600: 129 161 193 !important;
+    --color-info-700: 136 192 208 !important;
+    --color-notification-100: 67 76 94 !important;
+    --color-notification-600: 180 142 173 !important;
+    --color-text-main: 216 222 233 !important;
+    --color-text-muted: 123 136 161 !important;
+    --color-text-contrast: 46 52 64 !important;
+    --color-text-alt2: 236 239 244 !important;
+    --color-text-code: 180 142 173 !important;
+    --color-marketing-logo: 236 239 244 !important;
+    --color-bw-blue: 136 192 208 !important;
+    --color-illustration-stroke: #2e3440 !important;
+    --color-illustration-fill-primary: #d8dee9 !important;
+    --color-illustration-fill-secondary: #88c0d0 !important;
+    --color-illustration-fill-tertiary: #8fbcbb !important;
+    --color-illustration-fill-accent: #8fbcbb !important;
+    --color-illustration-logo: 236 239 244 !important;
+    --color-fg-contrast: #2e3440 !important;
+    --color-fg-contrast-strong: #4c566a !important;
+    --color-fg-heading: #eceff4 !important;
+    --color-fg-body: #d8dee9 !important;
+    --color-fg-body-subtle: #7b88a1 !important;
+    --color-fg-inactive: #4c566a !important;
+    --color-fg-brand-soft: #81a1c1 !important;
+    --color-fg-brand: #88c0d0 !important;
+    --color-fg-brand-strong: #8fbcbb !important;
+    --color-fg-success: #a3be8c !important;
+    --color-fg-success-strong: #a3be8c !important;
+    --color-fg-danger: #bf616a !important;
+    --color-fg-danger-strong: #bf616a !important;
+    --color-fg-warning: #ebcb8b !important;
+    --color-fg-warning-strong: #ebcb8b !important;
+    --color-fg-sensitive: #b48ead !important;
+    --color-fg-accent-primary-soft: #8fbcbb !important;
+    --color-fg-accent-primary: #8fbcbb !important;
+    --color-fg-accent-primary-strong: #8fbcbb !important;
+    --color-fg-accent-secondary-soft: #d08770 !important;
+    --color-fg-accent-secondary: #d08770 !important;
+    --color-fg-accent-secondary-strong: #d08770 !important;
+    --color-fg-accent-tertiary-soft: #b48ead !important;
+    --color-fg-accent-tertiary: #b48ead !important;
+    --color-fg-accent-tertiary-strong: #b48ead !important;
+    --color-bg-primary: #3b4252 !important;
+    --color-bg-secondary: #434c5e !important;
+    --color-bg-tertiary: #2e3440 !important;
+    --color-bg-quaternary: #4c566a !important;
+    --color-bg-inactive: #2e3440 !important;
+    --color-bg-gray: #7b88a1 !important;
+    --color-bg-gray-strong: #7b88a1 !important;
+    --color-bg-contrast-soft: #d8dee9 !important;
+    --color-bg-contrast: #e5e9f0 !important;
+    --color-bg-contrast-strong: #eceff4 !important;
+    --color-bg-brand-softer: #3b4252 !important;
+    --color-bg-brand-soft: #434c5e !important;
+    --color-bg-brand-medium: #4c566a !important;
+    --color-bg-brand: #88c0d0 !important;
+    --color-bg-brand-strong: #8fbcbb !important;
+    --color-bg-brand-stronger: #d8dee9 !important;
+    --color-bg-success-soft: #3b4252 !important;
+    --color-bg-success-medium: #434c5e !important;
+    --color-bg-success: #a3be8c !important;
+    --color-bg-success-strong: #a3be8c !important;
+    --color-bg-danger-soft: #3b4252 !important;
+    --color-bg-danger-medium: #434c5e !important;
+    --color-bg-danger: #bf616a !important;
+    --color-bg-danger-strong: #bf616a !important;
+    --color-bg-warning-soft: #3b4252 !important;
+    --color-bg-warning-medium: #434c5e !important;
+    --color-bg-warning: #ebcb8b !important;
+    --color-bg-warning-strong: #ebcb8b !important;
+    --color-bg-accent-primary-soft: #3b4252 !important;
+    --color-bg-accent-primary-medium: #434c5e !important;
+    --color-bg-accent-primary: #8fbcbb !important;
+    --color-bg-accent-primary-strong: #8fbcbb !important;
+    --color-bg-accent-primary-stronger: #8fbcbb !important;
+    --color-bg-accent-secondary-soft: #3b4252 !important;
+    --color-bg-accent-secondary-medium: #434c5e !important;
+    --color-bg-accent-secondary: #d08770 !important;
+    --color-bg-accent-tertiary-soft: #3b4252 !important;
+    --color-bg-accent-tertiary-medium: #434c5e !important;
+    --color-bg-accent-tertiary: #b48ead !important;
+    --color-bg-avatar-teal: #8fbcbb !important;
+    --color-bg-avatar-teal-hover: #8fbcbb !important;
+    --color-bg-avatar-coral: #d08770 !important;
+    --color-bg-avatar-coral-hover: #d08770 !important;
+    --color-bg-avatar-brand: #5e81ac !important;
+    --color-bg-avatar-brand-hover: #81a1c1 !important;
+    --color-bg-avatar-green: #a3be8c !important;
+    --color-bg-avatar-green-hover: #a3be8c !important;
+    --color-bg-avatar-purple: #b48ead !important;
+    --color-bg-avatar-purple-hover: #b48ead !important;
+    --color-bg-decorative-brand: #434c5e !important;
+    --color-fg-decorative-brand: #88c0d0 !important;
+    --color-border-decorative-brand: #4c566a !important;
+    --color-bg-decorative-brand-bold: #81a1c1 !important;
+    --color-fg-decorative-brand-bold: #eceff4 !important;
+    --color-border-decorative-brand-bold: #81a1c1 !important;
+    --color-bg-decorative-teal: #434c5e !important;
+    --color-fg-decorative-teal: #8fbcbb !important;
+    --color-border-decorative-teal: #4c566a !important;
+    --color-bg-decorative-teal-bold: #8fbcbb !important;
+    --color-fg-decorative-teal-bold: #eceff4 !important;
+    --color-border-decorative-teal-bold: #8fbcbb !important;
+    --color-bg-decorative-green: #434c5e !important;
+    --color-fg-decorative-green: #a3be8c !important;
+    --color-border-decorative-green: #4c566a !important;
+    --color-bg-decorative-green-bold: #a3be8c !important;
+    --color-fg-decorative-green-bold: #eceff4 !important;
+    --color-border-decorative-green-bold: #a3be8c !important;
+    --color-bg-decorative-orange: #434c5e !important;
+    --color-fg-decorative-orange: #ebcb8b !important;
+    --color-border-decorative-orange: #4c566a !important;
+    --color-bg-decorative-orange-bold: #ebcb8b !important;
+    --color-fg-decorative-orange-bold: #eceff4 !important;
+    --color-border-decorative-orange-bold: #ebcb8b !important;
+    --color-bg-decorative-red: #434c5e !important;
+    --color-fg-decorative-red: #bf616a !important;
+    --color-border-decorative-red: #4c566a !important;
+    --color-bg-decorative-red-bold: #bf616a !important;
+    --color-fg-decorative-red-bold: #eceff4 !important;
+    --color-border-decorative-red-bold: #bf616a !important;
+    --color-bg-decorative-purple: #434c5e !important;
+    --color-fg-decorative-purple: #b48ead !important;
+    --color-border-decorative-purple: #4c566a !important;
+    --color-bg-decorative-purple-bold: #b48ead !important;
+    --color-fg-decorative-purple-bold: #eceff4 !important;
+    --color-border-decorative-purple-bold: #b48ead !important;
+    --color-bg-decorative-gray: #434c5e !important;
+    --color-fg-decorative-gray: #d8dee9 !important;
+    --color-border-decorative-gray: #4c566a !important;
+    --color-bg-decorative-gray-bold: #4c566a !important;
+    --color-fg-decorative-gray-bold: #eceff4 !important;
+    --color-border-decorative-gray-bold: #7b88a1 !important;
+    --color-bg-hover: rgb(236 239 244 / 0.05) !important;
+    --color-bg-hover-contrast: rgb(46 52 64 / 0.05) !important;
+    --color-bg-overlay: rgb(46 52 64 / 0.65) !important;
+    --color-border-muted: #3b4252 !important;
+    --color-border-light: #434c5e !important;
+    --color-border-base: #4c566a !important;
+    --color-border-strong: #7b88a1 !important;
+    --color-border-stronger: #7b88a1 !important;
+    --color-border-buffer: #2e3440 !important;
+    --color-border-brand-soft: #4c566a !important;
+    --color-border-brand: #88c0d0 !important;
+    --color-border-brand-strong: #8fbcbb !important;
+    --color-border-success-soft: #4c566a !important;
+    --color-border-success: #a3be8c !important;
+    --color-border-success-strong: #a3be8c !important;
+    --color-border-danger-soft: #4c566a !important;
+    --color-border-danger: #bf616a !important;
+    --color-border-danger-strong: #bf616a !important;
+    --color-border-warning-soft: #4c566a !important;
+    --color-border-warning: #ebcb8b !important;
+    --color-border-warning-strong: #ebcb8b !important;
+    --color-border-accent-primary-soft: #4c566a !important;
+    --color-border-accent-primary: #8fbcbb !important;
+    --color-border-accent-primary-strong: #8fbcbb !important;
+    --color-border-accent-secondary-soft: #4c566a !important;
+    --color-border-accent-secondary: #d08770 !important;
+    --color-border-accent-tertiary-soft: #4c566a !important;
+    --color-border-accent-tertiary: #b48ead !important;
+    --color-border-focus: #eceff4 !important;
+    --color-border-focus-contrast: #2e3440 !important;
+    --color-nav-border: rgb(236 239 244 / 0.25) !important;
+    --color-nav-fg-body: #eceff4 !important;
+    --color-nav-border-focus: #eceff4 !important;
+    --color-nav-bg-brand-soft: #4c566a !important;
+    --color-nav-bg-brand: #434c5e !important;
+    --color-nav-bg-brand-hover: rgb(76 86 106 / 0.6) !important;
+    --color-nav-bg-admin-soft: #434c5e !important;
+    --color-nav-bg-admin: #2e3440 !important;
+    --color-nav-bg-admin-hover: rgb(67 76 94 / 0.6) !important;
+    --color-nav-fg-primary: #eceff4 !important;
+    --color-nav-fg-secondary: #eceff4 !important;
+    --color-nav-bg-primary: #434c5e !important;
+    --color-nav-bg-secondary: #434c5e !important;
+    --color-nav-bg-primary-strong: #4c566a !important;
+    --color-nav-bg-secondary-strong: #4c566a !important;
+    --color-nav-bg-primary-hover: rgb(123 136 161 / 0.2) !important;
+    --color-nav-bg-secondary-hover: rgb(123 136 161 / 0.2) !important;
+    --color-nav-bg-primary-hover-strong: rgb(123 136 161 / 0.6) !important;
+    --color-nav-bg-secondary-hover-strong: rgb(123 136 161 / 0.6) !important;
+    --color-nav-border-primary: #4c566a !important;
+    --color-nav-border-secondary: #4c566a !important;
+    --color-nav-border-primary-focus: #eceff4 !important;
+    --color-nav-border-secondary-focus: #eceff4 !important;
+  }
+
+  html.browser_firefox body { background: #2e3440 !important; color: #d8dee9 !important; }
+  html.browser_firefox bit-svg.tw-absolute.tw-inset-0 { display: none !important; }
+}
+
+@-moz-document regexp("moz-extension://[^/]+/(notification/bar|overlay/menu-list)\\.html.*") {
+  * {
+    font-family: "Geist Mono" !important;
+    color: #d8dee9 !important;
+    border-color: #4c566a !important;
+    box-shadow: none !important;
+  }
+
+  div, header, ul, li, select, option, input { background-color: #2e3440 !important; }
+  button { background-color: transparent !important; border-color: transparent !important; }
+  button:not(:has(svg, img)) { background-color: #88c0d0 !important; }
+  button:not(:has(svg, img)), button:not(:has(svg, img)) * { color: #2e3440 !important; }
+  li:hover, li:hover div, li:focus-within, li:focus-within div, button:has(svg, img):hover { background-color: #3b4252 !important; }
+  svg :is(path, circle, rect, g):not([fill="none"]) { fill: #7b88a1 !important; }
+  a, a * { color: #88c0d0 !important; }
 }

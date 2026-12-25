@@ -41,7 +41,7 @@ Register-ArgumentCompleter -Native -CommandName git, g -ScriptBlock {
     $list | Where-Object { $_ -like "$word*" } | ForEach-Object { if ($_ -match ' ') { "'$_'" } else { $_ } }
 }
 
-function g { if ($args) { git @args } else { lazygit } }
+Set-Alias g git
 
 if (Get-Module PSReadLine) {
     Set-PSReadLineOption -BellStyle None -HistoryNoDuplicates -Colors @{
@@ -59,8 +59,4 @@ $media = "$HOME\Desktop\windows\media"
 
 function music($playlist) {
     while ($url = Read-Host 'url') { yt-dlp -x --audio-format mp3 --embed-metadata --embed-thumbnail --convert-thumbnails jpg -o "$media\music\$playlist\%(title)s.%(ext)s" $url }
-}
-
-function manga($name, $url) {
-    comics-downloader-win-x86-64 -format=epub "-custom-comic-name=$name" "-url=$url" "-output=$media\manga"
 }
