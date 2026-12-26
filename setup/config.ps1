@@ -128,12 +128,28 @@ function Set-Minecraft {
     if ($copied) { "mods, packs and worlds for $($copied -join ' and ')" } else { 'yours are left alone' }
 }
 
+function Start-Script($names) {
+    foreach ($name in $names) { Start-ScheduledTask $name '\windows-setup\' -ErrorAction SilentlyContinue }
+}
+
 function Set-Startup {
-    $folder = [Environment]::GetFolderPath('Startup', 'Create')
-    New-Shortcut (Join-Path $folder 'AltSnap.lnk') (Join-Path $env:APPDATA 'AltSnap\AltSnap.exe')
+    $me = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    $when = New-ScheduledTaskTrigger -AtLogOn -User $me
+    $who = New-ScheduledTaskPrincipal -UserId $me -LogonType Interactive -RunLevel Limited
     $ahk = Join-Path $programs 'AutoHotkey'
-    New-Shortcut (Join-Path $folder 'wm.lnk') (Join-Path $ahk 'AutoHotkey64.exe') '"wm.ahk"' $ahk
-    'altsnap and wm'
+    $snap = Join-Path $env:APPDATA 'AltSnap'
+    foreach ($name in 'wm', 'ui', 'revert') { Set-Task $name (Join-Path $ahk 'AutoHotkey64.exe') "$name.ahk" $ahk $when $who }
+    Set-Task 'altsnap' (Join-Path $snap 'AltSnap.exe') '' $snap $when $who
+    $pods = Join-Path $env:ProgramFiles 'WPods'
+    if (Test-Path "$pods\WPods.exe") {
+        Set-Task 'wpods' "$pods\WPods.exe" '--startup' $pods $when $who
+        Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' 'WPods' -ErrorAction SilentlyContinue
+        if (-not (Get-Process WPods -ErrorAction SilentlyContinue)) { Start-Script 'wpods' }
+    }
+    foreach ($name in 'wm', 'ui', 'revert', 'AltSnap') { Remove-Item (Join-Path ([Environment]::GetFolderPath('Startup', 'Create')) "$name.lnk") -ErrorAction SilentlyContinue }
+    if (-not (Get-Process AltSnap -ErrorAction SilentlyContinue)) { Start-Script 'altsnap' }
+    Start-Script 'wm', 'ui', 'revert'
+    'bar, keys, altsnap and wpods'
 }
 
 function Set-Policy($key, $extensions) {
@@ -183,7 +199,7 @@ function Set-LibreWolf {
         if (-not $folder) { throw 'librewolf made no profile, open it once and run setup config again' }
     }
     Copy-Item (Join-Path $config 'librewolf\chrome'), (Join-Path $config 'librewolf\customKeys.json') $folder -Recurse -Force
-    Run (Get-Python) @((Join-Path $PSScriptRoot 'darkreader.py'), (Join-Path $folder 'storage-sync-v2.sqlite'), (Join-Path $config 'librewolf\darkreader.json')) -log 'darkreader'
+    Run (Get-Python) @((Join-Path $PSScriptRoot 'addons.py'), (Join-Path $folder 'storage-sync-v2.sqlite'), (Join-Path $config 'librewolf')) -log 'addons'
     Run (Get-Python) @((Join-Path $PSScriptRoot 'bitwarden.py'), $exe, $folder, (Join-Path $config 'private\bitwarden.json')) -log 'bitwarden'
     'extensions, settings and theme'
 }
@@ -216,7 +232,9 @@ function Invoke-Config($names) {
 
 function Invoke-Save($names) {
     Write-Title 'save'
-    foreach ($item in Select-Named (Read-Json (Join-Path $config 'files.json')) $names 'config') {
+    $files = @($names | Where-Object { $_ -and $_ -ne 'displays' })
+    foreach ($item in $(if ($files -or -not $names) { Select-Named (Read-Json (Join-Path $config 'files.json')) $files 'config' })) {
         if (-not $item.nosave) { Step $item.name "copy back into config\$($item.from)" { Save-Config $item } }
     }
+    if (-not $names -or $names -contains 'displays') { Step 'displays' 'copy back into config\displays.json' { Save-Displays } }
 }

@@ -70,6 +70,13 @@ function New-Shortcut($path, $target, $arguments, $folder) {
     $link.Save()
 }
 
+function Set-Task($name, $exe, $does, $folder, $when, $who, $priority = 4) {
+    $action = @{ Execute = $exe; WorkingDirectory = $folder }
+    if ($does) { $action.Argument = $does }
+    $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances Parallel -Priority $priority
+    [void](Register-ScheduledTask $name '\windows-setup\' -Action (New-ScheduledTaskAction @action) -Trigger $when -Principal $who -Settings $settings -Force)
+}
+
 function Read-Json($path) {
     $read = [IO.File]::ReadAllText($path) | ConvertFrom-Json
     $read
@@ -93,12 +100,12 @@ function Wait-Network {
     }
 }
 
-foreach ($part in 'apps', 'config', 'windows') { . (Join-Path $PSScriptRoot "$part.ps1") }
+foreach ($part in 'keep', 'apps', 'config', 'displays', 'windows') { . (Join-Path $PSScriptRoot "$part.ps1") }
 
 $commands = [ordered]@{
     'all'        = 'everything'
     'plan'       = 'show what all would do'
-    'windows'    = 'theme, tweaks, fonts, cursors, windhawk'
+    'windows'    = 'theme, tweaks, fonts, cursors'
     'apps'       = 'install or update apps'
     'config'     = 'put configs in place'
     'save'       = 'copy the live configs back into here'

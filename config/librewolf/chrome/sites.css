@@ -119,8 +119,16 @@
     --color-prettylights-syntax-variable: #d8dee9 !important;
   }
 
-
   .header-logged-out { background-color: #2e3440 !important; }
+}
+
+@-moz-document url("https://github.com/"), url("https://github.com/dashboard") {
+  .feed-right-sidebar,
+  aside:has(a[href*="github.blog/changelog"]),
+  [class*="hangelog"],
+  footer {
+    display: none !important;
+  }
 }
 
 @-moz-document domain("youtube.com") {
@@ -237,6 +245,33 @@
   ytd-menu-popup-renderer, ytd-multi-page-menu-renderer, tp-yt-paper-listbox, .ytSearchboxComponentInputBox, .ytSearchboxComponentSearchButton, .ytSearchboxComponentSuggestionsContainer { background: #3b4252 !important; border-color: #4c566a !important; color: #d8dee9 !important; }
   #cinematics, ytd-ambient-mode { display: none !important; }
   .ytp-play-progress, .ytp-swatch-background-color, .ytProgressBarLineProgressBarPlayed { background: #88c0d0 !important; }
+
+  html, #home-page-skeleton, #home-page-skeleton > *, #home-chips {
+    background: #2e3440 !important;
+    border-color: #3b4252 !important;
+  }
+
+  ytd-guide-entry-renderer:has(a:is([title="Shorts"], [href^="/shorts"], [href^="/playables"], [href*="/premium"])),
+  ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+  ytd-guide-section-renderer:has(a:is([href*="/gaming"], [href*="music.youtube.com"], [href*="youtubekids.com"])),
+  ytd-guide-renderer #footer,
+  ytd-rich-section-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-reel-shelf-renderer,
+  grid-shelf-view-model:has(a[href^="/shorts"]),
+  ytd-video-renderer:has(a[href^="/shorts"]),
+  ytd-feed-nudge-renderer,
+  ytd-mealbar-promo-renderer,
+  ytd-merch-shelf-renderer,
+  ytd-ad-slot-renderer,
+  #masthead-ad,
+  #voice-search-button,
+  #comment-teaser,
+  #teaser-carousel,
+  ytd-expandable-metadata-renderer[has-video-summary],
+  ytd-watch-metadata yt-button-view-model:has(button:is([aria-label="Ask"], [aria-label="Thanks"], [aria-label="Clip"], [aria-label="Promote"])) {
+    display: none !important;
+  }
 }
 
 @-moz-document domain("discord.com") {
@@ -373,6 +408,17 @@
 
   [class*="characterBackground"] { background: #2e3440 !important; }
   [class*="characterBackground"] > img, [class*="characterBackground"] > canvas, [class*="notAppAsidePanel"] > canvas { display: none !important; }
+
+  li:has(> div > a:is([href="/store"], [href="/shop"], [href="/quest-home"])),
+  li:has(> a:is([href="/store"], [href="/shop"], [href="/quest-home"])),
+  a:is([href="/store"], [href="/shop"], [href="/quest-home"]),
+  [class*="listItem"]:has([data-list-item-id*="guild-discover-button"], [data-list-item-id*="app-download-button"]),
+  [class*="nowPlayingColumn"],
+  [class*="channelTextArea"] button:is([aria-label*="gift" i], [aria-label*="Nitro"]),
+  [class*="channelAppLauncher"],
+  a[href^="https://support.discord.com"] {
+    display: none !important;
+  }
 }
 
 @-moz-document domain("whatsapp.com") {
@@ -465,6 +511,11 @@
   .xe4h88v, .xe4h88v * { border-color: #4c566a !important; color: #d8dee9 !important; }
   .xe4h88v button, .xe4h88v button * { background-color: #88c0d0 !important; color: #2e3440 !important; }
   .xe4h88v canvas { background-color: #eceff4 !important; outline: 8px solid #eceff4 !important; }
+
+  header div:has(> button:is([aria-label="Channels"], [aria-label="Communities"], [aria-label="Meta AI"])),
+  header :has(button[aria-label="Meta AI"]):not(:has(button[aria-label="Chats"])) + :is(button, :has(button)):not(:has(button:is([aria-label="Media"], [aria-label="Profile"], [aria-label="Settings"], [aria-label="You"]))) {
+    display: none !important;
+  }
 }
 
 @-moz-document domain("proton.me") {
@@ -586,6 +637,11 @@
   }
 
   body, [class*="sign-layout"], [class*="bg-lowered"] { background: #2e3440 !important; }
+
+  .app-infos-compact,
+  [data-testid="cta:upgrade-plan"] {
+    display: none !important;
+  }
 }
 
 @-moz-document domain("icloud.com") {
@@ -636,8 +692,6 @@
     --theme-color-systemIndigo: #b48ead !important;
   }
 
-  .cloudos-toolbar { background-color: #2e3440 !important; }
-
   .homepage-gradient-background { background: #2e3440 !important; }
   .homepage-gradient-background::before, .homepage-gradient-background::after { display: none !important; }
   .header-container-background, .cloudos-toolbar { background: #2e3440 !important; backdrop-filter: none !important; }
@@ -658,6 +712,8 @@
     --cds-page-bg: #2e3440 !important;
     --cds-surface-0: #2e3440 !important;
     --cds-surface-1: #2e3440 !important;
+    --cds-surface-sidebar: #2e3440 !important;
+    --df-web-sidebar-bg: #2e3440 !important;
     --cds-on-primary: #2e3440 !important;
     --cds-ground-line: #2e3440 !important;
     --fill-field: #2e3440 !important;
@@ -686,6 +742,7 @@
     --cds-surface-popover: #3b4252 !important;
     --cds-bg-neutral: #3b4252 !important;
     --cds-border: #3b4252 !important;
+    --cds-border-line: #3b4252 !important;
     --cds-ring-color: #3b4252 !important;
     --cds-fill-secondary: #3b4252 !important;
     --cds-fill-ghost-hover: #3b4252 !important;
@@ -762,11 +819,244 @@
 
   html, body { background-color: #2e3440 !important; color: #d8dee9 !important; }
 
-  .bg-surface-0, .bg-surface-1 { background-color: #2e3440 !important; }
+  .bg-surface-0, .bg-surface-1, [class*="dframe-sidebar"] { background-color: #2e3440 !important; }
   .bg-surface-2, .bg-surface-3 { background-color: #3b4252 !important; }
 }
 
+@-moz-document domain("reddit.com") {
+  :root, .theme-beta, .theme-rpl, .theme-dark, .theme-light {
+    color-scheme: dark !important;
+    --color-neutral-background: #2e3440 !important;
+    --color-neutral-background-weak: #2e3440 !important;
+    --color-neutral-background-canvas: #2e3440 !important;
+    --color-neutral-background-pinned: #2e3440 !important;
+    --color-neutral-background-medium: #2e3440 !important;
+    --color-neutral-background-container: #2e3440 !important;
+    --color-neutral-background-strong: #2e3440 !important;
+    --color-neutral-background-gilded: #2e3440 !important;
+    --color-neutral-background-highlighted: #2e3440 !important;
+    --color-ui-canvas: #2e3440 !important;
+    --color-primary-onBackground: #2e3440 !important;
+    --color-primary-onBackground-selected: #2e3440 !important;
+    --color-primarynext-onBackground: #2e3440 !important;
+    --color-brand-onBackground: #2e3440 !important;
+    --color-caution-onBackground: #2e3440 !important;
+    --color-danger-onBackground: #2e3440 !important;
+    --color-success-onBackground: #2e3440 !important;
+    --color-upvote-onBackground: #2e3440 !important;
+    --color-downvote-onBackground: #2e3440 !important;
+    --color-inverted-neutral-content-strong: #2e3440 !important;
+    --color-inverted-secondary-onBackground: #2e3440 !important;
+    --color-plain-inverted-onBackground: #2e3440 !important;
+    --color-neutral-background-hover: #3b4252 !important;
+    --color-neutral-background-weak-hover: #3b4252 !important;
+    --color-neutral-background-container-hover: #3b4252 !important;
+    --color-neutral-background-container-strong: #3b4252 !important;
+    --color-neutral-background-strong-hover: #3b4252 !important;
+    --color-neutral-background-gilded-hover: #3b4252 !important;
+    --color-neutral-background-highlighted-strong: #3b4252 !important;
+    --color-neutral-background-selected: #3b4252 !important;
+    --color-neutral-border-weak: #3b4252 !important;
+    --color-neutral-border-divider: #3b4252 !important;
+    --color-secondary-background: #3b4252 !important;
+    --color-input-secondary: #3b4252 !important;
+    --color-primary-background-highlighted: #3b4252 !important;
+    --color-danger-background-highlighted: #3b4252 !important;
+    --color-danger-background-disabled: #3b4252 !important;
+    --color-caution-background-highlighted: #3b4252 !important;
+    --color-success-background-highlighted: #3b4252 !important;
+    --color-interactive-background-disabled: #3b4252 !important;
+    --color-tags-admin-background: #3b4252 !important;
+    --color-tags-app-background: #3b4252 !important;
+    --color-tags-author-background: #3b4252 !important;
+    --color-tags-brand-background: #3b4252 !important;
+    --color-tags-caution-background: #3b4252 !important;
+    --color-tags-danger-background: #3b4252 !important;
+    --color-tags-moderator-background: #3b4252 !important;
+    --color-tags-neutral-background: #3b4252 !important;
+    --color-tags-nsfw-background: #3b4252 !important;
+    --color-tags-success-background: #3b4252 !important;
+    --color-tags-verified-background: #3b4252 !important;
+    --color-ui-modalbackground: #3b4252 !important;
+    --color-neutral-background-container-strong-hover: #434c5e !important;
+    --color-secondary-background-hover: #434c5e !important;
+    --color-secondary-background-selected: #434c5e !important;
+    --color-input-secondary-hover: #434c5e !important;
+    --color-interactive-pressed: #434c5e !important;
+    --color-primary-switchBackground: #434c5e !important;
+    --color-primary-switchBackground-hover: #434c5e !important;
+    --color-neutral-border: #4c566a !important;
+    --color-neutral-border-medium: #4c566a !important;
+    --color-primary-border: #4c566a !important;
+    --color-primarynext-border: #4c566a !important;
+    --color-neutral-content-disabled: #4c566a !important;
+    --color-interactive-content-disabled: #4c566a !important;
+    --color-offline: #4c566a !important;
+    --color-global-offline: #4c566a !important;
+    --color-neutral-content-weak: #7b88a1 !important;
+    --color-secondary-weak: #7b88a1 !important;
+    --color-secondary-plain-weak: #7b88a1 !important;
+    --color-neutral-content: #d8dee9 !important;
+    --color-secondary: #d8dee9 !important;
+    --color-secondary-plain: #d8dee9 !important;
+    --color-secondary-onBackground: #d8dee9 !important;
+    --color-plain-onBackground: #d8dee9 !important;
+    --color-tags-app-content: #d8dee9 !important;
+    --color-tags-app-content-weaker: #d8dee9 !important;
+    --color-tags-neutral-content: #d8dee9 !important;
+    --color-tags-neutral-content-weaker: #d8dee9 !important;
+    --color-tags-verified-content: #d8dee9 !important;
+    --color-tags-verified-content-weaker: #d8dee9 !important;
+    --color-neutral-border-strong: #d8dee9 !important;
+    --color-inverted-neutral-background: #d8dee9 !important;
+    --color-neutral-content-strong: #eceff4 !important;
+    --color-secondary-hover: #eceff4 !important;
+    --color-secondary-plain-hover: #eceff4 !important;
+    --color-primarynext-plain-selected: #eceff4 !important;
+    --color-primary-plain-selected: #eceff4 !important;
+    --color-primary: #88c0d0 !important;
+    --color-primary-plain: #88c0d0 !important;
+    --color-primary-background: #88c0d0 !important;
+    --color-primary-background-selected: #88c0d0 !important;
+    --color-primarynext-background: #88c0d0 !important;
+    --color-primarynext-plain: #88c0d0 !important;
+    --color-primary-border-hover: #88c0d0 !important;
+    --color-primarynext-border-hover: #88c0d0 !important;
+    --color-brand-background: #88c0d0 !important;
+    --color-interactive-focused: #88c0d0 !important;
+    --color-primary-switchBackground-selected: #88c0d0 !important;
+    --color-tags-author-content: #88c0d0 !important;
+    --color-tags-author-content-weaker: #88c0d0 !important;
+    --color-tags-brand-content: #88c0d0 !important;
+    --color-tags-brand-content-weaker: #88c0d0 !important;
+    --color-global-brand-orangered: #88c0d0 !important;
+    --color-global-orangered: #88c0d0 !important;
+    --color-primary-hover: #8fbcbb !important;
+    --color-primary-plain-hover: #8fbcbb !important;
+    --color-primary-background-hover: #8fbcbb !important;
+    --color-primarynext-background-hover: #8fbcbb !important;
+    --color-primarynext-plain-hover: #8fbcbb !important;
+    --color-brand-background-hover: #8fbcbb !important;
+    --color-primary-switchBackground-selected-hover: #8fbcbb !important;
+    --color-ai-plain: #8fbcbb !important;
+    --color-ai-plain-hover: #8fbcbb !important;
+    --color-primary-visited: #b48ead !important;
+    --color-primary-plain-visited: #b48ead !important;
+    --color-primarynext-plain-visited: #b48ead !important;
+    --color-downvote-background: #b48ead !important;
+    --color-downvote-background-hover: #b48ead !important;
+    --color-downvote-content: #b48ead !important;
+    --color-downvote-content-weak: #b48ead !important;
+    --color-downvote-plain: #b48ead !important;
+    --color-downvote-plain-weaker: #b48ead !important;
+    --color-tags-nsfw-content: #b48ead !important;
+    --color-tags-nsfw-content-weaker: #b48ead !important;
+    --color-global-nsfw: #b48ead !important;
+    --color-global-nsfw-content: #b48ead !important;
+    --color-upvote-background: #d08770 !important;
+    --color-upvote-background-hover: #d08770 !important;
+    --color-upvote-content: #d08770 !important;
+    --color-upvote-content-weak: #d08770 !important;
+    --color-upvote-plain: #d08770 !important;
+    --color-upvote-plain-weaker: #d08770 !important;
+    --color-tags-admin-content: #d08770 !important;
+    --color-tags-admin-content-weaker: #d08770 !important;
+    --color-global-admin: #d08770 !important;
+    --color-global-admin-content: #d08770 !important;
+    --color-caution-background: #ebcb8b !important;
+    --color-caution-background-hover: #ebcb8b !important;
+    --color-caution-plain: #ebcb8b !important;
+    --color-caution-plain-hover: #ebcb8b !important;
+    --color-favorite: #ebcb8b !important;
+    --color-tags-caution-content: #ebcb8b !important;
+    --color-tags-caution-content-weaker: #ebcb8b !important;
+    --color-global-gold: #ebcb8b !important;
+    --color-global-stars: #ebcb8b !important;
+    --color-success-background: #a3be8c !important;
+    --color-success-background-hover: #a3be8c !important;
+    --color-success-content: #a3be8c !important;
+    --color-success-hover: #a3be8c !important;
+    --color-success-plain: #a3be8c !important;
+    --color-success-plain-hover: #a3be8c !important;
+    --color-online: #a3be8c !important;
+    --color-global-online: #a3be8c !important;
+    --color-global-moderator: #a3be8c !important;
+    --color-global-moderator-content: #a3be8c !important;
+    --color-tags-moderator-content: #a3be8c !important;
+    --color-tags-moderator-content-weaker: #a3be8c !important;
+    --color-tags-success-content: #a3be8c !important;
+    --color-tags-success-content-weaker: #a3be8c !important;
+    --color-danger-background: #bf616a !important;
+    --color-danger-background-hover: #bf616a !important;
+    --color-danger-background-weaker: #bf616a !important;
+    --color-danger-content: #bf616a !important;
+    --color-danger-content-hover: #bf616a !important;
+    --color-danger-plain: #bf616a !important;
+    --color-danger-plain-hover: #bf616a !important;
+    --color-tags-danger-content: #bf616a !important;
+    --color-tags-danger-content-weaker: #bf616a !important;
+  }
+
+  body, reddit-header-large, #left-sidebar-container, #right-sidebar-container > * {
+    background: #2e3440 !important;
+    box-shadow: none !important;
+  }
+
+  shreddit-ad-post,
+  shreddit-comments-page-ad,
+  shreddit-sidebar-ad,
+  #right-rail-experience-root,
+  [data-part="advertise"],
+  [noun="top_nav_signup"],
+  [noun="games_drawer"],
+  [noun="games_drawer"] + hr,
+  #news-posts,
+  #explore-communities,
+  [noun="award_overflow_menu"],
+  #recent-communities-section,
+  nav[aria-label="Reddit resources"],
+  nav[aria-label="Primary"] > a[href="https://redditinc.com"],
+  #reddit-trending-searches-partial-container,
+  #subreddit-banner-img,
+  .masthead div:has(> #subreddit-icon-img-desktop),
+  shreddit-feed shreddit-join-button,
+  community-highlight-carousel,
+  recent-posts,
+  pdp-right-rail,
+  award-button,
+  [slot="related-community-recommendation"],
+  [slot="recommendation-overlay"],
+  #right-sidebar-contents faceplate-tracker[noun$="_menu"],
+  #left-sidebar-container:has(auth-flow-sso-buttons),
+  rpl-modal-card:has(#data-protection-consent-initial-title),
+  shreddit-app:not([pagetype="community"]) #right-sidebar-container {
+    display: none !important;
+  }
+
+  shreddit-app:not([pagetype="community"]) #main-content {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    margin-inline: auto !important;
+  }
+
+  shreddit-post-flair :is(a, span, div) {
+    color: #7b88a1 !important;
+    background: none !important;
+  }
+
+  .button-brand, .button-brand * {
+    color: #2e3440 !important;
+  }
+
+  .masthead > section {
+    top: 0 !important;
+    margin: 16px 0 !important;
+  }
+}
+
 @-moz-document domain("duckduckgo.com") {
+  .header--aside, [data-testid="header-logo"], [data-testid="duckbar"] li:has(a[href*="ia=news"], a[href*="maps"]), .body--serp .footer, [data-testid*="feedback"], [data-testid="privacy-reminder"], [data-layout="related_searches"], [data-testid="sidemenu-button"], [class*="taglineWrap"], [data-testid="pull-tab-scroll-button"], #home-below-the-fold { display: none !important; }
   [class*="queryWrap"], [class$="sideMenu"], [class*="sideMenu "], .nav-menu--slideout, .set-tab, .set-browser-promo { background: #3b4252 !important; color: #d8dee9 !important; }
   .set-tab.is-active, .btn--primary, .frm__switch__inp:checked + .frm__switch__label { background: #88c0d0 !important; border-color: #88c0d0 !important; color: #2e3440 !important; }
   .frm__switch__inp:checked + .frm__switch__label *, .btn--primary * { color: #2e3440 !important; }
@@ -850,40 +1140,18 @@
     --color-primary-700: 129 161 193 !important;
   }
 
+  auth-anon-layout footer,
+  auth-anon-layout .tw-hidden.md\:tw-block,
+  bit-landing-footer,
+  .vw-signup-link {
+    display: none !important;
+  }
 }
 
-@-moz-document domain("jellyfin.hcg-leo.duckdns.org") {
-  :root {
-    color-scheme: dark !important;
-    --jf-palette-background-default: #2e3440 !important;
-    --jf-palette-AppBar-defaultBg: #2e3440 !important;
-    --jf-palette-AppBar-darkBg: #2e3440 !important;
-    --jf-palette-primary-contrastText: #2e3440 !important;
-    --jf-palette-background-paper: #3b4252 !important;
-    --jf-palette-FilledInput-bg: #3b4252 !important;
-    --jf-palette-SnackbarContent-bg: #3b4252 !important;
-    --jf-palette-divider: #3b4252 !important;
-    --jf-palette-action-hover: #3b4252 !important;
-    --jf-palette-TableCell-border: #3b4252 !important;
-    --jf-palette-Button-inheritContainedBg: #3b4252 !important;
-    --jf-palette-Tooltip-bg: #3b4252 !important;
-    --jf-palette-action-selected: #434c5e !important;
-    --jf-palette-FilledInput-hoverBg: #434c5e !important;
-    --jf-palette-Button-inheritContainedHoverBg: #434c5e !important;
-    --jf-palette-text-primary: #d8dee9 !important;
-    --jf-palette-action-active: #d8dee9 !important;
-    --jf-palette-text-secondary: #7b88a1 !important;
-    --jf-palette-text-disabled: #7b88a1 !important;
-    --jf-palette-primary-main: #88c0d0 !important;
-    --jf-palette-primary-light: #88c0d0 !important;
-    --jf-palette-secondary-main: #88c0d0 !important;
-    --jf-palette-primary-dark: #81a1c1 !important;
-    --jf-palette-primary-mainChannel: 136 192 208 !important;
+@-moz-document domain("forgejo.hcg-leo.duckdns.org") {
+  .page-footer {
+    display: none !important;
   }
-
-  .raised, .emby-input, .emby-select, .emby-textarea { background: #3b4252 !important; color: #d8dee9 !important; }
-  .raised:hover, .raised:focus { background: #434c5e !important; }
-  .button-submit { background: #88c0d0 !important; color: #2e3440 !important; }
 }
 
 @-moz-document domain("qbittorrent.hcg-leo.duckdns.org") {
@@ -918,7 +1186,7 @@
     --font-mono: "Geist Mono" !important;
     --color-hover-default: rgb(136 192 208 / 0.1) !important;
     --tw-ring-offset-color: #2e3440 !important;
-    --color-background: 59 66 82 !important;
+    --color-background: 46 52 64 !important;
     --color-background-alt: 46 52 64 !important;
     --color-background-alt2: 59 66 82 !important;
     --color-background-alt3: 59 66 82 !important;
@@ -984,8 +1252,8 @@
     --color-fg-accent-tertiary-soft: #b48ead !important;
     --color-fg-accent-tertiary: #b48ead !important;
     --color-fg-accent-tertiary-strong: #b48ead !important;
-    --color-bg-primary: #3b4252 !important;
-    --color-bg-secondary: #434c5e !important;
+    --color-bg-primary: #2e3440 !important;
+    --color-bg-secondary: #3b4252 !important;
     --color-bg-tertiary: #2e3440 !important;
     --color-bg-quaternary: #4c566a !important;
     --color-bg-inactive: #2e3440 !important;
@@ -1109,15 +1377,15 @@
     --color-nav-fg-body: #eceff4 !important;
     --color-nav-border-focus: #eceff4 !important;
     --color-nav-bg-brand-soft: #4c566a !important;
-    --color-nav-bg-brand: #434c5e !important;
+    --color-nav-bg-brand: #2e3440 !important;
     --color-nav-bg-brand-hover: rgb(76 86 106 / 0.6) !important;
     --color-nav-bg-admin-soft: #434c5e !important;
     --color-nav-bg-admin: #2e3440 !important;
     --color-nav-bg-admin-hover: rgb(67 76 94 / 0.6) !important;
     --color-nav-fg-primary: #eceff4 !important;
     --color-nav-fg-secondary: #eceff4 !important;
-    --color-nav-bg-primary: #434c5e !important;
-    --color-nav-bg-secondary: #434c5e !important;
+    --color-nav-bg-primary: #2e3440 !important;
+    --color-nav-bg-secondary: #2e3440 !important;
     --color-nav-bg-primary-strong: #4c566a !important;
     --color-nav-bg-secondary-strong: #4c566a !important;
     --color-nav-bg-primary-hover: rgb(123 136 161 / 0.2) !important;
@@ -1142,11 +1410,8 @@
     box-shadow: none !important;
   }
 
-  div, header, ul, li, select, option, input { background-color: #2e3440 !important; }
-  button { background-color: transparent !important; border-color: transparent !important; }
-  button:not(:has(svg, img)) { background-color: #88c0d0 !important; }
-  button:not(:has(svg, img)), button:not(:has(svg, img)) * { color: #2e3440 !important; }
-  li:hover, li:hover div, li:focus-within, li:focus-within div, button:has(svg, img):hover { background-color: #3b4252 !important; }
+  html, body, div, header, ul, li, select, option, input, button { background-color: #2e3440 !important; outline-color: #88c0d0 !important; }
   svg :is(path, circle, rect, g):not([fill="none"]) { fill: #7b88a1 !important; }
-  a, a * { color: #88c0d0 !important; }
+  a, a *, li:hover *, button:hover, button:hover * { color: #88c0d0 !important; }
+  button:hover svg :is(path, circle, rect, g):not([fill="none"]) { fill: #88c0d0 !important; }
 }

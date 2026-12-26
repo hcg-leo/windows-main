@@ -1,0 +1,352 @@
+class Nord {
+    static bg := 0x2e3440, line := 0x3b4252, press := 0x434c5e, faint := 0x7b88a1
+    static edge := 0x4c566a, text := 0xd8dee9, bright := 0xeceff4, frost := 0x88c0d0, red := 0xbf616a
+}
+
+Px(size) => Round(size * A_ScreenDPI / 96)
+
+Cell(text, ink, click := "", back := "", square := false) => {x: 0, y: 0, w: 0, h: 0, pad: 0, align: 1, text: String(text), ink: ink, click: click, back: back, square: square}
+
+Label(name, value, click, ink := Nord.text) => (item := Cell(name " " value, ink, click), item.parts := [[name " ", Nord.faint], [String(value), ink]], item)
+
+class Canvas {
+    static all := Map()
+    items := [], hover := 0, mouse := -1, shown := "", edge := 0
+
+    static __New() {
+        for number, name in Map(0x0F, "Paint", 0x14, "Keep", 0x21, "Still", 0x200, "Move", 0x2A3, "Leave", 0x201, "Click", 0x203, "Click", 0x204, "Other", 0x206, "Other", 0x207, "Click", 0x209, "Click")
+            OnMessage(number, ObjBindMethod(this, "Message", name), 5)
+    }
+
+    static Message(name, wide, long, number, hwnd) {
+        if this.all.Has(hwnd)
+            return this.all[hwnd].%name%(wide, long, number)
+    }
+
+    __New(w, h, options := "") {
+        this.gui := Gui("-Caption +ToolWindow +AlwaysOnTop -DPIScale +0x02000000 " options)
+        this.gui.BackColor := Format("{:06x}", Nord.bg)
+        this.hwnd := this.gui.Hwnd, this.passive := InStr(options, "E0x08000000")
+        font := this.Font("Geist Mono", 12.5, 400), this.heavy := this.Font("Segoe UI Black", 14, 900, true)
+        this.page := DllCall("CreateCompatibleDC", "ptr", 0, "ptr")
+        DllCall("SelectObject", "ptr", this.page, "ptr", font), DllCall("SetBkMode", "ptr", this.page, "int", 1)
+        this.brush := DllCall("GetStockObject", "int", 18, "ptr")
+        DllCall("GetTextExtentPoint32", "ptr", this.page, "str", "0000000000", "int", 10, "ptr", size := Buffer(8))
+        this.letter := NumGet(size, "int") / 10
+        this.Size(w, h)
+        Canvas.all[this.hwnd] := this
+    }
+
+    Font(name, size, weight, slant := false) => DllCall("CreateFont", "int", -Px(size), "int", 0, "int", 0, "int", 0, "int", weight, "uint", slant, "uint", 0, "uint", 0, "uint", 1, "uint", 0, "uint", 0, "uint", 5, "uint", 0, "str", name, "ptr")
+
+    Size(w, h) {
+        screen := DllCall("GetDC", "ptr", 0, "ptr"), bitmap := DllCall("CreateCompatibleBitmap", "ptr", screen, "int", w, "int", h, "ptr")
+        DllCall("ReleaseDC", "ptr", 0, "ptr", screen)
+        DllCall("DeleteObject", "ptr", DllCall("SelectObject", "ptr", this.page, "ptr", bitmap, "ptr"))
+        this.w := w, this.h := h, this.shown := ""
+    }
+
+    Width(text) => Ceil(StrLen(text) * this.letter)
+
+    Set(items) {
+        look := ""
+        for item in items
+            look .= item.x "," item.y "," item.w "," item.text "," item.ink "," item.back "`n"
+        this.items := items, hover := this.At(this.mouse)
+        if look != this.shown || hover != this.hover
+            this.shown := look, this.hover := hover, this.Draw()
+    }
+
+    Draw() {
+        this.Fill(0, 0, this.w, this.h, this.edge || Nord.bg)
+        if this.edge
+            this.Fill(1, 1, this.w - 2, this.h - 2, Nord.bg)
+        for index, item in this.items
+            this.Put(index, item)
+        this.Show(0, 0, this.w, this.h)
+    }
+
+    Put(index, item) {
+        back := index = this.hover && item.back = "" ? Nord.line : item.back
+        if back != ""
+            this.Fill(item.x, item.y, item.w, item.h, back)
+        if item.HasOwnProp("line")
+            this.Fill(item.x, item.y, 1, item.h, Nord.edge)
+        if item.HasOwnProp("parts")
+            return this.Parts(item)
+        if item.square
+            mono := DllCall("SelectObject", "ptr", this.page, "ptr", this.heavy, "ptr")
+        DllCall("SetTextColor", "ptr", this.page, "uint", this.Ink(item.ink))
+        DllCall("DrawText", "ptr", this.page, "str", item.text, "int", -1, "ptr", this.Area(item.x + item.pad, item.y, item.w - 2 * item.pad, item.h), "uint", 0x8824 | item.align)
+        if item.square
+            DllCall("SelectObject", "ptr", this.page, "ptr", mono)
+    }
+
+    Parts(item) {
+        x := item.x + (item.w - StrLen(item.text) * this.letter) / 2
+        for part in item.parts {
+            DllCall("SetTextColor", "ptr", this.page, "uint", this.Ink(part[2]))
+            DllCall("DrawText", "ptr", this.page, "str", part[1], "int", -1, "ptr", this.Area(Round(x), item.y, item.w, item.h), "uint", 0x824)
+            x += StrLen(part[1]) * this.letter
+        }
+    }
+
+    Show(x, y, w, h) {
+        screen := DllCall("GetDC", "ptr", this.hwnd, "ptr"), this.Copy(screen, x, y, w, h), DllCall("ReleaseDC", "ptr", this.hwnd, "ptr", screen)
+    }
+
+    Copy(screen, x, y, w, h) => DllCall("BitBlt", "ptr", screen, "int", x, "int", y, "int", w, "int", h, "ptr", this.page, "int", x, "int", y, "uint", 0xCC0020)
+
+    Fill(x, y, w, h, colour) => (DllCall("SetDCBrushColor", "ptr", this.page, "uint", this.Ink(colour)), DllCall("FillRect", "ptr", this.page, "ptr", this.Area(x, y, w, h), "ptr", this.brush))
+
+    Area(x, y, w, h) => (NumPut("int", x, "int", y, "int", x + w, "int", y + h, area := Buffer(16)), area)
+
+    Ink(colour) => (colour & 0xff) << 16 | colour & 0xff00 | colour >> 16
+
+    At(mouse) {
+        x := mouse << 48 >> 48, y := mouse << 32 >> 48
+        for index, item in this.items
+            if item.click && x >= item.x && x < item.x + item.w && y >= item.y && y < item.y + item.h
+                return index
+        return 0
+    }
+
+    Paint(*) {
+        this.Copy(DllCall("BeginPaint", "ptr", this.hwnd, "ptr", paint := Buffer(72), "ptr"), 0, 0, this.w, this.h)
+        DllCall("EndPaint", "ptr", this.hwnd, "ptr", paint)
+        return 0
+    }
+
+    Keep(*) => 1
+
+    Still(*) => this.passive ? 3 : ""
+
+    Move(wide, long, *) {
+        this.mouse := long
+        if (hover := this.At(long)) = this.hover
+            return
+        this.hover := hover, this.Draw()
+        NumPut("uint", 24, "uint", 2, "ptr", this.hwnd, "uint", 0, track := Buffer(24, 0))
+        DllCall("TrackMouseEvent", "ptr", track)
+    }
+
+    Leave(*) => (this.mouse := -1, this.hover := 0, this.Draw())
+
+    Click(wide, long, number) {
+        if index := this.At(long)
+            action := this.items[index].click, action(number > 0x206)
+        return 0
+    }
+
+    Other(wide, long, *) {
+        if (index := this.At(long)) && this.items[index].HasOwnProp("other")
+            action := this.items[index].other, action()
+        return 0
+    }
+}
+
+class Bar {
+    static height := Px(28), open := Map(), order := [], used := "", screen := DllCall("GetDesktopWindow", "ptr"), minute := "", tick := ObjBindMethod(this, "Beat")
+    static numerals := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
+    static soon := Map(-1, ObjBindMethod(this, "Refresh"), -40, ObjBindMethod(this, "Refresh"), -150, ObjBindMethod(this, "Refresh", true))
+    static names := Map("windowsterminal", "terminal", "rustcord", "discord", "explorer", "files", "localsend_app", "localsend", "javaw", "minecraft", "prismlauncher", "prism")
+
+    static Start() {
+        this.canvas := Canvas(A_ScreenWidth, this.height, "+E0x08000000")
+        this.Dock()
+        DllCall("dwmapi\DwmSetWindowAttribute", "ptr", this.canvas.hwnd, "int", 34, "uint*", 0xfffffffe, "int", 4)
+        dock := () => DllCall("GetDpiForWindow", "ptr", this.canvas.hwnd) = A_ScreenDPI ? this.Dock() : Reload(), wait := (*) => SetTimer(dock, -1000)
+        OnMessage(DllCall("RegisterWindowMessage", "str", "TaskbarCreated"), wait)
+        OnMessage(0x7E, wait), OnMessage(0x2E0, wait)
+        OnMessage(0x8001, ObjBindMethod(this, "Notice"))
+        OnMessage(0x218, (*) => this.Changed())
+        OnMessage(DllCall("RegisterWindowMessage", "str", "SHELLHOOK"), ObjBindMethod(this, "Shell"))
+        DllCall("RegisterShellHookWindow", "ptr", A_ScriptHwnd)
+        DllCall("SetWinEventHook", "uint", 0x8017, "uint", 0x8018, "ptr", 0, "ptr", CallbackCreate((*) => Bar.Changed(), "F", 7), "uint", 0, "uint", 0, "uint", 2, "ptr")
+        DllCall("SetWinEventHook", "uint", 0x800C, "uint", 0x800C, "ptr", 0, "ptr", CallbackCreate((hook, event, hwnd, *) => hwnd = this.screen && this.Changed(), "F", 7), "uint", 0, "uint", 0, "uint", 2, "ptr")
+        OnExit(ObjBindMethod(this, "Leave"))
+    }
+
+    static Tell(message, hwnd := this.canvas.hwnd, state := 0, edge := 1, area := [0, 0, A_ScreenWidth, this.height]) {
+        NumPut("uint", 48, data := Buffer(48, 0))
+        NumPut("ptr", hwnd, "uint", 0x8001, "uint", edge, "int", area[1], "int", area[2], "int", area[3], "int", area[4], "ptr", state, data, 8)
+        return DllCall("shell32\SHAppBarMessage", "uint", message, "ptr", data, "ptr")
+    }
+
+    static Dock() {
+        this.Hide(true)
+        for message in [1, 0, 2, 3]
+            this.Tell(message)
+        this.canvas.Size(A_ScreenWidth, this.height)
+        this.canvas.gui.Show(Format("NA x0 y0 w{} h{}", A_ScreenWidth, this.height))
+        this.Refresh()
+    }
+
+    static Hide(hidden) => this.Tell(10, Tray(), hidden)
+
+    static Notice(wide, long, number, hwnd) {
+        if wide != 2 || hwnd != this.canvas.hwnd
+            return
+        WinSetAlwaysOnTop(!long, this.canvas.hwnd)
+        if long
+            WinMoveBottom(this.canvas.hwnd)
+    }
+
+    static Leave(reason, *) {
+        this.Tell(1)
+        if !(reason ~= "Single|Reload")
+            this.Hide(false)
+    }
+
+    static Shell(event, hwnd, *) {
+        if event = 1
+            for wait in [1, 250, 900]
+                SetTimer(Grow.Bind(hwnd), -wait)
+        if event = 1 || event = 2 || event = 6 && !this.open.Has(hwnd)
+            this.Changed()
+    }
+
+    static Changed() {
+        for wait, refresh in this.soon
+            SetTimer(refresh, wait)
+    }
+
+    static Refresh(scan := false) {
+        if scan || !this.used
+            this.used := this.Scan()
+        left := [], this.Desktops(left), middle := [], this.Windows(middle)
+        right := this.Status(), x := wide := 0, start := A_ScreenWidth
+        for item in left
+            x := this.Place(item, x)
+        for item in right
+            start -= this.Place(item, 0)
+        for item in middle
+            wide += this.Place(item, 0)
+        while wide > start - x && middle.Length
+            wide -= middle.Pop().w
+        x := Max(x, Min((A_ScreenWidth - wide) // 2, start - wide))
+        for item in middle
+            x := this.Place(item, x), left.Push(item)
+        for item in right
+            start := this.Place(item, start), left.Push(item)
+        this.canvas.Set(left), this.minute := A_Min, this.Mute()
+        SetTimer(this.tick, -Min(2000, 60005 - A_Sec * 1000 - A_MSec))
+    }
+
+    static Mute() {
+        static popup := 0
+        if DllCall("IsWindow", "ptr", popup)
+            return
+        popup := 0
+        while popup := DllCall("FindWindowEx", "ptr", 0, "ptr", popup, "str", "XamlExplorerHostIslandWindow", "ptr", 0, "ptr")
+            if WinGetExStyle(popup) & 0x8000000
+                return WinSetTransparent(0, popup)
+    }
+
+    static Beat() {
+        if Buds.Check() || A_Min != this.minute
+            return this.Refresh(true)
+        SetTimer(this.tick, -Min(2000, 60005 - A_Sec * 1000 - A_MSec))
+    }
+
+    static Place(item, x) {
+        item.x := x, item.h := this.height, item.w := item.square ? this.height : Max(this.canvas.Width(item.text) + Px(20), this.height)
+        return x + item.w
+    }
+
+    static Desktops(row) {
+        key := "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VirtualDesktops"
+        ids := RegRead(key, "VirtualDesktopIDs", ""), now := RegRead(key, "CurrentVirtualDesktop", "")
+        Loop Min(StrLen(ids) // 32, 9) {
+            id := SubStr(ids, A_Index * 32 - 31, 32), go := ObjBindMethod(this, "Go", A_Index)
+            row.Push(id = now ? Cell(this.numerals[A_Index], Nord.bg, go, Nord.frost, true) : Cell(this.numerals[A_Index], this.used.Has(id) ? Nord.text : Nord.faint, go,, true))
+        }
+    }
+
+    static Go(n, *) => (Desktop(n, 9), this.Changed())
+
+    static Scan() {
+        static desktops := ComObject("{AA509086-5CA9-4C25-8F95-589D3C07B48A}", "{A5CD92FF-29BE-454C-8D04-D82879FB3F1B}")
+        DetectHiddenWindows true
+        used := Map()
+        for hwnd in WinGetList() {
+            if !this.Shown(hwnd, 2)
+                continue
+            try {
+                ComCall(4, desktops, "ptr", hwnd, "ptr", id := Buffer(16, 0)), text := ""
+                Loop 16
+                    text .= Format("{:02X}", NumGet(id, A_Index - 1, "uchar"))
+                used[text] := true
+            }
+        }
+        DetectHiddenWindows false
+        return used
+    }
+
+    static Shown(hwnd, cloak := 0) {
+        try {
+            if !DllCall("IsWindowVisible", "ptr", hwnd) || (style := WinGetExStyle(hwnd)) & 0x80 || WinGetTitle(hwnd) = "" || WinGetClass(hwnd) = "Progman"
+                return false
+            if DllCall("GetWindow", "ptr", hwnd, "uint", 4, "ptr") && !(style & 0x40000)
+                return false
+            DllCall("dwmapi\DwmGetWindowAttribute", "ptr", hwnd, "int", 14, "int*", &hidden := 0, "int", 4)
+            return !hidden || hidden = cloak
+        }
+        return false
+    }
+
+    static Windows(row) {
+        open := Map(), order := [], count := Map(), now := WinExist("A")
+        for hwnd in WinGetList()
+            if this.Shown(hwnd)
+                open[hwnd] := this.Name(hwnd)
+        for hwnd in this.order
+            if open.Has(hwnd)
+                order.Push(hwnd)
+        for hwnd in open
+            if !this.open.Has(hwnd)
+                order.Push(hwnd)
+        this.open := open, this.order := order
+        for hwnd in order {
+            name := open[hwnd], number := count[name] := count.Get(name, 0) + 1, pick := ObjBindMethod(this, "Pick", hwnd)
+            if number > 1
+                name .= " " number
+            row.Push(hwnd = now ? Cell(name, Nord.bright, pick, Nord.line) : Cell(name, Nord.faint, pick))
+        }
+    }
+
+    static Name(hwnd) {
+        try {
+            name := RegExReplace(StrLower(WinGetProcessName(hwnd)), "\.exe$")
+            return name = "applicationframehost" ? StrLower(SubStr(WinGetTitle(hwnd), 1, 20)) : this.names.Get(name, name)
+        }
+        return "?"
+    }
+
+    static Jump(n, *) {
+        if n <= this.order.Length
+            Launcher.Close(), Strike(0xE8), Focus(this.order[n])
+    }
+
+    static Pick(hwnd, close, *) {
+        try close ? WinClose(hwnd) : WinActive(hwnd) ? WinMinimize(hwnd) : Focus(hwnd)
+        this.Changed()
+    }
+
+    static Status() {
+        row := [], settings := (*) => Send("#a")
+        if !DllCall("wininet\InternetGetConnectedState", "uint*", 0, "uint", 0)
+            row.Push(Cell("offline", Nord.red, settings))
+        if Buds.here
+            row.Push(Buds.Item())
+        DllCall("GetSystemPowerStatus", "ptr", power := Buffer(12, 0))
+        plugged := NumGet(power, 0, "uchar") = 1, charge := NumGet(power, 2, "uchar")
+        if !(NumGet(power, 1, "uchar") & 128) && charge <= 100
+            row.Push(Label(plugged ? "ac" : "bat", charge, settings, !plugged && charge <= 20 ? Nord.red : Nord.text))
+        row.Push(Cell(StrLower(FormatTime(, "ddd d MMM")), Nord.text, panel := (*) => Send("#n")))
+        row.Push(Cell(FormatTime(, "HH:mm"), Nord.bright, panel))
+        for item in row
+            item.line := true
+        return row
+    }
+}

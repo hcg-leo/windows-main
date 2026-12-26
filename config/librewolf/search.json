@@ -5,6 +5,13 @@
       "URLTemplate": "https://duckduckgo.com/?q={searchTerms}&key=81d9bb37e0382c532f43aaec33f10f1ce04222c3d84e19cbec63ba75c6c87eedfaaefac5e9b1a72ab1432bdbb5c3056b8b426149506db574b2fd0ae4f940a359",
       "SuggestURLTemplate": "https://ac.duckduckgo.com/ac/?q={searchTerms}&type=list",
       "IconURL": "https://duckduckgo.com/favicon.ico"
+    },
+    {
+      "Name": "Google",
+      "Alias": "!g",
+      "URLTemplate": "https://www.google.com/search?q={searchTerms}",
+      "SuggestURLTemplate": "https://www.google.com/complete/search?client=firefox&q={searchTerms}",
+      "IconURL": "https://www.google.com/favicon.ico"
     }
   ],
   "Default": "DuckDuckGo",

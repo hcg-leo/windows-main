@@ -1,4 +1,6 @@
 {
+  "diff_view_style": "split",
+  "cli_default_open_behavior": "existing_window",
   "base_keymap": "VSCode",
   "vim_mode": true,
   "autosave": { "after_delay": { "milliseconds": 1000 } },
@@ -40,6 +42,10 @@
   "collaboration_panel": { "button": false },
   "debugger": { "button": false },
   "diagnostics": { "button": false },
+  "languages": {
+    "CSS": { "language_servers": ["!tailwindcss-language-server", "..."] },
+    "HTML": { "language_servers": ["!tailwindcss-language-server", "..."] }
+  },
   "global_lsp_settings": { "button": false },
   "outline_panel": { "button": false },
   "search": { "button": false },

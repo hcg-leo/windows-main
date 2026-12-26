@@ -15,47 +15,59 @@
   --border-radius-xlarge: 0 !important;
   --border-radius-circle: 0 !important;
   --tab-border-radius: 0 !important;
+  --tab-min-height: 28px !important;
+  --tab-margin-block: 0px !important;
+  --tab-margin-inline-inner: 0px !important;
+  --tab-container-margin-inline-pinned-expanded: 0px !important;
+  --tab-collapsed-width: 28px !important;
   --button-border-radius: 0 !important;
   --toolbarbutton-border-radius: 0 !important;
   --arrowpanel-border-radius: 0 !important;
-  --arrowpanel-menuitem-border-radius: 0 !important;
-  --urlbar-container-border-radius: 0 !important;
 
   --lwt-accent-color: var(--bg) !important;
   --lwt-accent-color-inactive: var(--bg) !important;
   --lwt-text-color: var(--text) !important;
-  --toolbox-bgcolor: var(--bg) !important;
-  --toolbox-bgcolor-inactive: var(--bg) !important;
-  --toolbox-textcolor: var(--text) !important;
-  --toolbar-bgcolor: var(--bg) !important;
-  --toolbar-color: var(--text) !important;
-  --toolbar-field-background-color: var(--line) !important;
-  --toolbar-field-color: var(--text) !important;
-  --toolbar-field-border-color: var(--line) !important;
-  --toolbar-field-focus-background-color: var(--bg) !important;
-  --toolbar-field-focus-color: var(--bright) !important;
-  --toolbar-field-focus-border-color: var(--strong) !important;
+  --toolbox-background-color: var(--bg) !important;
+  --toolbox-background-color-inactive: var(--bg) !important;
+  --toolbox-text-color: var(--text) !important;
+  --toolbar-background-color: var(--bg) !important;
+  --toolbar-text-color: var(--text) !important;
+  --toolbar-field-background-color: transparent !important;
+  --toolbar-field-text-color: var(--text) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-background-color-focus: var(--bg) !important;
+  --toolbar-field-text-color-focus: var(--bright) !important;
+  --toolbar-field-border-color-focus: var(--strong) !important;
   --toolbarbutton-icon-fill: var(--faint) !important;
   --toolbarbutton-hover-background: var(--line) !important;
   --toolbarbutton-active-background: var(--press) !important;
+  --toolbarbutton-background-color-hover: var(--line) !important;
+  --toolbarbutton-background-color-active: var(--press) !important;
   --chrome-content-separator-color: var(--line) !important;
   --sidebar-background-color: var(--bg) !important;
   --sidebar-text-color: var(--text) !important;
   --sidebar-border-color: var(--line) !important;
-  --tab-selected-bgcolor: var(--line) !important;
-  --tab-selected-textcolor: var(--bright) !important;
-  --tab-hover-background-color: var(--line) !important;
-  --tab-loading-fill: var(--frost) !important;
-  --arrowpanel-background: var(--bg) !important;
-  --arrowpanel-color: var(--text) !important;
-  --arrowpanel-border-color: var(--strong) !important;
-  --urlbarView-highlight-background: var(--line) !important;
-  --urlbarView-highlight-color: var(--bright) !important;
+  --tab-background-color-selected: var(--frost) !important;
+  --tab-text-color-selected: var(--bg) !important;
+  --tab-background-color-hover: var(--line) !important;
+  --tab-icon-fill-loading: var(--frost) !important;
+  --panel-background-color: var(--bg) !important;
+  --panel-text-color: var(--text) !important;
+  --panel-border-color: var(--strong) !important;
+  --urlbarview-background-color-selected: var(--frost) !important;
+  --urlbarview-background-color-hover: var(--line) !important;
+  --urlbarview-text-color-selected: var(--bg) !important;
   --focus-outline-color: var(--frost) !important;
   --color-accent-primary: var(--frost) !important;
   --color-accent-primary-hover: #8fbcbb !important;
-  --panel-shadow: none !important;
-  --tabs-navbar-shadow-size: 0 !important;
+  --panel-box-shadow: none !important;
+  --background-color-canvas: var(--bg) !important;
+  --background-color-box: var(--bg) !important;
+  --link-color: var(--frost) !important;
+}
+
+:root[popup-window] #personal-bookmarks {
+  display: none !important;
 }
 
 * {
@@ -83,7 +95,7 @@ body,
 
 .tab-background[selected],
 .tab-background[multiselected] {
-  background-color: var(--press) !important;
+  background-color: var(--frost) !important;
 }
 
 .tabbrowser-tab:hover .tab-background:not([selected]) {
@@ -101,13 +113,107 @@ body,
   outline: none !important;
 }
 
-.urlbar-background {
-  border: 1px solid var(--line) !important;
+#nav-bar,
+#nav-bar toolbarbutton,
+#PanelUI-button {
+  height: 28px !important;
+  min-height: 0 !important;
 }
 
-#urlbar[focused] .urlbar-background,
-#urlbar[open] .urlbar-background {
-  border-color: var(--strong) !important;
+#nav-bar .toolbarbutton-icon {
+  padding: 6px !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+#nav-bar .toolbarbutton-1 {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#back-button,
+#forward-button {
+  order: 1 !important;
+}
+
+#urlbar-container ~ * {
+  order: 3 !important;
+}
+
+#urlbar-container {
+  order: 2 !important;
+  flex: 0 1 640px !important;
+  margin: 0 auto 0 0 !important;
+}
+
+#urlbar:not(:hover) .urlbar-input-container > :not(.urlbar-input-box, #urlbar-search-mode-indicator),
+#nav-bar:not(:has(#urlbar:hover)) :is(#PanelUI-button, #downloads-button, #unified-extensions-button, .unified-extensions-item):not(:hover, [open], :has([open])) {
+  opacity: 0 !important;
+}
+
+#urlbar:not([focused]) .urlbar-input {
+  text-align: center !important;
+}
+
+#urlbar:is([focused], [open]) .urlbar-background {
+  background-color: var(--bg) !important;
+  border: 1px solid var(--strong) !important;
+}
+
+#urlbar:is([focused], [open]) .urlbar-input-container {
+  background-color: var(--line) !important;
+}
+
+.urlbarView-background {
+  border: 1px solid var(--strong) !important;
+  box-shadow: none !important;
+}
+
+.urlbarView-action {
+  background: none !important;
+  border: 0 !important;
+}
+
+.urlbarView-row,
+.urlbarView-row-inner {
+  min-height: 28px !important;
+  padding-block: 0 !important;
+}
+
+.urlbarView-title strong {
+  font-weight: inherit !important;
+}
+
+.urlbarView-row[selected] *,
+.urlbarView-row-inner[selected] * {
+  color: var(--bg) !important;
+}
+
+#pinned-tabs-container,
+#tabbrowser-arrowscrollbox {
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+.tabbrowser-tab {
+  height: 28px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+
+.tab-background {
+  margin: 0 !important;
+  min-height: 0 !important;
+}
+
+.tab-content {
+  padding: 0 6px !important;
+}
+
+#tabs-newtab-button,
+#vertical-tabs-newtab-button {
+  margin: 0 !important;
+  padding: 0 6px !important;
 }
 
 .urlbar-input::placeholder {
@@ -116,16 +222,37 @@ body,
 
 menupopup,
 panel {
-  --panel-background: var(--bg) !important;
-  --panel-color: var(--text) !important;
+  --panel-background-color: var(--bg) !important;
+  --panel-text-color: var(--text) !important;
   --panel-border-color: var(--strong) !important;
   --panel-border-radius: 0 !important;
 }
 
 menuitem[_moz-menuactive],
-menu[_moz-menuactive] {
-  background-color: var(--line) !important;
-  color: var(--bright) !important;
+menu[_moz-menuactive],
+.subviewbutton:not([disabled]):is(:hover, :focus-visible) {
+  background-color: var(--frost) !important;
+  color: var(--bg) !important;
+}
+
+#places {
+  --organizer-color: var(--text) !important;
+  --organizer-toolbar-background: var(--bg) !important;
+  --organizer-pane-background: var(--bg) !important;
+  --organizer-content-background: var(--bg) !important;
+  --organizer-hover-background: var(--line) !important;
+  --organizer-hover-color: var(--bright) !important;
+  --organizer-selected-background: var(--line) !important;
+  --organizer-selected-color: var(--bright) !important;
+  --organizer-focus-selected-background: var(--frost) !important;
+  --organizer-focus-selected-color: var(--bg) !important;
+  --organizer-outline-color: var(--frost) !important;
+  --organizer-border-color: var(--line) !important;
+  --organizer-pane-field-border-color: var(--strong) !important;
+}
+
+#identity-icon-box {
+  background: none !important;
 }
 
 #tabbrowser-tabbox,
@@ -135,14 +262,19 @@ menu[_moz-menuactive] {
   box-shadow: none !important;
 }
 
+#stop-reload-button,
 #alltabs-button,
 #firefox-view-button,
+.tab-audio-button,
+.tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]),
 #tracking-protection-icon-container,
 #reader-mode-button,
 #translations-button,
 #taskbar-tabs-button,
 #library-button,
 #fxa-toolbar-menu-button,
+#fire-button,
+#urlbar:not([searchmode]) .searchmode-switcher,
 .titlebar-spacer,
 #PlacesToolbarItems .toolbarbutton-text,
 #PlacesChevron,
@@ -153,23 +285,44 @@ moz-button[view="viewCustomizeSidebar"],
   display: none !important;
 }
 
-sidebar-main {
-  min-width: 50px !important;
+sidebar-main:not([expanded]) {
+  width: 28px !important;
+  min-width: 28px !important;
 }
 
 #tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-close-button {
   display: none !important;
 }
 
-#PersonalToolbar {
-  padding: 2px 6px !important;
+.buttons-wrapper,
+.tools-and-extensions {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+.tools-and-extensions moz-button {
+  --button-outer-padding-inline: 0 !important;
+  --button-outer-padding-block: 0 !important;
+  --button-outer-padding-block-start: 0 !important;
+  --button-outer-padding-block-end: 0 !important;
+}
+
+#personal-bookmarks {
+  flex: none !important;
+  min-width: calc(50vw - 376px) !important;
 }
 
 #PlacesToolbarItems .bookmark-item {
-  padding: 4px 6px !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 6px !important;
   margin: 0 !important;
 }
 
 #PlacesToolbarItems .toolbarbutton-icon {
+  width: 16px !important;
+  height: 16px !important;
+  padding: 0 !important;
   margin: 0 !important;
 }

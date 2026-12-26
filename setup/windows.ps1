@@ -12,8 +12,6 @@ $cursors = [ordered]@{
     SizeAll = 'move'; UpArrow = 'up'; Hand = 'hand'; Pin = 'hand'; Person = 'hand'
 }
 
-$shell = 'explorer.exe,StartMenuExperienceHost.exe,SearchHost.exe,ShellExperienceHost.exe,ShellHost.exe'
-
 function Invoke-SystemParameter([uint32]$action, [IntPtr]$value, [uint32]$flags) {
     if (-not ('Native.Spi' -as [type])) {
         Add-Type -Namespace Native -Name Spi -MemberDefinition '[DllImport("user32.dll", EntryPoint = "SystemParametersInfoW")] public static extern bool Set(uint action, uint number, IntPtr value, uint flags);'
@@ -57,17 +55,26 @@ function Disable-Sounds {
     'silent'
 }
 
+function Build-PowerShell {
+    Import-Module Microsoft.PowerShell.Utility, Microsoft.PowerShell.Management, Microsoft.PowerShell.Security, PSReadLine
+    $ngen = Join-Path ([Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory()) 'ngen.exe'
+    $files = [AppDomain]::CurrentDomain.GetAssemblies() | Where-Object { $_.Location } | ForEach-Object { $_.Location } | Select-Object -Unique
+    foreach ($file in $files) { Run $ngen @('install', $file, '/nologo') -log 'ngen' }
+    'compiled, starts faster'
+}
+
 function Export-Key($key) {
     $file = Join-Path $state 'export.reg'
-    cmd /d /c "reg export `"$key`" `"$file`" /y >nul 2>&1"
+    $ErrorActionPreference = 'Continue'
+    & "$env:SystemRoot\System32\reg.exe" export $key $file /y *> $null
     if ($LASTEXITCODE -ne 0) { return }
     [IO.File]::ReadAllText($file) -replace '\\\r\n\s*', ''
 }
 
-function Backup-Registry($file) {
+function Backup-Registry($files) {
     $lines = @('Windows Registry Editor Version 5.00')
     $now = @{}
-    foreach ($line in [IO.File]::ReadAllLines($file)) {
+    foreach ($line in $files | ForEach-Object { [IO.File]::ReadAllLines($_) }) {
         if ($line -match '^\[(.+)\]$') {
             $lines += '', $line
             $now = @{}
@@ -88,67 +95,28 @@ function Backup-Registry($file) {
     "saved to $to"
 }
 
-function Get-Windhawk {
-    $exe = Join-Path $env:ProgramFiles 'Windhawk\windhawk-cli.exe'
-    if (Test-Path $exe) { $exe }
+function Set-Services {
+    $old = @(Stop-Extras)
+    if ($old) { [IO.File]::AppendAllLines((Join-Path (New-Folder (Join-Path $state 'backup')) 'services.txt'), [string[]]$old) }
+    "$($old.Count) turned off"
 }
 
-function Invoke-Windhawk([object[]]$list) {
-    $ErrorActionPreference = 'Continue'
-    $out = & $script:windhawk --json @list 2>$null | Select-Object -Last 1
-    $reply = if ($out) { $out | ConvertFrom-Json }
-    if (-not $reply) { throw "windhawk gave no answer to $($list -join ' ')" }
-    if (-not $reply.success) { throw $reply.error.message }
-    $reply.data
-}
-
-function Expand-Setting($value, $name, $into) {
-    if ($value -is [Management.Automation.PSCustomObject]) {
-        foreach ($p in $value.PSObject.Properties) {
-            Expand-Setting $p.Value $(if ($name) { "$name.$($p.Name)" } else { $p.Name }) $into
-        }
-    } elseif ($value -is [array]) {
-        for ($i = 0; $i -lt $value.Count; $i++) { Expand-Setting $value[$i] "$name[$i]" $into }
-    } else {
-        $into[$name] = $value
+function Set-Keep {
+    $to = New-Folder (Join-Path $env:ProgramFiles 'windows-setup')
+    Copy-Item (Join-Path $PSScriptRoot 'keep.ps1') $to -Force
+    $me = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    $text = [IO.File]::ReadAllText((Join-Path $config 'performance.reg')).Replace('HKEY_CURRENT_USER', "HKEY_USERS\$me")
+    [IO.File]::WriteAllText((Join-Path $to 'performance.reg'), $text)
+    $signin = New-ScheduledTaskTrigger -AtLogOn -User $me
+    $signin.Delay = 'PT1M'
+    $update = New-CimInstance -ClientOnly -CimClass (Get-CimClass MSFT_TaskEventTrigger -Namespace root/Microsoft/Windows/TaskScheduler) -Property @{
+        Enabled      = $true
+        Delay        = 'PT5M'
+        Subscription = '<QueryList><Query Path="System"><Select Path="System">*[System[Provider[@Name="Microsoft-Windows-WindowsUpdateClient"] and EventID=19]]</Select></Query></QueryList>'
     }
-}
-
-function Set-Mod($file) {
-    $id = $file.BaseName
-    [void](Invoke-Windhawk @('mod', 'install', $id))
-    $settings = @{}
-    Expand-Setting (Invoke-Windhawk @('mod', 'settings', 'defaults', $id)).settings '' $settings
-    Expand-Setting (Read-Json $file.FullName) '' $settings
-    $flat = Join-Path (New-Folder (Join-Path $state 'windhawk')) "$id.json"
-    [IO.File]::WriteAllText($flat, ($settings | ConvertTo-Json))
-    [void](Invoke-Windhawk @('mod', 'settings', 'write', $id, $flat))
-    [void](Invoke-Windhawk @('mod', 'enable', $id))
-}
-
-function Install-Windhawk {
-    $release = Get-Release 'ramensoftware/windhawk' '^windhawk_setup_offline\.exe$' -Beta
-    $setup = Get-Asset $release.Asset
-    Run $setup @('/S', '/STANDARD')
-    $deadline = (Get-Date).AddMinutes(3)
-    while (-not (Get-Windhawk)) {
-        if ((Get-Date) -gt $deadline) { throw 'windhawk did not install' }
-        Start-Sleep 1
-    }
-    "windhawk $($release.Tag)"
-}
-
-function Copy-Icons {
-    $to = New-Folder (Join-Path $build 'icons')
-    Copy-Item (Join-Path $config 'icons\*.ico') $to -Force
-    $names = 'Desktop', 'Documents', 'Downloads', 'Music', 'Pictures', 'Videos'
-    foreach ($file in $env:USERPROFILE, $env:PUBLIC | ForEach-Object { foreach ($name in $names) { Get-Item "$_\$name\desktop.ini" -Force -ErrorAction SilentlyContinue } }) {
-        $text = [IO.File]::ReadAllText($file.FullName) -replace '(?m)^IconResource=[^\r\n]*', "IconResource=$to\folder.ico,0"
-        $file.Attributes = 'Normal'
-        [IO.File]::WriteAllText($file.FullName, $text, [Text.Encoding]::Unicode)
-        $file.Attributes = 'Hidden, System'
-    }
-    'flat'
+    $does = "-NoProfile -ExecutionPolicy Bypass -File `"$to\keep.ps1`" -Now"
+    Set-Task 'keep' "$PSHOME\powershell.exe" $does $to @($signin, $update) (New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -LogonType ServiceAccount -RunLevel Highest) 7
+    'after sign in and updates'
 }
 
 function Set-Wallpaper {
@@ -196,7 +164,7 @@ function Set-Pins {
     Wait-For $pinned
     Start-Sleep 2
     Remove-ItemProperty $policy StartLayoutFile, LockedStartLayout
-    if (& $pinned) { 'helium, librewolf and discord' } else { throw 'windows did not take the pins' }
+    if (& $pinned) { 'librewolf and discord' } else { throw 'windows did not take the pins' }
 }
 
 function Set-Sidebar {
@@ -232,37 +200,27 @@ function Invoke-Drivers {
 
 function Invoke-Windows($names) {
     Write-Title 'windows'
-    $reg = Join-Path $config 'windows.reg'
+    $regs = 'windows.reg', 'performance.reg' | ForEach-Object { Join-Path $config $_ }
     $steps = [ordered]@{
-        'backup'    = { Backup-Registry $reg }
-        'registry'  = { Run "$env:SystemRoot\System32\reg.exe" @('import', $reg) -log 'reg'; 'done' }
+        'backup'    = { Backup-Registry $regs }
+        'registry'  = { foreach ($reg in $regs) { Run "$env:SystemRoot\System32\reg.exe" @('import', $reg) -log 'reg' }; 'done' }
+        'services'  = { Set-Services }
+        'keep'      = { Set-Keep }
         'mouse'     = { Invoke-SystemParameter 113 ([IntPtr]4) 3; 'speed 4' }
+        'displays'  = { Set-Displays }
         'fonts'     = { Install-Fonts }
         'cursors'   = { Install-Cursors }
         'sounds'    = { Disable-Sounds }
+        'compile'   = { Build-PowerShell }
         'wallpaper' = { Set-Wallpaper }
         'name'      = { if ($env:COMPUTERNAME -eq 'main') { 'main' } else { Rename-Computer -NewName 'main' -Force -WarningAction SilentlyContinue; 'main after a restart' } }
-        'icons'     = { Copy-Icons }
         'wpods'     = { Show-WPods }
         'pins'      = { Set-Pins }
         'sidebar'   = { Set-Sidebar }
-        'windhawk'  = { if (Get-Windhawk) { 'installed' } else { Install-Windhawk } }
     }
     foreach ($name in $steps.Keys) {
         if (-not $names -or $names -contains $name) { Step $name 'set up' $steps[$name] }
     }
-    if ($names -and $names -notcontains 'windhawk') { return }
-    $script:windhawk = Get-Windhawk
-    if ($Plan -or $script:windhawk) {
-        foreach ($file in Get-ChildItem (Join-Path $config 'windhawk') -Filter *.json) {
-            Step ($file.BaseName -replace '^windows-(11-)?|-styler$') 'mod' { Set-Mod $file; 'done' }
-        }
-        Step 'shell' 'keep windhawk out of everything else' {
-            foreach ($setting in @('exclude', '*'), @('include', $shell)) {
-                [void](Invoke-Windhawk @('app', 'settings', 'set', '--confirm-app-restart', "engine.$($setting[0])", $setting[1]))
-            }
-            Run (Join-Path (Split-Path $script:windhawk) 'windhawk.exe') @('-restart', '-tray-only')
-        }
-    }
+    if ($names) { return }
     Step 'explorer' 'restart it' { Restart-Explorer }
 }

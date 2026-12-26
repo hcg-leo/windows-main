@@ -1,0 +1,22 @@
+{
+  "general_settings": {
+    "silentOpen": true,
+    "saveBehavior": "addToObsidian"
+  },
+  "property_types": [
+    { "name": "source", "type": "text", "defaultValue": "{{url}}" }
+  ],
+  "template": {
+    "id": "inbox",
+    "name": "inbox",
+    "behavior": "create",
+    "noteNameFormat": "{{title|lower}}",
+    "path": "inbox",
+    "noteContentFormat": "{{content}}",
+    "context": "",
+    "properties": [
+      { "id": "source", "name": "source", "value": "{{url}}" }
+    ],
+    "triggers": []
+  }
+}

@@ -6,19 +6,54 @@
   border-radius: 0 !important;
 }
 
+:root {
+  accent-color: #88c0d0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: "Geist Mono", "Segoe UI", sans-serif;
+}
+
+@-moz-document url-prefix("view-source:") {
+  :root {
+    background-color: #2e3440 !important;
+    color: #d8dee9 !important;
+  }
+
+  .start-tag,
+  .end-tag {
+    color: #81a1c1 !important;
+  }
+
+  .attribute-value {
+    color: #a3be8c !important;
+  }
+
+  .comment,
+  .doctype,
+  .markupdeclaration,
+  span[id]::before {
+    color: #7b88a1 !important;
+  }
+}
+
 @-moz-document url-prefix("about:"), url-prefix("chrome://global/content/") {
   :root {
-    --in-content-page-background: #2e3440 !important;
-    --in-content-page-color: #d8dee9 !important;
-    --in-content-box-background: #3b4252 !important;
-    --in-content-box-border-color: #4c566a !important;
-    --in-content-border-color: #4c566a !important;
-    --in-content-primary-button-background: #88c0d0 !important;
-    --in-content-primary-button-text-color: #2e3440 !important;
-    --in-content-link-color: #88c0d0 !important;
+    --border-color: #4c566a !important;
+    --button-background-color-primary: #88c0d0 !important;
+    --button-text-color-primary: #2e3440 !important;
+    --link-color: #88c0d0 !important;
     --color-accent-primary: #88c0d0 !important;
+    --color-accent-primary-hover: #8fbcbb !important;
+    --button-background-color-primary-hover: #8fbcbb !important;
+    --button-text-color-primary-hover: #2e3440 !important;
     --background-color-canvas: #2e3440 !important;
     --background-color-box: #3b4252 !important;
+    --table-background-color: #2e3440 !important;
+    --table-row-background-color-alternate: #2e3440 !important;
     --text-color: #d8dee9 !important;
     --newtab-background-color: #2e3440 !important;
     background-color: #2e3440 !important;
@@ -27,6 +62,71 @@
   html,
   body {
     font-family: "Geist Mono", "Segoe UI", sans-serif !important;
+  }
+}
+
+@-moz-document url-prefix("about:reader") {
+  body {
+    --main-background: #2e3440 !important;
+    --main-foreground: #d8dee9 !important;
+    --primary-color: #88c0d0 !important;
+    --link-foreground: #88c0d0 !important;
+    --visited-link-foreground: #b48ead !important;
+    --popup-background: #2e3440 !important;
+  }
+}
+
+#outerContainer:has(> #viewer-alert) {
+  background: #2e3440;
+  --main-color: #d8dee9 !important;
+  --toolbar-bg-color: #2e3440 !important;
+  --sidebar-bg-color: #2e3440 !important;
+  --sidebar-toolbar-bg-color: #2e3440 !important;
+  --toolbar-icon-bg-color: #d8dee9 !important;
+  --toolbar-border-color: #4c566a !important;
+  --doorhanger-bg-color: #2e3440 !important;
+  --dropdown-btn-bg-color: #3b4252 !important;
+  --field-bg-color: #3b4252 !important;
+  --field-color: #d8dee9 !important;
+}
+
+#pdfFeaturesNotification {
+  display: none !important;
+}
+
+@-moz-document url-prefix("moz-extension://") {
+  :root:is(#popup:has(> #popup-container), #settings-page, #highlights-page) {
+    --color-base-00: #2e3440 !important;
+    --color-base-05: #2e3440 !important;
+    --color-base-10: #2e3440 !important;
+    --color-base-20: #2e3440 !important;
+    --color-base-25: #3b4252 !important;
+    --color-base-30: #3b4252 !important;
+    --color-base-35: #434c5e !important;
+    --color-base-40: #4c566a !important;
+    --color-base-50: #7b88a1 !important;
+    --color-base-60: #7b88a1 !important;
+    --color-base-70: #d8dee9 !important;
+    --color-base-100: #d8dee9 !important;
+    --color-accent: #88c0d0 !important;
+    --color-accent-1: #88c0d0 !important;
+    --color-accent-2: #8fbcbb !important;
+    --color-accent-3: #88c0d0 !important;
+    --interactive-accent: #88c0d0 !important;
+    --interactive-accent-hover: #8fbcbb !important;
+    --text-on-accent: #2e3440 !important;
+    --font-default: "Geist Mono", "Segoe UI", sans-serif !important;
+  }
+
+  #popup-header #template-container:has(option:only-child),
+  #popup-header #show-variables,
+  #popup-header #embedded-mode,
+  #popup-container .metadata-properties-header {
+    display: none !important;
+  }
+
+  #popup-header .popup-actions {
+    margin-left: auto;
   }
 }
 

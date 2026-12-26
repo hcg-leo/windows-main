@@ -2,15 +2,76 @@
 
 my setup for windows - thats it.
 
-![windows](config/images/windows.png)
+```
+├── config
+│   ├── ahk
+│   ├── altsnap
+│   ├── cursors
+│   ├── discord
+│   ├── fastfetch
+│   ├── git
+│   ├── gtk
+│   ├── images
+│   ├── librewolf
+│   ├── localsend
+│   ├── minecraft
+│   ├── mpv
+│   ├── patches
+│   ├── powershell
+│   ├── prism
+│   ├── rtk
+│   ├── wpods
+│   ├── zed
+│   ├── apps.json
+│   ├── displays.json
+│   ├── files.json
+│   ├── autounattend.xml
+│   ├── performance.reg
+│   ├── taskbar.xml
+│   └── windows.reg
+├── setup
+│   ├── setup.ps1
+│   ├── windows.ps1
+│   ├── apps.ps1
+│   ├── config.ps1
+│   ├── displays.ps1
+│   ├── keep.ps1
+│   ├── addons.py
+│   └── bitwarden.py
+└── setup.bat
+```
 
 ## install
 
+open a terminal in this folder and run
+
 ```
-setup all            everything, on a fresh install
-setup plan           show what that would do, changes nothing
-setup windows        theme, tweaks, fonts, cursors, windhawk
-setup apps zed mpv   install or update apps, or only some of them
-setup config zed     put configs in place, old ones get backed up
-setup save           copy the live configs back into here
+.\setup all
 ```
+
+| command | what it does |
+| --- | --- |
+| setup all | everything
+| setup plan | changes nothing just a plan |
+| setup windows | theme, tweaks, fonts and cursors |
+| setup apps | install or update apps |
+| setup config | put configs in place, close librewolf first |
+| setup save | copy the live configs back into here |
+
+## keybinds
+
+| key | what it does |
+| --- | --- |
+| win | search apps, the web and power options |
+| win enter | terminal |
+| win shift t | new task in obsidian |
+| win q | close window |
+| win w | maximise window and back |
+| win s | move window to other screen |
+| win drag | move window |
+| win right drag | resize window |
+| win 1 to 5 | go to desktop |
+| win shift 1 to 5 | move window to desktop |
+| win esc | normal taskbar and start menu, and back |
+| alt 1 to 9 | go to app on the bar |
+| ctrl q | close tab in librewolf, ctrl w is off |

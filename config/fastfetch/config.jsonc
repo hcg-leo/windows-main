@@ -1,0 +1,25 @@
+{
+  "logo": {
+    "type": "data",
+    "source": "$1     ▗██████▛▗██████▛\n    ▗██████▛▗██████▛\n   ▗██████▛▗██████▛\n  ▗▄▄▄▄▄▄▖▗▄▄▄▄▄▄▖\n ▗██████▛▗██████▛\n▗██████▛▗██████▛\n▀▀▀▀▀▀▀ ▀▀▀▀▀▀▀",
+    "color": { "1": "#88c0d0" },
+    "padding": { "right": 3 }
+  },
+  "display": {
+    "separator": "",
+    "brightColor": false,
+    "key": { "width": 6 },
+    "color": { "keys": "#7b88a1", "output": "#d8dee9" },
+    "size": { "binaryPrefix": "jedec", "maxPrefix": "GB", "ndigits": 0 }
+  },
+  "modules": [
+    { "type": "os", "key": "os", "format": "windows {version} {codename}" },
+    { "type": "uptime", "key": "up", "format": "{?days}{days}d {?}{hours}h {minutes}m" },
+    { "type": "shell", "key": "sh", "format": "{exe-name~0,-4} {version~0,3}" },
+    { "type": "cpu", "key": "cpu", "format": "{name~-8}" },
+    { "type": "memory", "key": "ram", "format": "{used~0,-3} / {total}" },
+    { "type": "disk", "key": "disk", "folders": "C:\\", "format": "{size-used~0,-3} / {size-total}" },
+    "break",
+    "break"
+  ]
+}

@@ -176,6 +176,7 @@ $recipes = @{
         Get-Process AltSnap -ErrorAction SilentlyContinue | Stop-Process -Force
         Install-Binary (Join-Path $src 'altsnap.exe') $folder 'AltSnap.exe'
         Install-Binary (Join-Path $src 'hooks.dll') $folder
+        Start-Script 'AltSnap'
     }
     'autohotkey' = {
         param($app, $src)
@@ -184,6 +185,7 @@ $recipes = @{
         Run $msbuild @('AutoHotkeyx.sln', '/m', '/nologo', '/verbosity:minimal', '/p:Configuration=Release', '/p:Platform=x64') $src -log $app.name
         Get-Process AutoHotkey64 -ErrorAction SilentlyContinue | Stop-Process -Force
         Install-Binary (Join-Path $src 'bin\AutoHotkey64.exe') (Join-Path $programs 'AutoHotkey')
+        Start-Script 'wm', 'ui', 'revert'
     }
     'discord' = {
         param($app, $src)
@@ -207,6 +209,10 @@ $recipes = @{
     }
     'localsend' = {
         param($app, $src)
+        $words = Join-Path $src 'app\lib\gen\strings_en.g.dart'
+        $lower = { param($part) if ($part.Length -eq 1) { $part.Value.ToLower() } else { $part.Value } }
+        $text = [regex]::Replace([IO.File]::ReadAllText($words), "(?m)(?<!^ *///.*)'(?:\\.|\$\{[^}]*\}|[^'\\\r\n])*'", { param($line) [regex]::Replace($line.Value, '\$\{[^}]*\}|\\.|[A-Z]', $lower) })
+        [IO.File]::WriteAllText($words, $text)
         $flutter = Join-Path (Install-Flutter (Read-Json (Join-Path $src '.fvmrc')).flutter) 'bin\flutter.bat'
         $env:PUB_CACHE = Join-Path $build 'pub'
         $env:FLUTTER_SUPPRESS_ANALYTICS = 'true'
@@ -307,6 +313,7 @@ function Complete-App($name) {
         $css = Join-Path $env:ProgramFiles 'WPods\web\app.css'
         $text = ([IO.File]::ReadAllText($css) -split '/\* nord \*/')[0].TrimEnd()
         [IO.File]::WriteAllText($css, "$text`n" + [IO.File]::ReadAllText((Join-Path $config 'patches\wpods.css')))
+        Copy-Item (Join-Path $config 'patches\wpods.js') (Join-Path $env:ProgramFiles 'WPods\web\osd.js') -Force
     }
 }
 

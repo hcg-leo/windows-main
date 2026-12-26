@@ -3,7 +3,6 @@ Windows Registry Editor Version 5.00
 [HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize]
 "AppsUseLightTheme"=dword:00000000
 "SystemUsesLightTheme"=dword:00000000
-"EnableTransparency"=dword:00000000
 "ColorPrevalence"=dword:00000000
 
 [HKEY_CURRENT_USER\Software\Microsoft\Windows\DWM]
@@ -20,8 +19,6 @@ Windows Registry Editor Version 5.00
 
 [HKEY_CURRENT_USER\Control Panel\Desktop]
 "AutoColorization"=dword:00000000
-"UserPreferencesMask"=hex:90,12,03,80,10,00,00,00
-"MenuShowDelay"="0"
 "WindowArrangementActive"="1"
 
 [HKEY_CURRENT_USER\Control Panel\Colors]
@@ -72,7 +69,6 @@ Windows Registry Editor Version 5.00
 "TaskbarSd"=dword:00000000
 "TaskbarBadges"=dword:00000000
 "TaskbarFlashing"=dword:00000000
-"TaskbarAnimations"=dword:00000000
 "TaskbarGlomLevel"=dword:00000000
 "MMTaskbarGlomLevel"=dword:00000000
 "MMTaskbarEnabled"=dword:00000000
@@ -82,12 +78,9 @@ Windows Registry Editor Version 5.00
 "EnableSnapAssistFlyout"=dword:00000000
 "EnableSnapBar"=dword:00000000
 "SnapAssist"=dword:00000000
-"Start_Layout"=dword:00000001
-"Start_IrisRecommendations"=dword:00000000
 "Start_AccountNotifications"=dword:00000000
 "Start_TrackDocs"=dword:00000000
 "Start_TrackProgs"=dword:00000000
-"ListviewShadow"=dword:00000000
 "HideIcons"=dword:00000001
 "UseCompactMode"=dword:00000001
 "ShowStatusBar"=dword:00000000
@@ -109,33 +102,13 @@ Windows Registry Editor Version 5.00
 
 [HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search]
 "SearchboxTaskbarMode"=dword:00000000
-"BingSearchEnabled"=dword:00000000
-
-[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager]
-"RotatingLockScreenEnabled"=dword:00000000
-"RotatingLockScreenOverlayEnabled"=dword:00000000
-"SilentInstalledAppsEnabled"=dword:00000000
-"SystemPaneSuggestionsEnabled"=dword:00000000
-"SubscribedContent-338387Enabled"=dword:00000000
-"SubscribedContent-338388Enabled"=dword:00000000
-"SubscribedContent-338389Enabled"=dword:00000000
-"SubscribedContent-338393Enabled"=dword:00000000
-"SubscribedContent-353694Enabled"=dword:00000000
-"SubscribedContent-353696Enabled"=dword:00000000
 
 [HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Start]
 "ShowRecentList"=dword:00000000
 "ShowFrequentList"=dword:00000000
-"AllAppsViewMode"=dword:00000002
 
 [HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\PushNotifications]
 "ToastEnabled"=dword:00000000
-
-[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects]
-"VisualFXSetting"=dword:00000003
-
-[HKEY_CURRENT_USER\Control Panel\Desktop\WindowMetrics]
-"MinAnimate"="0"
 
 [HKEY_CURRENT_USER\Control Panel\Mouse]
 "MouseSensitivity"="4"
@@ -164,53 +137,11 @@ Windows Registry Editor Version 5.00
 "Override"=dword:0000000d
 "PenWorkspaceVerb"=dword:00000001
 
-[HKEY_CURRENT_USER\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32]
-@=""
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System]
-"DisableAcrylicBackgroundOnLogon"=dword:00000001
-
 [HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem]
 "LongPathsEnabled"=dword:00000001
 
 [HKEY_CURRENT_USER\Software\Microsoft\PowerShell\1\ShellIds\Microsoft.PowerShell]
 "ExecutionPolicy"="RemoteSigned"
-
-[HKEY_CURRENT_USER\Software\Classes\CLSID\{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}\DefaultIcon]
-@="C:\\ProgramData\\windows-setup\\icons\\folder.ico"
-
-[HKEY_CURRENT_USER\Software\Classes\CLSID\{d3162b92-9365-467a-956b-92703aca08af}\DefaultIcon]
-@="C:\\ProgramData\\windows-setup\\icons\\folder.ico"
-
-[HKEY_CURRENT_USER\Software\Classes\CLSID\{088e3905-0323-4b02-9826-5d99428e115f}\DefaultIcon]
-@="C:\\ProgramData\\windows-setup\\icons\\folder.ico"
-
-[HKEY_CURRENT_USER\Software\Classes\CLSID\{24ad3ad4-a569-4530-98e1-ab02f9417aa8}\DefaultIcon]
-@="C:\\ProgramData\\windows-setup\\icons\\folder.ico"
-
-[HKEY_CURRENT_USER\Software\Classes\CLSID\{3dfdf296-dbec-4fb4-81d1-6a3438bcf4de}\DefaultIcon]
-@="C:\\ProgramData\\windows-setup\\icons\\folder.ico"
-
-[HKEY_CURRENT_USER\Software\Classes\CLSID\{f86fa3ab-70d2-4fc7-9c99-fcbf05467f3a}\DefaultIcon]
-@="C:\\ProgramData\\windows-setup\\icons\\folder.ico"
-
-[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}\DefaultIcon]
-@="C:\\ProgramData\\windows-setup\\icons\\pc.ico"
-
-[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\CLSID\{645FF040-5081-101B-9F08-00AA002F954E}\DefaultIcon]
-@="C:\\ProgramData\\windows-setup\\icons\\bin.ico"
-"empty"="C:\\ProgramData\\windows-setup\\icons\\bin.ico"
-"full"="C:\\ProgramData\\windows-setup\\icons\\full.ico"
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Icons]
-"0"="C:\\ProgramData\\windows-setup\\icons\\file.ico"
-"2"="C:\\ProgramData\\windows-setup\\icons\\app.ico"
-"3"="C:\\ProgramData\\windows-setup\\icons\\folder.ico"
-"4"="C:\\ProgramData\\windows-setup\\icons\\open.ico"
-"8"="C:\\ProgramData\\windows-setup\\icons\\drive.ico"
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\DriveIcons\C\DefaultIcon]
-@="C:\\ProgramData\\windows-setup\\icons\\drive.ico"
 
 [HKEY_CURRENT_USER\Software\Classes\CLSID\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}]
 "System.IsPinnedToNameSpaceTree"=dword:00000000
@@ -226,43 +157,6 @@ Windows Registry Editor Version 5.00
 
 [HKEY_CURRENT_USER\Software\Classes\CLSID\{B2B4A4D1-2754-4140-A2EB-9A76D9D7CDC6}]
 "System.IsPinnedToNameSpaceTree"=dword:00000000
-
-[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize]
-"StartupDelayInMSec"=dword:00000000
-
-[HKEY_CURRENT_USER\System\GameConfigStore]
-"GameDVR_Enabled"=dword:00000000
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR]
-"AllowGameDVR"=dword:00000000
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy]
-"LetAppsRunInBackground"=dword:00000002
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CloudContent]
-"DisableWindowsConsumerFeatures"=dword:00000001
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection]
-"AllowTelemetry"=dword:00000000
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization]
-"DODownloadMode"=dword:00000000
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot]
-"TurnOffWindowsCopilot"=dword:00000001
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Dsh]
-"AllowNewsAndInterests"=dword:00000000
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
-"StartupBoostEnabled"=dword:00000000
-"BackgroundModeEnabled"=dword:00000000
-
-[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\GraphicsDrivers]
-"HwSchMode"=dword:00000002
-
-[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\PriorityControl]
-"Win32PrioritySeparation"=dword:00000026
 
 [HKEY_CURRENT_USER\Software\Classes\Directory\shell\AnyCode]
 "LegacyDisable"=""

@@ -14,7 +14,7 @@
         { "command": "toggleFocusMode", "keys": "f11" }
     ],
     "alwaysShowTabs": false,
-    "showTabsInTitlebar": false,
+    "showTabsInTitlebar": true,
     "warning.confirmCloseAllTabs": false,
     "copyFormatting": "none",
     "copyOnSelect": false,
@@ -27,6 +27,8 @@
     "focusFollowMouse": true,
     "initialCols": 110,
     "initialRows": 28,
+    "launchMode": "focus",
+    "centerOnLaunch": true,
     "newTabMenu": [
         { "type": "remainingProfiles" }
     ],

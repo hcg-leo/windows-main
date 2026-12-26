@@ -18,6 +18,7 @@
   "disabledFor": [
     "github.com",
     "youtube.com",
+    "reddit.com",
     "discord.com",
     "web.whatsapp.com",
     "*.proton.me",

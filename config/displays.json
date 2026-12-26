@@ -1,0 +1,4 @@
+[
+  { "name": "R27s", "id": "LEN68CC", "primary": true, "x": 0, "y": 0, "width": 1920, "height": 1080, "hz": 144, "rotation": 0, "scale": 100 },
+  { "name": "LS24A40xV", "id": "SAM717D", "primary": false, "x": -1080, "y": -325, "width": 1080, "height": 1920, "hz": 75, "rotation": 90, "scale": 100 }
+]

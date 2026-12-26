@@ -28,8 +28,73 @@
     "enabled": true
   },
   "hotkeys": {
-    "bindings": null,
-    "sounds": true
+    "bindings": {
+      "noise.cycle": {
+        "vk": 78,
+        "mods": 9
+      },
+      "mic.cycle": {
+        "vk": 86,
+        "mods": 9
+      },
+      "lowLatencyMic.on": {
+        "vk": 76,
+        "mods": 9
+      },
+      "lowLatencyMic.off": {
+        "vk": 76,
+        "mods": 9
+      },
+      "noise.off": {
+        "vk": 124,
+        "mods": 7
+      },
+      "noise.transparency": {
+        "vk": 125,
+        "mods": 7
+      },
+      "noise.adaptive": {
+        "vk": 126,
+        "mods": 7
+      },
+      "noise.noiseCancellation": {
+        "vk": 127,
+        "mods": 7
+      },
+      "lowLatency.on": {
+        "vk": 128,
+        "mods": 7
+      },
+      "lowLatency.off": {
+        "vk": 128,
+        "mods": 7
+      },
+      "handsFree.on": {
+        "vk": 129,
+        "mods": 7
+      },
+      "handsFree.off": {
+        "vk": 129,
+        "mods": 7
+      },
+      "conversation.on": {
+        "vk": 130,
+        "mods": 7
+      },
+      "conversation.off": {
+        "vk": 130,
+        "mods": 7
+      },
+      "connection.on": {
+        "vk": 131,
+        "mods": 7
+      },
+      "connection.off": {
+        "vk": 131,
+        "mods": 7
+      }
+    },
+    "sounds": false
   },
   "stemModes": {},
   "earDetection": {},

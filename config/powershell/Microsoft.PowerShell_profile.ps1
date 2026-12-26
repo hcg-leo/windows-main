@@ -41,7 +41,7 @@ Register-ArgumentCompleter -Native -CommandName git, g -ScriptBlock {
     $list | Where-Object { $_ -like "$word*" } | ForEach-Object { if ($_ -match ' ') { "'$_'" } else { $_ } }
 }
 
-Set-Alias g git
+${alias:g} = 'git'
 
 if (Get-Module PSReadLine) {
     Set-PSReadLineOption -BellStyle None -HistoryNoDuplicates -Colors @{
