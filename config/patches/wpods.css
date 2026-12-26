@@ -18,7 +18,7 @@
 .wp-window, .wp-popup { text-transform: lowercase; --row-h: 36px; --titlebar-h: 36px; }
 .wp-window button, .wp-popup button { text-transform: inherit; }
 .wp-row:has(> .wp-row__text > .wp-row__desc:only-child), .wp-row:has(> .wp-note:not(.wp-note--warning):only-child), .wp-list .wp-note:not(.wp-note--warning), .wp-row--stack:has(.wp-switch) > .wp-note { display: none !important; }
-.wp-art, .wp-titlebar__app > *, .wp-titlebar__caps > :first-child, .wp-hero__hint, .wp-status__dot, .wp-ring, .wp-battery__ear, .wp-seg__disc, .wp-legal-foot, .wp-support, .wp-row:not(.wp-choice, .is-disabled) .wp-row__desc:not([role], .wp-weight), .wp-chip:not([data-state=live], [data-state=problem]) { display: none !important; }
+.wp-art, .wp-titlebar:not(:has(.wp-back:not([hidden]))), .wp-titlebar__caps, .wp-row--nav svg, .wp-iconbtn svg, .wp-devswitch svg, .wp-hero__hint, .wp-status__dot, .wp-ring, .wp-battery__ear, .wp-seg__disc, .wp-legal-foot, .wp-support, .wp-row:not(.wp-choice, .is-disabled) .wp-row__desc:not([role], .wp-weight), .wp-chip:not([data-state=live], [data-state=problem]) { display: none !important; }
 .wp-body { padding: 0 12px 12px; gap: 12px; }
 .wp-page { gap: 12px; }
 .wp-hero { padding: 0 0 4px; gap: 8px; }
@@ -36,4 +36,13 @@
 .wp-seg__face { padding: 0 4px; line-height: 16px; }
 .wp-seg--icons { grid-auto-flow: row; }
 .wp-seg--icons .wp-seg__face { min-height: 32px; padding: 0 8px; display: flex; justify-content: flex-start; font-size: 14px; }
-.wp-seg__input:checked + .wp-seg__face { background: var(--accent); color: var(--on-accent); }
+.wp-seg__face { background: none !important; }
+.wp-seg__input:checked + .wp-seg__face { color: var(--accent) !important; }
+.wp-btn { background: none !important; color: var(--text-tertiary); }
+.wp-btn--primary, .wp-btn:hover { color: var(--accent); }
+.wp-scroll { display: none !important; }
+.wp-iconbtn { width: auto; padding: 0 8px; background: none !important; color: var(--text-tertiary); }
+.wp-iconbtn:hover { color: var(--accent); }
+.wp-iconbtn::after { content: "x"; }
+.wp-back::after { content: "back"; }
+.wp-body { padding-top: 12px; }

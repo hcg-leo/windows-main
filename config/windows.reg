@@ -161,6 +161,12 @@ Windows Registry Editor Version 5.00
 [HKEY_CURRENT_USER\Software\Classes\CLSID\{B2B4A4D1-2754-4140-A2EB-9A76D9D7CDC6}]
 "System.IsPinnedToNameSpaceTree"=dword:00000000
 
+[HKEY_CURRENT_USER\Software\Classes\CLSID\{6480100b-5a83-4d1e-9f69-8ae5a88e9a33}\InprocServer32]
+@=""
+
+[HKEY_CURRENT_USER\Software\Classes\CLSID\{926749fa-2615-4987-8845-c33e65f2b957}\InprocServer32]
+@=""
+
 [HKEY_CURRENT_USER\Software\Classes\Directory\shell\AnyCode]
 "LegacyDisable"=""
 
@@ -200,6 +206,9 @@ Windows Registry Editor Version 5.00
 "forcedarkmode"="true"
 "saverecents"="false"
 "quitonlastwindow"="true"
+
+[HKEY_CURRENT_USER\Software\Classes\qView.1\shell\open\command]
+@=hex(2):22,00,25,00,4c,00,4f,00,43,00,41,00,4c,00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,50,00,72,00,6f,00,67,00,72,00,61,00,6d,00,73,00,5c,00,71,00,56,00,69,00,65,00,77,00,5c,00,71,00,56,00,69,00,65,00,77,00,2e,00,65,00,78,00,65,00,22,00,20,00,2d,00,73,00,74,00,79,00,6c,00,65,00,73,00,68,00,65,00,65,00,74,00,20,00,22,00,25,00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,71,00,56,00,69,00,65,00,77,00,5c,00,6e,00,6f,00,72,00,64,00,2e,00,71,00,73,00,73,00,22,00,20,00,22,00,25,00,31,00,22,00,00,00
 
 [HKEY_CURRENT_USER\Software\GSettings\com\github\flxzt\rnote]
 "color-scheme"="force-dark"

@@ -1,16 +1,19 @@
-* { font-family: "Geist Mono"; font-size: 9pt; border-radius: 0; }
+* { font-family: "Geist Mono"; font-size: 9pt; text-transform: lowercase; border-radius: 0; }
+QLineEdit, QPlainTextEdit, QTextEdit { text-transform: none; }
 QToolTip, QMenu { color: #d8dee9; background: #2e3440; border: 1px solid #4c566a; }
 QMenu::item { padding: 5px 16px; }
-QMenu::item:selected { background: #3b4252; }
+QMenu::item:selected { color: #2e3440; background: #88c0d0; }
+QMenu::icon { image: none; width: 0; }
 QMenu::separator { height: 1px; background: #3b4252; }
 QMainWindow, QToolBar { background: #2e3440; border: none; }
 QToolBar, QToolBar QToolButton { qproperty-toolButtonStyle: ToolButtonTextOnly; }
-QToolButton[text="Meow"], QToolButton[text="Help"] { max-width: 0; max-height: 0; padding: 0; margin: 0; }
-QToolBar::handle, QMainWindow::separator { background: #2e3440; width: 1px; }
-QToolButton { background: transparent; border: none; padding: 5px 8px; }
+QToolButton[text="Meow"], QToolButton[text="Help"], QToolButton[text="Update"], QToolButton[text="Kill"], QToolButton[text="Change Group"], QToolButton[text="Export"], QToolButton[text="Copy"], QToolButton[text="Delete"], QToolButton[text="Create Shortcut"] { max-width: 0; max-height: 0; padding: 0; margin: 0; }
+QToolBar::handle, QToolBar::separator, QMainWindow::separator { background: #2e3440; width: 1px; height: 1px; }
+QToolButton { color: #7b88a1; background: transparent; border: none; padding: 5px 8px; }
 QToolButton::menu-indicator, QToolButton::menu-arrow, QToolButton::menu-button { image: none; border: none; width: 0; }
-QToolButton:hover { background: #3b4252; }
-QToolButton:pressed, QToolButton:checked { background: #434c5e; }
+QToolButton:hover { color: #88c0d0; background: transparent; }
+QToolButton:disabled { color: #4c566a; }
+QToolButton:pressed, QToolButton:checked { color: #88c0d0; background: transparent; }
 QPushButton, QComboBox, QLineEdit, QSpinBox, QPlainTextEdit { background: #3b4252; border: 1px solid #3b4252; padding: 4px 10px; }
 QPushButton:hover, QComboBox:hover { background: #434c5e; }
 QLineEdit:focus, QSpinBox:focus { border-color: #88c0d0; }

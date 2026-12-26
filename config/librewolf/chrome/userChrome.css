@@ -286,6 +286,7 @@ menu[_moz-menuactive],
 #fire-button,
 #urlbar:not([searchmode]) .searchmode-switcher,
 .titlebar-spacer,
+.titlebar-buttonbox-container,
 #PlacesToolbarItems .toolbarbutton-text,
 #PlacesChevron,
 moz-button[view="viewCustomizeSidebar"],
@@ -331,6 +332,7 @@ sidebar-main:not([expanded]) {
 }
 
 #PlacesToolbarItems .toolbarbutton-icon {
+  filter: grayscale(1) !important;
   width: 16px !important;
   height: 16px !important;
   padding: 0 !important;

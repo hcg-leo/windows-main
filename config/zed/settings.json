@@ -25,6 +25,8 @@
   "gutter": { "bookmarks": false, "breakpoints": false, "folds": false, "runnables": false },
   "toolbar": { "agent_review": false, "quick_actions": false, "selections_menu": false },
   "title_bar": {
+    "show_branch_name": false,
+    "show_project_items": false,
     "show_onboarding_banner": false,
     "show_sign_in": false,
     "show_user_menu": false,
@@ -33,7 +35,7 @@
   "status_bar": { "active_language_button": false },
   "git": { "inline_blame": { "location": "status_bar", "show_commit_summary": true } },
 
-  "project_panel": { "button": false, "dock": "left", "file_icons": false },
+  "project_panel": { "button": false, "dock": "left", "file_icons": false, "folder_icons": false },
   "git_panel": { "button": false, "default_width": 270 },
   "terminal": {
     "button": false,

@@ -1,0 +1,13 @@
+* { font-family: "Geist Mono"; font-size: 9pt; text-transform: lowercase; border-radius: 0; }
+QMenu { color: #d8dee9; background: #2e3440; border: 1px solid #4c566a; }
+QMenu::item { padding: 5px 16px; }
+QMenu::item:selected { color: #2e3440; background: #88c0d0; }
+QMenu::item:disabled { color: #7b88a1; background: #2e3440; }
+QMenu::icon { image: none; width: 0; }
+QMenu::separator { height: 1px; background: #3b4252; }
+QDialog, QTabWidget, QTabWidget > QWidget { color: #d8dee9; background: #2e3440; }
+QTabWidget::pane { border: 1px solid #3b4252; }
+QTabBar::tab { background: #2e3440; border: none; padding: 6px 12px; color: #7b88a1; }
+QTabBar::tab:selected { color: #88c0d0; }
+QPushButton, QComboBox, QLineEdit, QSpinBox, QDoubleSpinBox { background: #3b4252; border: none; padding: 4px 10px; }
+QPushButton:hover, QComboBox:hover { background: #434c5e; }

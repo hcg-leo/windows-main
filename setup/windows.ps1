@@ -2,11 +2,6 @@ $fonts = @(
     @{ family = 'Geist'; folder = 'Geist'; prefix = 'Geist' }
     @{ family = 'Geist Mono'; folder = 'GeistMono'; prefix = 'GeistMono' }
 )
-$numerals = [pscustomobject]@{
-    name = 'XanhMono-Italic.ttf'
-    digest = 'sha256:e74ed4105efc797c05ec0631182e0a76bb5ecbf1b6adedb9e0170c79964b2f6f'
-    browser_download_url = 'https://raw.githubusercontent.com/google/fonts/b2c6bf4fcbac0cf7527a8005f47b90e2afdf1a8a/ofl/xanhmono/XanhMono-Italic.ttf'
-}
 $weights = [ordered]@{
     'Regular' = ''; 'Italic' = ' Italic'; 'Medium' = ' Medium'; 'MediumItalic' = ' Medium Italic'
     'SemiBold' = ' SemiBold'; 'SemiBoldItalic' = ' SemiBold Italic'; 'Bold' = ' Bold'; 'BoldItalic' = ' Bold Italic'
@@ -38,10 +33,7 @@ function Install-Fonts {
             Set-ItemProperty $key "$($font.family)$($weights[$weight]) (TrueType)" $name
         }
     }
-    $target = Join-Path $env:SystemRoot "Fonts\$($numerals.name)"
-    if (-not (Test-Path $target)) { Copy-Item -LiteralPath (Get-Asset $numerals) $target }
-    Set-ItemProperty $key 'Xanh Mono Italic (TrueType)' $numerals.name
-    "geist $($release.Tag) and xanh mono"
+    "geist $($release.Tag)"
 }
 
 function Install-Cursors {
@@ -107,6 +99,27 @@ function Set-Services {
     $old = @(Stop-Extras)
     if ($old) { [IO.File]::AppendAllLines((Join-Path (New-Folder (Join-Path $state 'backup')) 'services.txt'), [string[]]$old) }
     "$($old.Count) turned off"
+}
+
+function Remove-Extras {
+    $gone = foreach ($name in 'MicrosoftWindows.Client.WebExperience', 'MicrosoftWindows.CrossDevice', 'Microsoft.XboxSpeechToTextOverlay') {
+        Get-AppxPackage $name | ForEach-Object { Remove-AppxPackage $_; $name }
+    }
+    $old = foreach ($name in 'WorkFolders-Client', 'MSRDC-Infrastructure') {
+        if ((Get-WindowsOptionalFeature -Online -FeatureName $name).State -ne 'Enabled') { continue }
+        [void](Disable-WindowsOptionalFeature -Online -FeatureName $name -NoRestart -WarningAction SilentlyContinue)
+        $name
+    }
+    "$(@($gone).Count + @($old).Count) removed"
+}
+
+function Set-Power {
+    $plan = '57696e68-616e-6365-506f-776572000000'
+    $powercfg = Join-Path $env:SystemRoot 'System32\powercfg.exe'
+    if (-not ((& $powercfg /list) -match $plan)) { Run $powercfg @('/import', (Join-Path $config 'power.pow'), $plan) -log 'power' }
+    Run $powercfg @('/setactive', $plan) -log 'power'
+    Set-MpPreference -ScanAvgCPULoadFactor 20 -EnableLowCpuPriority $true -ScanOnlyIfIdleEnabled $true
+    'plan on, scans kept light'
 }
 
 function Set-Keep {
@@ -213,6 +226,8 @@ function Invoke-Windows($names) {
         'backup'    = { Backup-Registry $regs }
         'registry'  = { foreach ($reg in $regs) { Run "$env:SystemRoot\System32\reg.exe" @('import', $reg) -log 'reg' }; 'done' }
         'services'  = { Set-Services }
+        'extras'    = { Remove-Extras }
+        'power'     = { Set-Power }
         'keep'      = { Set-Keep }
         'mouse'     = { Invoke-SystemParameter 113 ([IntPtr]4) 3; 'speed 4' }
         'displays'  = { Set-Displays }

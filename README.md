@@ -19,6 +19,7 @@ my setup for windows - thats it.
 │   ├── patches
 │   ├── powershell
 │   ├── prism
+│   ├── qview
 │   ├── rtk
 │   ├── wpods
 │   ├── zed
@@ -27,6 +28,7 @@ my setup for windows - thats it.
 │   ├── files.json
 │   ├── autounattend.xml
 │   ├── performance.reg
+│   ├── power.pow
 │   ├── taskbar.xml
 │   └── windows.reg
 ├── setup
@@ -74,4 +76,5 @@ open a terminal in this folder and run
 | win shift 1 to 4 | move window to desktop |
 | win esc | normal taskbar and start menu, and back |
 | alt 1 to 9 | go to app on the bar |
+| click the song on the bar | pause and play |
 | ctrl q | close tab in librewolf, ctrl w is off |

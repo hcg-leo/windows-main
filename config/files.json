@@ -8,6 +8,7 @@
   { "name": "altsnap", "from": "altsnap", "to": "%APPDATA%\\AltSnap" },
   { "name": "ahk", "from": "ahk", "to": "%LOCALAPPDATA%\\Programs\\AutoHotkey" },
   { "name": "mpv", "from": "mpv", "to": "%APPDATA%\\mpv" },
+  { "name": "qview", "from": "qview", "to": "%APPDATA%\\qView" },
   { "name": "rtk", "from": "rtk", "to": "%APPDATA%\\rtk" },
   { "name": "rnote", "from": "gtk", "to": "%LOCALAPPDATA%\\gtk-4.0" },
   { "name": "wpods", "from": "private\\wpods", "to": "%LOCALAPPDATA%\\WPods", "merge": ["*"] },
