@@ -1,0 +1,5 @@
+Host fedora
+    HostName hcg-leo.duckdns.org
+    User hcg_leo
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes

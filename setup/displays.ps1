@@ -106,18 +106,22 @@ namespace Native {
 '@
 }
 
+function Select-Layout($layouts, $live) {
+    $ids = "$($live.Id | Sort-Object)"
+    $layouts | Where-Object { "$($_.screens.id | Sort-Object)" -eq $ids } | Select-Object -First 1
+}
+
 function Set-Displays($file = (Join-Path $config 'displays.json')) {
     Import-Displays
     $live = [Native.Display]::List()
-    $moves = @(); $scales = @(); $here = 0
-    foreach ($want in Read-Json $file) {
+    $layout = Select-Layout (Read-Json $file) $live
+    if (-not $layout) { return 'no layout saved for these screens' }
+    $moves = @(); $scales = @()
+    foreach ($want in $layout.screens) {
         $now = $live | Where-Object { $_.Id -eq $want.id } | Select-Object -First 1
-        if (-not $now) { continue }
-        $here++
         if ('X', 'Y', 'Width', 'Height', 'Hz', 'Rotation', 'Primary' | Where-Object { $now.$_ -ne $want.$_ }) { $moves += @{ now = $now; want = $want } }
         if ($now.Scale -ne $want.scale) { $scales += @{ now = $now; want = $want } }
     }
-    if (-not $here) { return 'none of these monitors are plugged in' }
     foreach ($test in $true, $false) {
         foreach ($move in $moves) {
             $want = $move.want
@@ -127,7 +131,7 @@ function Set-Displays($file = (Join-Path $config 'displays.json')) {
     }
     if ($moves -and ($code = [Native.Display]::Apply())) { throw "windows refused the layout with $code" }
     foreach ($scale in $scales) { [void][Native.Display]::Scale($scale.now.Device, $scale.want.scale) }
-    if ($moves -or $scales) { "$here monitors" } else { 'up to date' }
+    if ($moves -or $scales) { $layout.name } else { 'up to date' }
 }
 
 function Save-Displays($file = (Join-Path $config 'displays.json')) {
@@ -136,12 +140,24 @@ function Save-Displays($file = (Join-Path $config 'displays.json')) {
     foreach ($monitor in Get-CimInstance WmiMonitorID -Namespace root\wmi -ErrorAction SilentlyContinue) {
         $names[$monitor.InstanceName.Split('\')[1]] = -join ($monitor.UserFriendlyName | Where-Object { $_ } | ForEach-Object { [char]$_ })
     }
-    $lines = foreach ($now in [Native.Display]::List() | Sort-Object { -not $_.Primary }, X, Y) {
-        '  { "name": "' + $names[$now.Id] + '", "id": "' + $now.Id + '", "primary": ' + "$($now.Primary)".ToLower() +
-        ", `"x`": $($now.X), `"y`": $($now.Y), `"width`": $($now.Width), `"height`": $($now.Height), `"hz`": $($now.Hz), `"rotation`": $($now.Rotation), `"scale`": $($now.Scale) }"
+    $live = [Native.Display]::List()
+    $screens = @(foreach ($now in $live | Sort-Object { -not $_.Primary }, X, Y) {
+        $name = if ($names[$now.Id]) { $names[$now.Id] } else { 'laptop' }
+        $now | Select-Object @{ n = 'name'; e = { $name } }, Id, Primary, X, Y, Width, Height, Hz, Rotation, Scale
+    })
+    $layouts = @(if (Test-Path $file) { Read-Json $file })
+    $layout = Select-Layout $layouts $live
+    if ($layout) { $layout.screens = $screens }
+    else { $layouts += $layout = [pscustomobject]@{ name = $screens.name -join ' and '; screens = $screens } }
+    $blocks = foreach ($item in $layouts) {
+        $lines = foreach ($now in $item.screens) {
+            '    { "name": "' + $now.name + '", "id": "' + $now.id + '", "primary": ' + "$($now.primary)".ToLower() +
+            ", `"x`": $($now.x), `"y`": $($now.y), `"width`": $($now.width), `"height`": $($now.height), `"hz`": $($now.hz), `"rotation`": $($now.rotation), `"scale`": $($now.scale) }"
+        }
+        "  { `"name`": `"$($item.name)`", `"screens`": [`n" + ($lines -join ",`n") + "`n  ] }"
     }
-    $text = "[`n" + ($lines -join ",`n") + "`n]`n"
+    $text = "[`n" + ($blocks -join ",`n") + "`n]`n"
     if ((Test-Path $file) -and [IO.File]::ReadAllText($file).Replace("`r", '') -eq $text) { return 'no changes' }
     [IO.File]::WriteAllText($file, $text)
-    "$(@($lines).Count) monitors"
+    $layout.name
 }

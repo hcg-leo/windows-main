@@ -2,6 +2,11 @@ $fonts = @(
     @{ family = 'Geist'; folder = 'Geist'; prefix = 'Geist' }
     @{ family = 'Geist Mono'; folder = 'GeistMono'; prefix = 'GeistMono' }
 )
+$numerals = [pscustomobject]@{
+    name = 'XanhMono-Italic.ttf'
+    digest = 'sha256:e74ed4105efc797c05ec0631182e0a76bb5ecbf1b6adedb9e0170c79964b2f6f'
+    browser_download_url = 'https://raw.githubusercontent.com/google/fonts/b2c6bf4fcbac0cf7527a8005f47b90e2afdf1a8a/ofl/xanhmono/XanhMono-Italic.ttf'
+}
 $weights = [ordered]@{
     'Regular' = ''; 'Italic' = ' Italic'; 'Medium' = ' Medium'; 'MediumItalic' = ' Medium Italic'
     'SemiBold' = ' SemiBold'; 'SemiBoldItalic' = ' SemiBold Italic'; 'Bold' = ' Bold'; 'BoldItalic' = ' Bold Italic'
@@ -33,7 +38,10 @@ function Install-Fonts {
             Set-ItemProperty $key "$($font.family)$($weights[$weight]) (TrueType)" $name
         }
     }
-    "geist $($release.Tag)"
+    $target = Join-Path $env:SystemRoot "Fonts\$($numerals.name)"
+    if (-not (Test-Path $target)) { Copy-Item -LiteralPath (Get-Asset $numerals) $target }
+    Set-ItemProperty $key 'Xanh Mono Italic (TrueType)' $numerals.name
+    "geist $($release.Tag) and xanh mono"
 }
 
 function Install-Cursors {

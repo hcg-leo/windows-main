@@ -1920,7 +1920,7 @@ Write-Host "Done. See $logFile for details."
         @{ S="44f3beca-a7c0-460e-9df2-bb8b99e0cba6"; G="3619c3f2-afb2-4afc-b0e9-e7fef372de36"; AC=2; DC=1; N="Balance Intel integrated graphics performance with power consumption and battery life" },
         @{ S="4f971e89-eebd-4455-a8de-9e59040e7347"; G="7648efa3-dd9c-4e3e-b566-50f929386280"; AC=1; DC=1; N="Choose what happens when you press the physical power button on your computer" },
         @{ S="4f971e89-eebd-4455-a8de-9e59040e7347"; G="96996bc0-ad50-47ec-923b-6f41874dd9eb"; AC=1; DC=1; N="Choose what happens when you press the dedicated sleep button on your keyboard or computer" },
-        @{ S="4f971e89-eebd-4455-a8de-9e59040e7347"; G="5ca83367-6e45-459f-a27b-476b1d01c936"; AC=1; DC=1; N="Choose what happens when you close your laptop lid" },
+        @{ S="4f971e89-eebd-4455-a8de-9e59040e7347"; G="5ca83367-6e45-459f-a27b-476b1d01c936"; AC=0; DC=1; N="Choose what happens when you close your laptop lid" },
         @{ S="501a4d13-42af-4429-9fd1-a8218c268e20"; G="ee12f906-d277-404b-b6da-e5fa1a576df5"; AC=0; DC=2; N="Control power savings for PCIe devices like graphics cards, SSDs, and expansion cards" },
         @{ S="54533251-82be-4824-96c1-47b60b740d00"; G="893dee8e-2bef-41e0-89c6-b55d0929964c"; AC=100; DC=5; N="Set the lowest CPU speed allowed as a percentage of maximum frequency" },
         @{ S="54533251-82be-4824-96c1-47b60b740d00"; G="bc5038f7-23e0-4960-96da-33abaf5935ec"; AC=100; DC=100; N="Set the highest CPU speed allowed as a percentage of maximum frequency" },

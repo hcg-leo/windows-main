@@ -35,7 +35,7 @@
     "profiles": {
         "defaults": {
             "antialiasingMode": "cleartype",
-            "bellStyle": "none",
+            "bellStyle": "taskbar",
             "colorScheme": "nord",
             "cursorShape": "filledBox",
             "font": {

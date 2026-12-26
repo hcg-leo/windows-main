@@ -18,6 +18,7 @@ function Get-ConfigFiles($item) {
             Live   = Join-Path $to $path
             Expand = Test-Match $path $item.expand
             Merge  = Test-Match $path $item.merge
+            Lock   = Test-Match $path $item.lock
         }
     }
 }
@@ -81,6 +82,12 @@ function Test-Same($file) {
     (Get-FileHash -LiteralPath $file.Repo).Hash -eq (Get-FileHash -LiteralPath $file.Live).Hash
 }
 
+function Lock-File($path) {
+    $me = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    icacls $path /inheritance:r /grant:r "*${me}:F" '*S-1-5-18:F' '*S-1-5-32-544:F' | Out-Null
+    if ($LASTEXITCODE) { throw "could not lock $path" }
+}
+
 function Copy-Config($item) {
     $changed = 0
     $stamp = Get-Date -Format 'yyyy-MM-dd-HHmmss'
@@ -96,6 +103,7 @@ function Copy-Config($item) {
         [void](New-Folder (Split-Path $file.Live))
         if ($file.Expand -or $file.Merge) { [IO.File]::WriteAllText($file.Live, (Get-Wanted $file)) }
         else { Copy-Item -LiteralPath $file.Repo $file.Live -Force; Unblock-File -LiteralPath $file.Live }
+        if ($file.Lock) { Lock-File $file.Live }
     }
     if ($changed) { "$changed files" } else { 'up to date' }
 }

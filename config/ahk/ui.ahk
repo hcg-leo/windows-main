@@ -14,7 +14,7 @@ for hwnd in WinGetList()
     if DllCall("IsWindowVisible", "ptr", hwnd)
         Square(hwnd), Bare(hwnd)
 DetectHiddenWindows false
-Ready(), Buds.Start(), Media.Start(), Bar.Start(), Level.Start(), Launcher.Start()
+Ready(), Buds.Start(), Media.Start(), Study.Check(), Bar.Start(), Level.Start(), Launcher.Start()
 Loop 9
     Hotkey("!" A_Index, ObjBindMethod(Bar, "Jump", A_Index))
 DllCall("SetWinEventHook", "uint", 3, "uint", 6, "ptr", 0, "ptr", CallbackCreate(Front, "F"), "uint", 0, "uint", 0, "uint", 2, "ptr")
@@ -124,5 +124,6 @@ Square(hwnd) => DllCall("dwmapi\DwmSetWindowAttribute", "ptr", hwnd, "int", 33, 
 #Include bar.ahk
 #Include buds.ahk
 #Include media.ahk
+#Include study.ahk
 #Include level.ahk
 #Include launcher.ahk

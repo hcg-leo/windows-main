@@ -10,7 +10,6 @@
 /config/private/
 /config/obsidian/
 /config/drivers/
-/config/claude/
 wifi.bat
 *.exe
 

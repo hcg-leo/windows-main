@@ -136,3 +136,15 @@ textarea {
     background: #2e3440 !important;
   }
 }
+
+#pictureInPictureToggle.pip-wrapper {
+  --pip-toggle-distanceFromVideoEdge: 0px !important;
+  top: 0 !important;
+  translate: none !important;
+}
+
+@-moz-document domain("jellyfin.hcg-leo.duckdns.org") {
+  #pictureInPictureToggle.pip-wrapper {
+    top: 48px !important;
+  }
+}

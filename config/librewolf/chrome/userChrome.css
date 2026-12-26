@@ -347,3 +347,7 @@ sidebar-main:not([expanded]) {
   padding: 0 !important;
   margin: 0 !important;
 }
+
+.bookmark-item[image*="//github.com/"] :is(.toolbarbutton-icon, .menu-icon) {
+  filter: brightness(0) invert(0.94) !important;
+}

@@ -2,6 +2,8 @@
 
 my setup for windows - thats it.
 
+![screenshot](config/images/screenshot.png)
+
 ```
 ├── config
 │   ├── ahk
@@ -21,6 +23,7 @@ my setup for windows - thats it.
 │   ├── prism
 │   ├── qview
 │   ├── rtk
+│   ├── ssh
 │   ├── wpods
 │   ├── zed
 │   ├── apps.json
@@ -77,6 +80,8 @@ open a terminal in this folder and run
 | win esc | normal taskbar and start menu, and back |
 | alt 1 to 9 | go to app on the bar |
 | click the song on the bar | pause and play |
+| middle click the song | skip it |
+| click study on the bar | start or stop the focus timer in obsidian |
 | win then enter | librewolf |
 | t and a task in search | add it to the obsidian to-do list |
 | ctrl q | close tab in librewolf, ctrl w is off |
