@@ -30,6 +30,7 @@ try Loop 4 {
     ComCall(16, Manager(), "ptr", Target(A_Index), "ptr", name)
     DllCall("combase\WindowsDeleteString", "ptr", name)
 }
+Spare.Start()
 
 Terminal() {
     open := Map(), tries := 0
@@ -52,7 +53,7 @@ Terminal() {
 }
 
 Task() {
-    Run("obsidian://task?vault=obsidian")
+    Run("obsidian://task?vault=obsidian"), Spare.Give(2)
     if hwnd := WinWait("ahk_exe Obsidian.exe",, 10)
         Focus(hwnd)
 }
@@ -70,3 +71,4 @@ Interface() {
 }
 
 #Include desktop.ahk
+#Include spare.ahk

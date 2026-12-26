@@ -77,4 +77,6 @@ open a terminal in this folder and run
 | win esc | normal taskbar and start menu, and back |
 | alt 1 to 9 | go to app on the bar |
 | click the song on the bar | pause and play |
+| win then enter | librewolf |
+| t and a task in search | add it to the obsidian to-do list |
 | ctrl q | close tab in librewolf, ctrl w is off |

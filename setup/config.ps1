@@ -171,9 +171,18 @@ function Get-LibreWolfProfile {
     if ([IO.Path]::IsPathRooted($default)) { $default } else { Join-Path $base $default.Replace('/', '\') }
 }
 
+function Stop-Spare {
+    $keys = Get-CimInstance Win32_Process -Filter "Name = 'AutoHotkey64.exe'" | Where-Object CommandLine -like '*wm.ahk*'
+    if (-not $keys) { return }
+    foreach ($one in $keys) { taskkill /PID $one.ProcessId 2>$null | Out-Null }
+    $deadline = (Get-Date).AddSeconds(6)
+    while ((Get-Process librewolf -ErrorAction SilentlyContinue) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200 }
+}
+
 function Set-LibreWolf {
     $exe = Join-Path $env:ProgramFiles 'LibreWolf\librewolf.exe'
     if (-not (Test-Path $exe)) { throw 'librewolf is not installed' }
+    Stop-Spare
     if (Get-Process librewolf -ErrorAction SilentlyContinue) { throw 'close librewolf first' }
     $settings = [ordered]@{ '*' = @{ installation_mode = 'allowed'; allowed_types = @('dictionary', 'extension', 'sitepermission', 'theme') } }
     foreach ($extension in (Read-Json (Join-Path $config 'librewolf\extensions.json')).PSObject.Properties) {
@@ -220,7 +229,7 @@ function Set-Obsidian {
 
 function Invoke-Config($names) {
     Write-Title 'config'
-    $special = [ordered]@{ 'librewolf' = { Set-LibreWolf }; 'minecraft' = { Set-Minecraft }; 'obsidian' = { Set-Obsidian }; 'startup' = { Set-Startup } }
+    $special = [ordered]@{ 'librewolf' = { try { Set-LibreWolf } finally { Start-Script 'wm' } }; 'minecraft' = { Set-Minecraft }; 'obsidian' = { Set-Obsidian }; 'startup' = { Set-Startup } }
     $files = @($names | Where-Object { $_ -and -not $special.Contains($_) })
     foreach ($item in $(if ($files -or -not $names) { Select-Named (Read-Json (Join-Path $config 'files.json')) $files 'config' })) {
         Step $item.name $(if ($Plan) { "$(Copy-Config $item), $($item.to)" }) { Copy-Config $item }

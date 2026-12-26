@@ -1,3 +1,5 @@
+Spares() => ["librewolf", "obsidian"]
+
 Manager(fresh := false) {
     static manager := 0
     if fresh || !manager
@@ -72,7 +74,7 @@ Focus(hwnd) {
 FocusTop() {
     for hwnd in WinGetList(,, "Program Manager") {
         DllCall("dwmapi\DwmGetWindowAttribute", "ptr", hwnd, "int", 14, "int*", &hidden := 0, "int", 4)
-        if !hidden && WinGetTitle(hwnd) != "" && WinGetMinMax(hwnd) != -1 && !(WinGetExStyle(hwnd) & 0x80)
+        if !hidden && DllCall("IsWindowVisible", "ptr", hwnd) && WinGetTitle(hwnd) != "" && WinGetMinMax(hwnd) != -1 && !(WinGetExStyle(hwnd) & 0x80)
             return DllCall("SetForegroundWindow", "ptr", hwnd)
     }
     Focus(WinExist("ahk_class Progman"))

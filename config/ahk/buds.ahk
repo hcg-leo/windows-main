@@ -3,7 +3,7 @@ class Buds {
     static exe := EnvGet("ProgramFiles") "\WPods\WPods.exe", here := FileExist(this.exe) != ""
     static modes := ["off", "noise cancelling", "transparency", "adaptive"], kinds := ["off", "noiseCancellation", "transparency", "adaptive"], order := [4, 2, 3]
     static host := 0, main := 0, hook := 0, at := 0, linked := false, power := Map(), mode := 0, aware := "", facts := "", ids := Map(), stamp := ""
-    static spot := 0, shown := false, offer := "", told := false, asked := 0, front := 0, flash := 0, until := 0, trying := 0, send := 0, picked := false, tick := ObjBindMethod(this, "Watch"), wide := Px(390), row := Px(30)
+    static spot := 0, shown := false, lid := false, told := false, asked := 0, front := 0, flash := 0, until := 0, trying := 0, send := 0, picked := false, tick := ObjBindMethod(this, "Watch"), wide := Px(390), row := Px(30)
 
     static Start() {
         if !this.here
@@ -12,10 +12,10 @@ class Buds {
         HotIf((*) => this.shown)
         Hotkey("Escape", (*) => this.Close())
         HotIf()
-        SetTimer(ObjBindMethod(this, "Glance"), 300)
+        SetTimer(ObjBindMethod(this, "Glance"), 50)
     }
 
-    static Glance() => this.host && !this.linked && this.Check() && Bar.Refresh()
+    static Glance() => this.host && this.Check() && Bar.Refresh()
 
     static Check() {
         if !this.here
@@ -34,7 +34,7 @@ class Buds {
         return true
     }
 
-    static State() => this.linked "," this.Level(4) "," this.Level(2) "," this.Level(8) "," this.mode "," this.aware "," this.stamp "," this.offer "," this.told
+    static State() => this.linked "," this.Level(4) "," this.Level(2) "," this.Level(8) "," this.mode "," this.aware "," this.stamp "," this.lid "," this.told
 
     static Level(part) => this.power.Get(part, "")
 
@@ -88,14 +88,14 @@ class Buds {
             this.at := 0
         if file.Length = this.at
             return
-        first := !this.at, file.Pos := start := Max(this.at, file.Length - 0x100000), text := file.Read(), text := SubStr(text, 1, InStr(text, "`n",, -1)), this.at := start + StrLen(text), spot := 1, was := this.mode, opened := false
-        while spot := RegExMatch(text, "RX aap: 04000400(?:04000[1-3]((?:\w{10})+)|0900(0D|28)0(\d))|ui: conn: .*attached=(\w+)|nearby: offer \w+ (created \(([^)]+)|removed)|popup command battery value=`"(-?\d+) (-?\d+) (-?\d+)|app: start", &line, spot) {
+        first := !this.at, file.Pos := start := Max(this.at, file.Length - 0x100000), text := file.Read(), text := SubStr(text, 1, InStr(text, "`n",, -1)), this.at := start + StrLen(text), spot := 1, was := this.mode
+        while spot := RegExMatch(text, "RX aap: 04000400(?:04000[1-3]((?:\w{10})+)|0900(0D|28)0(\d))|ui: conn: .*attached=(\w+)|nearby: \w+ lid (open|closed), bud in case=(\w+)|popup command battery value=`"(-?\d+) (-?\d+) (-?\d+)|app: start", &line, spot) {
             spot += line.Len
             if line[5] {
-                if line[6]
-                    opened := true, this.told := false, this.offer := StrLower(line[6]), this.asked := A_TickCount + 15000
+                if line[5] = "open" && line[6] = "True"
+                    this.told := this.lid && this.told, this.lid := true, this.asked := A_TickCount + 15000
                 else
-                    this.asked := Min(this.asked, A_TickCount + 1500)
+                    this.asked := Min(this.asked, A_TickCount + 600)
                 continue
             }
             if line[7] != "" {
@@ -113,23 +113,18 @@ class Buds {
                 if SubStr(part := SubStr(line[1], A_Index * 10 - 9, 10), 7, 2) != "04" && (level := Integer("0x" SubStr(part, 5, 2))) <= 100
                     this.power[Integer(SubStr(part, 1, 2))] := level
         }
-        if first || this.linked || this.trying
-            this.offer := ""
-        else if opened
+        if first || this.trying
+            this.lid := false
+        else if this.lid
             this.Follow()
         if !first && !this.shown && this.linked && this.mode != was
             this.flash := A_TickCount + 1800, this.Follow()
     }
 
-    static Items() {
-        return this.offer ? [Cell("connect", Nord.bg, (*) => this.Connect(), Nord.frost), this.Item()] : [this.Item()]
-    }
-
     static Item() {
         item := Cell("", this.shown ? Nord.bright : Nord.edge, (*) => !this.linked ? this.Connect() : this.shown ? this.Close() : this.Open()), item.other := (*) => this.linked ? this.Do("noise.cycle") : this.Connect(), this.spot := item
-        if this.shown
-            item.back := Nord.line
-        live := this.linked || this.offer && this.told, item.parts := []
+        lit := this.lid && !this.shown, item.back := this.shown ? Nord.line : lit ? Nord.frost : ""
+        live := this.linked || this.lid && this.told, item.parts := []
         if this.trying
             item.parts.Push(["  connecting", Nord.frost])
         else if A_TickCount < this.flash
@@ -140,8 +135,11 @@ class Buds {
         if !item.parts.Length
             item.parts.Push(["  l -  r -  c -", Nord.edge])
         item.parts[1][1] := LTrim(item.parts[1][1]), item.text := ""
-        for part in item.parts
+        for part in item.parts {
             item.text .= part[1]
+            if lit
+                part[2] := part[1] ~= "\d" ? Nord.bg : Nord.edge
+        }
         return item
     }
 
@@ -154,7 +152,7 @@ class Buds {
     static Connect() {
         if this.trying
             return
-        this.offer := ""
+        this.lid := false
         if this.shown
             this.Close()
         this.trying := A_TickCount + 15000, this.send := A_TickCount
@@ -172,8 +170,8 @@ class Buds {
     static Watch() {
         if this.shown && this.Outside()
             this.Close()
-        if this.offer && A_TickCount > this.asked
-            this.offer := "", Bar.Refresh()
+        if this.lid && A_TickCount > this.asked
+            this.lid := false, Bar.Refresh()
         if this.Check()
             Bar.Refresh()
         if this.trying && this.send && this.host && A_TickCount >= this.send
@@ -182,7 +180,7 @@ class Buds {
             this.trying := 0, Bar.Refresh()
         if this.flash && A_TickCount > this.flash
             this.flash := 0, Bar.Refresh()
-        if !this.shown && !this.flash && !this.trying && !this.offer && A_TickCount > this.until
+        if !this.shown && !this.flash && !this.trying && !this.lid && A_TickCount > this.until
             SetTimer(this.tick, 0)
     }
 

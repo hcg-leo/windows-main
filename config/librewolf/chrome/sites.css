@@ -824,7 +824,7 @@
 }
 
 @-moz-document domain("reddit.com") {
-  :root, .theme-beta, .theme-rpl, .theme-dark, .theme-light {
+  :root, .theme-beta, .theme-rpl, .theme-dark, .theme-light, [slot="credit-bar"] {
     color-scheme: dark !important;
     --color-neutral-background: #2e3440 !important;
     --color-neutral-background-weak: #2e3440 !important;
@@ -997,7 +997,7 @@
     --color-tags-danger-content-weaker: #bf616a !important;
   }
 
-  body, reddit-header-large, #left-sidebar-container, #right-sidebar-container > * {
+  body, reddit-header-large, #left-sidebar-container, #right-sidebar-container > *, #pdp-credit-bar {
     background: #2e3440 !important;
     box-shadow: none !important;
   }
@@ -1040,6 +1040,10 @@
     margin-inline: auto !important;
   }
 
+  #pdp-credit-bar :is(a, time, faceplate-timeago) {
+    color: #d8dee9 !important;
+  }
+
   shreddit-post-flair :is(a, span, div) {
     color: #7b88a1 !important;
     background: none !important;
@@ -1052,6 +1056,475 @@
   .masthead > section {
     top: 0 !important;
     margin: 16px 0 !important;
+  }
+}
+
+@-moz-document domain("chess.com") {
+  :root, .dark-mode, .light-mode {
+    color-scheme: dark !important;
+    --color-gray-900: #2e3440 !important;
+    --color-bg-primary: #2e3440 !important;
+    --color-bg-surface: #2e3440 !important;
+    --color-bg-tertiary: #2e3440 !important;
+    --color-bg-quaternary: #2e3440 !important;
+    --color-bg-container-dark: #2e3440 !important;
+    --color-bg-gradient-top: #2e3440 !important;
+    --color-bg-gradient-bottom: #2e3440 !important;
+    --color-bg-gradient-modal: #2e3440 !important;
+    --color-text-inverse: #2e3440 !important;
+    --color-text-speech: #2e3440 !important;
+    --color-text-white-eval: #2e3440 !important;
+    --color-icon-inverse: #2e3440 !important;
+    --color-component-chip-aqua-opaque-fg: #2e3440 !important;
+    --color-component-chip-blue-opaque-fg: #2e3440 !important;
+    --color-component-chip-brown-opaque-fg: #2e3440 !important;
+    --color-component-chip-chesstitle-opaque-fg: #2e3440 !important;
+    --color-component-chip-fuchsia-opaque-fg: #2e3440 !important;
+    --color-component-chip-gold-opaque-fg: #2e3440 !important;
+    --color-component-chip-green-opaque-fg: #2e3440 !important;
+    --color-component-chip-orange-opaque-fg: #2e3440 !important;
+    --color-component-chip-purple-opaque-fg: #2e3440 !important;
+    --color-component-chip-red-opaque-fg: #2e3440 !important;
+    --color-component-chip-skin-opaque-fg: #2e3440 !important;
+    --color-component-chip-slate-opaque-fg: #2e3440 !important;
+    --theme-background-color: #2e3440 !important;
+    --theme-background-override-color: #2e3440 !important;
+    --theme-board-style-coordinate-color-dark: #2e3440 !important;
+    --color-aqua-700: #3b4252 !important;
+    --color-aqua-800: #3b4252 !important;
+    --color-aqua-900: #3b4252 !important;
+    --color-blue-700: #3b4252 !important;
+    --color-blue-800: #3b4252 !important;
+    --color-blue-900: #3b4252 !important;
+    --color-brown-700: #3b4252 !important;
+    --color-brown-800: #3b4252 !important;
+    --color-brown-900: #3b4252 !important;
+    --color-fuchsia-700: #3b4252 !important;
+    --color-fuchsia-800: #3b4252 !important;
+    --color-fuchsia-900: #3b4252 !important;
+    --color-gold-700: #3b4252 !important;
+    --color-gold-800: #3b4252 !important;
+    --color-gold-900: #3b4252 !important;
+    --color-green-700: #3b4252 !important;
+    --color-green-800: #3b4252 !important;
+    --color-green-900: #3b4252 !important;
+    --color-orange-700: #3b4252 !important;
+    --color-orange-800: #3b4252 !important;
+    --color-orange-900: #3b4252 !important;
+    --color-purple-700: #3b4252 !important;
+    --color-purple-800: #3b4252 !important;
+    --color-purple-900: #3b4252 !important;
+    --color-red-700: #3b4252 !important;
+    --color-red-800: #3b4252 !important;
+    --color-red-900: #3b4252 !important;
+    --color-skin-700: #3b4252 !important;
+    --color-skin-800: #3b4252 !important;
+    --color-skin-900: #3b4252 !important;
+    --color-slate-700: #3b4252 !important;
+    --color-slate-800: #3b4252 !important;
+    --color-slate-900: #3b4252 !important;
+    --color-gray-800: #3b4252 !important;
+    --color-bg-secondary: #3b4252 !important;
+    --color-bg-secondary-alt: #3b4252 !important;
+    --color-bg-container-light: #3b4252 !important;
+    --color-bg-opaque: #3b4252 !important;
+    --color-bg-opaque-lighter: #3b4252 !important;
+    --color-bg-panel: #3b4252 !important;
+    --color-bg-subtlest: #3b4252 !important;
+    --color-bg-item-new: #3b4252 !important;
+    --color-bg-black-eval: #3b4252 !important;
+    --color-bg-black-eval-opaque: #3b4252 !important;
+    --color-bg-membership-gold: #3b4252 !important;
+    --color-bg-membership-moderator: #3b4252 !important;
+    --color-bg-membership-platinum: #3b4252 !important;
+    --color-bg-membership-staff: #3b4252 !important;
+    --color-aqua-600: #434c5e !important;
+    --color-blue-600: #434c5e !important;
+    --color-brown-600: #434c5e !important;
+    --color-fuchsia-600: #434c5e !important;
+    --color-gold-600: #434c5e !important;
+    --color-green-600: #434c5e !important;
+    --color-orange-600: #434c5e !important;
+    --color-purple-600: #434c5e !important;
+    --color-red-600: #434c5e !important;
+    --color-skin-600: #434c5e !important;
+    --color-slate-600: #434c5e !important;
+    --color-gray-700: #434c5e !important;
+    --color-transparent-white-14: #434c5e !important;
+    --color-transparent-white-10: #434c5e !important;
+    --color-bg-input: #434c5e !important;
+    --color-bg-subtle: #434c5e !important;
+    --color-bg-subtler: #434c5e !important;
+    --color-bg-item-hovered: #434c5e !important;
+    --color-bg-item-highlighted: #434c5e !important;
+    --color-bg-toaster: #434c5e !important;
+    --color-bg-tooltip: #434c5e !important;
+    --color-bg-progress-track: #434c5e !important;
+    --color-bg-progress-current: #434c5e !important;
+    --color-border-default: #434c5e !important;
+    --color-border-subtlest: #434c5e !important;
+    --color-border-opaque: #434c5e !important;
+    --color-border-draw: #434c5e !important;
+    --color-gray-600: #4c566a !important;
+    --color-transparent-white-25: #4c566a !important;
+    --color-bg-subtle-hovered: #4c566a !important;
+    --color-bg-selected: #4c566a !important;
+    --color-bg-draw-eval: #4c566a !important;
+    --color-border-default-hovered: #4c566a !important;
+    --color-border-subtler: #4c566a !important;
+    --color-gray-400: #7b88a1 !important;
+    --color-gray-500: #7b88a1 !important;
+    --color-transparent-white-50: #7b88a1 !important;
+    --color-transparent-white-40: #7b88a1 !important;
+    --color-bg-draw: #7b88a1 !important;
+    --color-bg-neutral: #7b88a1 !important;
+    --color-text-subtle: #7b88a1 !important;
+    --color-text-placeholder: #7b88a1 !important;
+    --color-icon-default: #7b88a1 !important;
+    --color-icon-subtle: #7b88a1 !important;
+    --color-icon-draw: #7b88a1 !important;
+    --color-border-subtle: #7b88a1 !important;
+    --color-border-active: #7b88a1 !important;
+    --color-border-bold: #7b88a1 !important;
+    --theme-board-style-coordinate-color-light: #7b88a1 !important;
+    --color-gray-300: #d8dee9 !important;
+    --color-transparent-white-85: #d8dee9 !important;
+    --color-transparent-white-72: #d8dee9 !important;
+    --color-transparent-white-65: #d8dee9 !important;
+    --color-bg-white-eval: #d8dee9 !important;
+    --color-bg-white-eval-opaque: #d8dee9 !important;
+    --color-bg-speech: #d8dee9 !important;
+    --color-text-bolder: #d8dee9 !important;
+    --color-text-default: #d8dee9 !important;
+    --color-text-default-hovered: #d8dee9 !important;
+    --color-text-draw: #d8dee9 !important;
+    --color-text-draw-eval: #d8dee9 !important;
+    --color-text-black-eval: #d8dee9 !important;
+    --color-icon-bolder: #d8dee9 !important;
+    --color-icon-boldest: #d8dee9 !important;
+    --color-icon-default-hovered: #d8dee9 !important;
+    --color-gray-200: #e5e9f0 !important;
+    --color-neutrals-white: #eceff4 !important;
+    --color-gray-75: #eceff4 !important;
+    --color-gray-100: #eceff4 !important;
+    --color-transparent-white-95: #eceff4 !important;
+    --color-text-boldest: #eceff4 !important;
+    --color-aqua-25: #8fbcbb !important;
+    --color-aqua-50: #8fbcbb !important;
+    --color-aqua-75: #8fbcbb !important;
+    --color-aqua-100: #8fbcbb !important;
+    --color-aqua-200: #8fbcbb !important;
+    --color-aqua-300: #8fbcbb !important;
+    --color-aqua-400: #8fbcbb !important;
+    --color-aqua-500: #8fbcbb !important;
+    --color-text-link-hovered: #8fbcbb !important;
+    --color-blue-25: #88c0d0 !important;
+    --color-blue-50: #88c0d0 !important;
+    --color-blue-75: #88c0d0 !important;
+    --color-blue-100: #88c0d0 !important;
+    --color-blue-200: #88c0d0 !important;
+    --color-blue-300: #88c0d0 !important;
+    --color-blue-400: #88c0d0 !important;
+    --color-blue-500: #88c0d0 !important;
+    --color-bg-progress-completed: #88c0d0 !important;
+    --color-text-brand: #88c0d0 !important;
+    --color-text-link: #88c0d0 !important;
+    --color-text-info: #88c0d0 !important;
+    --color-icon-brand: #88c0d0 !important;
+    --color-border-selected: #88c0d0 !important;
+    --color-slate-25: #81a1c1 !important;
+    --color-slate-50: #81a1c1 !important;
+    --color-slate-75: #81a1c1 !important;
+    --color-slate-100: #81a1c1 !important;
+    --color-slate-200: #81a1c1 !important;
+    --color-slate-300: #81a1c1 !important;
+    --color-slate-400: #81a1c1 !important;
+    --color-slate-500: #81a1c1 !important;
+    --color-red-25: #bf616a !important;
+    --color-red-50: #bf616a !important;
+    --color-red-75: #bf616a !important;
+    --color-red-100: #bf616a !important;
+    --color-red-200: #bf616a !important;
+    --color-red-300: #bf616a !important;
+    --color-red-400: #bf616a !important;
+    --color-red-500: #bf616a !important;
+    --color-bg-chesstitle: #bf616a !important;
+    --color-classification-miss: #bf616a !important;
+    --color-brown-25: #d08770 !important;
+    --color-brown-50: #d08770 !important;
+    --color-brown-75: #d08770 !important;
+    --color-brown-100: #d08770 !important;
+    --color-brown-200: #d08770 !important;
+    --color-brown-300: #d08770 !important;
+    --color-brown-400: #d08770 !important;
+    --color-brown-500: #d08770 !important;
+    --color-orange-25: #d08770 !important;
+    --color-orange-50: #d08770 !important;
+    --color-orange-75: #d08770 !important;
+    --color-orange-100: #d08770 !important;
+    --color-orange-200: #d08770 !important;
+    --color-orange-300: #d08770 !important;
+    --color-orange-400: #d08770 !important;
+    --color-orange-500: #d08770 !important;
+    --color-skin-25: #d08770 !important;
+    --color-skin-50: #d08770 !important;
+    --color-skin-75: #d08770 !important;
+    --color-skin-100: #d08770 !important;
+    --color-skin-200: #d08770 !important;
+    --color-skin-300: #d08770 !important;
+    --color-skin-400: #d08770 !important;
+    --color-skin-500: #d08770 !important;
+    --color-classification-mistake: #d08770 !important;
+    --color-gold-25: #ebcb8b !important;
+    --color-gold-50: #ebcb8b !important;
+    --color-gold-75: #ebcb8b !important;
+    --color-gold-100: #ebcb8b !important;
+    --color-gold-200: #ebcb8b !important;
+    --color-gold-300: #ebcb8b !important;
+    --color-gold-400: #ebcb8b !important;
+    --color-gold-500: #ebcb8b !important;
+    --theme-board-style-highlight-color: #ebcb8b !important;
+    --color-green-25: #a3be8c !important;
+    --color-green-50: #a3be8c !important;
+    --color-green-75: #a3be8c !important;
+    --color-green-100: #a3be8c !important;
+    --color-green-200: #a3be8c !important;
+    --color-green-300: #a3be8c !important;
+    --color-green-400: #a3be8c !important;
+    --color-green-500: #a3be8c !important;
+    --color-classification-good: #a3be8c !important;
+    --color-classification-best: #a3be8c !important;
+    --color-classification-excellent: #a3be8c !important;
+    --color-classification-forced: #a3be8c !important;
+    --color-fuchsia-25: #b48ead !important;
+    --color-fuchsia-50: #b48ead !important;
+    --color-fuchsia-75: #b48ead !important;
+    --color-fuchsia-100: #b48ead !important;
+    --color-fuchsia-200: #b48ead !important;
+    --color-fuchsia-300: #b48ead !important;
+    --color-fuchsia-400: #b48ead !important;
+    --color-fuchsia-500: #b48ead !important;
+    --color-purple-25: #b48ead !important;
+    --color-purple-50: #b48ead !important;
+    --color-purple-75: #b48ead !important;
+    --color-purple-100: #b48ead !important;
+    --color-purple-200: #b48ead !important;
+    --color-purple-300: #b48ead !important;
+    --color-purple-400: #b48ead !important;
+    --color-purple-500: #b48ead !important;
+    --color-transparent-white-8: rgb(216 222 233 / 0.08) !important;
+    --color-transparent-white-5: rgb(216 222 233 / 0.05) !important;
+    --color-transparent-white-2: rgb(216 222 233 / 0.02) !important;
+    --color-bg-overlay: rgb(46 52 64 / 0.8) !important;
+    --color-bg-overlay-subtle: rgb(46 52 64 / 0.8) !important;
+    --color-bg-overlay-board: rgb(46 52 64 / 0.8) !important;
+    --color-board-arrow-blue: rgb(136 192 208 / 0.8) !important;
+    --color-board-square-blue: rgb(136 192 208 / 0.6) !important;
+    --color-board-arrow-green: rgb(163 190 140 / 0.8) !important;
+    --color-board-square-green: rgb(163 190 140 / 0.6) !important;
+    --color-board-arrow-orange: rgb(208 135 112 / 0.8) !important;
+    --color-board-square-orange: rgb(208 135 112 / 0.6) !important;
+    --color-board-arrow-red: rgb(191 97 106 / 0.8) !important;
+    --color-board-square-red: rgb(191 97 106 / 0.6) !important;
+    --color-board-arrow-threat: rgb(191 97 106 / 0.8) !important;
+    --color-board-square-teal: rgb(143 188 187 / 0.6) !important;
+    --color-board-square-yellow: rgb(235 203 139 / 0.6) !important;
+    --elevation-foreground: none !important;
+    --elevation-foreground-dark-only: none !important;
+    --elevation-popover: 0 0 0 1px #4c566a !important;
+    --elevation-modal: 0 0 0 1px #4c566a !important;
+    --theme-background-image: none !important;
+    --theme-background-override-image: none !important;
+    --theme-background-layers: none !important;
+    --theme-board-style-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%208%208%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20fill=%22%23616e88%22%20d=%22M0%200h8v8H0z%22/%3E%3Cpath%20fill=%22%23434c5e%22%20d=%22M1%200h1v1h-1zM3%200h1v1h-1zM5%200h1v1h-1zM7%200h1v1h-1zM0%201h1v1h-1zM2%201h1v1h-1zM4%201h1v1h-1zM6%201h1v1h-1zM1%202h1v1h-1zM3%202h1v1h-1zM5%202h1v1h-1zM7%202h1v1h-1zM0%203h1v1h-1zM2%203h1v1h-1zM4%203h1v1h-1zM6%203h1v1h-1zM1%204h1v1h-1zM3%204h1v1h-1zM5%204h1v1h-1zM7%204h1v1h-1zM0%205h1v1h-1zM2%205h1v1h-1zM4%205h1v1h-1zM6%205h1v1h-1zM1%206h1v1h-1zM3%206h1v1h-1zM5%206h1v1h-1zM7%206h1v1h-1zM0%207h1v1h-1zM2%207h1v1h-1zM4%207h1v1h-1zM6%207h1v1h-1z%22/%3E%3C/svg%3E") !important;
+  }
+
+  body {
+    background: #2e3440 !important;
+  }
+
+  #sidebar-main-menu, #mobile-toolbar {
+    background: #2e3440 !important;
+  }
+
+  :is(.cc-bg-primary, .cc-button-primary, [class*="cc-button-primary_"]) {
+    --cc-bg-color: #88c0d0 !important;
+    --cc-bg-color-hover: #8fbcbb !important;
+    --cc-bg-color-active: #8fbcbb !important;
+    --cc-button-v7-face: #88c0d0 !important;
+    --cc-button-v7-hover: #8fbcbb !important;
+    --cc-button-v7-edge: transparent !important;
+    --cc-button-v7-edge-2: transparent !important;
+    --cc-button-v7-text-shadow: transparent !important;
+    --cc-bg-box-shadow: none !important;
+    --cc-bg-box-shadow-hover: none !important;
+    --cc-bg-box-shadow-active: none !important;
+    --buttonTextShadow: transparent !important;
+    --textColor: #2e3440 !important;
+    --textColorHover: #2e3440 !important;
+    --iconColor: #2e3440 !important;
+    --iconColorHover: #2e3440 !important;
+  }
+
+  :is(.cc-bg-monetization, .cc-button-monetization, [class*="cc-button-monetization_"]) {
+    --cc-bg-color: #434c5e !important;
+    --cc-bg-color-hover: #4c566a !important;
+    --cc-bg-color-active: #4c566a !important;
+    --cc-button-v7-face: #434c5e !important;
+    --cc-button-v7-hover: #4c566a !important;
+    --cc-button-v7-edge: transparent !important;
+    --cc-button-v7-edge-2: transparent !important;
+    --cc-button-v7-text-shadow: transparent !important;
+    --cc-bg-box-shadow: none !important;
+    --cc-bg-box-shadow-hover: none !important;
+    --cc-bg-box-shadow-active: none !important;
+    --buttonTextShadow: transparent !important;
+    --textColor: #d8dee9 !important;
+    --textColorHover: #d8dee9 !important;
+    --iconColor: #d8dee9 !important;
+    --iconColorHover: #d8dee9 !important;
+  }
+
+  :is(.cc-bg-secondary, .cc-button-secondary, [class*="cc-button-secondary_"]) {
+    --cc-bg-color: #434c5e !important;
+    --cc-bg-color-hover: #4c566a !important;
+    --cc-bg-color-active: #4c566a !important;
+    --cc-button-v7-face: #434c5e !important;
+    --cc-button-v7-hover: #4c566a !important;
+    --cc-button-v7-edge: transparent !important;
+    --cc-button-v7-edge-2: transparent !important;
+    --cc-button-v7-text-shadow: transparent !important;
+    --cc-bg-box-shadow: none !important;
+    --cc-bg-box-shadow-hover: none !important;
+    --cc-bg-box-shadow-active: none !important;
+    --buttonTextShadow: transparent !important;
+  }
+
+  :is(.cc-bg-danger, .cc-button-danger, [class*="cc-button-danger_"]) {
+    --cc-bg-color: #bf616a !important;
+    --cc-bg-color-hover: #d08770 !important;
+    --cc-bg-color-active: #d08770 !important;
+    --cc-button-v7-face: #bf616a !important;
+    --cc-button-v7-hover: #d08770 !important;
+    --cc-button-v7-edge: transparent !important;
+    --cc-button-v7-edge-2: transparent !important;
+    --cc-button-v7-text-shadow: transparent !important;
+    --cc-bg-box-shadow: none !important;
+    --cc-bg-box-shadow-hover: none !important;
+    --cc-bg-box-shadow-active: none !important;
+    --buttonTextShadow: transparent !important;
+    --textColor: #eceff4 !important;
+    --textColorHover: #eceff4 !important;
+    --iconColor: #eceff4 !important;
+    --iconColorHover: #eceff4 !important;
+  }
+
+  [class*="cc-switch-label"] {
+    background: #4c566a !important;
+  }
+
+  :checked + [class*="cc-switch-label"] {
+    background: #88c0d0 !important;
+  }
+
+  [class*="cc-switch-button"] {
+    background: #d8dee9 !important;
+    box-shadow: none !important;
+  }
+
+  [class*="cc-switch-glyph"] {
+    fill: #2e3440 !important;
+    color: #2e3440 !important;
+  }
+
+  #onetrust-banner-sdk, #onetrust-pc-sdk {
+    background: #3b4252 !important;
+  }
+
+  :is(#onetrust-banner-sdk, #onetrust-pc-sdk) * {
+    color: #d8dee9 !important;
+    border-color: #4c566a !important;
+  }
+
+  :is(#onetrust-banner-sdk, #onetrust-pc-sdk) button {
+    background-color: #434c5e !important;
+  }
+
+  .evaluation-bar-bar .evaluation-bar-black {
+    background: #3b4252 !important;
+  }
+
+  .evaluation-bar-bar :is(.evaluation-bar-score, .evaluation-bar-scoreAbbreviated).evaluation-bar-dark {
+    color: #2e3440 !important;
+  }
+
+  .promotion-window, .promotion-window .promotion-pieces {
+    background: #d8dee9 !important;
+  }
+
+  body {
+    --adWidth: 0rem !important;
+  }
+
+  .board :is(.piece, .promotion-piece):is(.bp, .bn, .bb, .br, .bq, .bk) {
+    filter: brightness(0.45) !important;
+  }
+
+  .board :is(.hint, .capture-hint) {
+    --color-transparent-black-14: rgb(216 222 233 / 0.45) !important;
+    --hint-color: rgb(216 222 233 / 0.45) !important;
+  }
+
+  .sidebar-sub-menu-container {
+    border: 1px solid #4c566a !important;
+  }
+
+  @media (min-width: 78.125em) {
+    :root, body:not(.nav-collapsed) {
+      --navWidth: 12rem !important;
+    }
+
+    body:not(.nav-collapsed) #sidebar-main-menu .sidebar-link {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    body:not(.nav-collapsed) #sidebar-main-menu .sidebar-link :is(.sidebar-link-icon, .sidebar-glyph-icon) {
+      display: none !important;
+    }
+  }
+
+  a[data-interaction="header"],
+  #sidebar-main-menu [data-pin]:is([data-pin="watch"], [data-pin="community"]),
+  #sidebar-main-menu .sidebar-year-in-chess,
+  #sidebar-main-menu [class*="monetization"],
+  #sidebar-main-menu .sidebar-link:has([class*="monetization"], img[src*="commerce-"], img[src*="diamond"], [data-glyph*="diamond"]),
+  #sidebar-main-menu a[href*="/membership"],
+  #sidebar-main-menu :is(.help-support-link, .language-select),
+  .sidebar-sub-menu-container img[src*="/color-icons/"],
+  .sidebar-sub-menu-container :is([data-pin$=".year_in_chess"], [href*="chesscom.shop"], [href*="chesskid.com"], [href*="/gift"], [href*="/membership"]),
+  #board-layout-sidebar img[src*="/color-icons/"],
+  #sidebar-main-menu a[href*="/register"],
+  #navigation-footer,
+  #board-layout-ad,
+  #leaderboard-atf-ad,
+  #leaderboard-btf-ad,
+  #medium-rectangle-atf-ad,
+  #medium-rectangle-btf-ad,
+  [class*="leaderboard-ad-"],
+  [class*="medium-rectangle-ad-"],
+  [class*="skyscraper-ad-"],
+  [class*="ad-upgrade-link"],
+  .cc-button-monetization,
+  [class*="cc-button-monetization_"],
+  .upgrade-banner-has-slot,
+  .live-event-banner-container,
+  .ready-to-play-banner-component,
+  .bottom-banner-component,
+  .live-stats-component,
+  .landing-page-app-outer-wrapper,
+  .bot-speech-content-botMessage::before,
+  .bot-speech-content-botMessage::after {
+    display: none !important;
   }
 }
 

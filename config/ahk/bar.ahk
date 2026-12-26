@@ -27,12 +27,12 @@ class Canvas {
         this.gui := Gui("-Caption +ToolWindow +AlwaysOnTop -DPIScale +0x02000000 " options)
         this.gui.BackColor := Format("{:06x}", Nord.bg)
         this.hwnd := this.gui.Hwnd, this.passive := InStr(options, "E0x08000000")
-        font := this.Font("Geist Mono", 13.2), this.heavy := this.Font("Geist Mono", 13.2, 700)
+        font := this.plain := this.Font("Geist Mono", 13.2), this.heavy := this.Font("Geist Mono", 13.2, 700)
         this.page := DllCall("CreateCompatibleDC", "ptr", 0, "ptr")
         DllCall("SelectObject", "ptr", this.page, "ptr", font), DllCall("SetBkMode", "ptr", this.page, "int", 1)
         this.brush := DllCall("GetStockObject", "int", 18, "ptr")
         DllCall("GetTextExtentPoint32", "ptr", this.page, "str", "0000000000", "int", 10, "ptr", size := Buffer(8))
-        this.letter := NumGet(size, "int") / 10
+        this.letter := NumGet(size, "int") / 10, this.tall := NumGet(size, 4, "int")
         this.Size(w, h)
         Canvas.all[this.hwnd] := this
     }
@@ -43,10 +43,10 @@ class Canvas {
         screen := DllCall("GetDC", "ptr", 0, "ptr"), bitmap := DllCall("CreateCompatibleBitmap", "ptr", screen, "int", w, "int", h, "ptr")
         DllCall("ReleaseDC", "ptr", 0, "ptr", screen)
         DllCall("DeleteObject", "ptr", DllCall("SelectObject", "ptr", this.page, "ptr", bitmap, "ptr"))
-        this.w := w, this.h := h, this.shown := ""
+        this.w := w, this.h := h, this.shown := "new"
     }
 
-    Width(text) => Ceil(StrLen(text) * this.letter)
+    Width(text) => (DllCall("GetTextExtentPoint32", "ptr", this.page, "str", text, "int", StrLen(text), "ptr", size := Buffer(8)), NumGet(size, "int"))
 
     Set(items) {
         look := ""
@@ -206,6 +206,8 @@ class Bar {
             for wait in [1, 40, 250, 900]
                 SetTimer(Bare.Bind(hwnd), -wait), SetTimer(Welcome.Bind(hwnd), -wait)
         }
+        if event = 12
+            Level.Key(hwnd >> 16 & 0xFFF)
         if event = 1 || event = 2 || event = 6 && !this.open.Has(hwnd)
             this.Changed()
     }
@@ -247,14 +249,30 @@ class Bar {
             x := this.Place(item, x)
         while x > start
             x -= left.Pop().w
-        if (title := this.caption := this.Title()) != "" && start - x > Px(120) {
-            item := Cell(title, Nord.text), wide := Min(this.Place(item, 0), start - x, Px(700))
-            item.x := Max(x, Min((A_ScreenWidth - wide) // 2, start - wide)), item.w := wide, item.pad := Px(10), left.Push(item)
-        }
+        left.Push(this.Middle(x, start)*)
         for item in right
             start := this.Place(item, start), left.Push(item)
         this.canvas.Set(left), this.minute := A_Min, this.Mute(), this.Next()
     }
+
+    static Middle(x, start) {
+        title := this.caption := this.Title(), song := Media.title, room := start - x, least := Px(120), row := [], wide := 0
+        if StrLen(song) > 3 && InStr(title, SubStr(song, -20))
+            title := ""
+        if song != "" && room > least
+            row.Push(item := Cell(song, Nord.frost, (*) => Send("{Media_Play_Pause}"))), wide := this.Fit(item, Min(room, Px(480)))
+        if title != "" && room - wide > least + this.height {
+            if wide
+                row.InsertAt(1, item := Cell("!", Nord.faint)), wide += this.Fit(item, room)
+            row.InsertAt(1, item := Cell(title, Nord.text)), wide += this.Fit(item, Min(room - wide, Px(700)))
+        }
+        x := Max(x, Min((A_ScreenWidth - wide) // 2, start - wide))
+        for item in row
+            item.x := x, x += item.w
+        return row
+    }
+
+    static Fit(item, room) => (this.Place(item, 0), item.pad := Min(Px(10), (item.w - this.canvas.Width(item.text)) // 2), item.w := Min(item.w, room))
 
     static Mute() {
         static popup := 0
@@ -267,6 +285,7 @@ class Bar {
     }
 
     static Beat() {
+        Level.Settle()
         if A_Min != this.reaped
             this.reaped := A_Min, this.Reap()
         if !this.under && Media.Check() | Buds.Check() || A_Min != this.minute
@@ -315,6 +334,8 @@ class Bar {
     }
 
     static Shown(hwnd, cloak := 0, bare := false) {
+        if DllCall("GetProp", "ptr", hwnd, "str", "spare", "ptr")
+            return false
         try {
             if !DllCall("IsWindowVisible", "ptr", hwnd) || (style := WinGetExStyle(hwnd)) & 0x80 || !bare && WinGetTitle(hwnd) = "" || WinGetClass(hwnd) = "Progman"
                 return false
@@ -383,10 +404,8 @@ class Bar {
         row := [], settings := (*) => Send("#a")
         if !DllCall("wininet\InternetGetConnectedState", "uint*", 0, "uint", 0)
             row.Push(Cell("offline", Nord.red, settings))
-        if Media.title != "" && !InStr(this.Title(), SubStr(Media.title, -20))
-            row.Push(Cell(StrLen(Media.title) > 48 ? RTrim(SubStr(Media.title, 1, 46)) ".." : Media.title, Nord.frost, (*) => Send("{Media_Play_Pause}")))
         if Buds.here
-            row.Push(Buds.Items()*)
+            row.Push(Buds.Item())
         DllCall("GetSystemPowerStatus", "ptr", power := Buffer(12, 0))
         plugged := NumGet(power, 0, "uchar") = 1, charge := NumGet(power, 2, "uchar")
         if !(NumGet(power, 1, "uchar") & 128) && charge <= 100

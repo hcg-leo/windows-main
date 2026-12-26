@@ -144,6 +144,16 @@ body,
   padding: 0 !important;
 }
 
+#nav-bar #PanelUI-menu-button .toolbarbutton-icon {
+  list-style-image: none !important;
+  padding: 9px !important;
+  background: var(--faint) content-box !important;
+}
+
+#nav-bar #PanelUI-menu-button:is(:hover, [open]) .toolbarbutton-icon {
+  background-color: var(--frost) !important;
+}
+
 #urlbar-container ~ * {
   order: 3 !important;
 }
@@ -332,7 +342,6 @@ sidebar-main:not([expanded]) {
 }
 
 #PlacesToolbarItems .toolbarbutton-icon {
-  filter: grayscale(1) !important;
   width: 16px !important;
   height: 16px !important;
   padding: 0 !important;
