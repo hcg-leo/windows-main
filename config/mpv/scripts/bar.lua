@@ -12,8 +12,12 @@ local function get(name, default)
     return mp.get_property_native(name, default)
 end
 
+local function zoom()
+    return get('display-hidpi-scale', 1) / 1.2
+end
+
 local function high()
-    return math.floor(36 * get('display-hidpi-scale', 1))
+    return math.floor(36 * zoom())
 end
 
 local function clock(s, long)
@@ -56,7 +60,7 @@ local function draw()
         bar:remove()
         return
     end
-    local scale = get('display-hidpi-scale', 1)
+    local scale = zoom()
     local fs, tall, pad = math.floor(20 * scale), high(), math.floor(14 * scale)
     measure(fs, d)
     if cell == 0 then return end

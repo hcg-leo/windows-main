@@ -25,8 +25,8 @@
         "Windows.Terminal.VisualStudio"
     ],
     "focusFollowMouse": true,
-    "initialCols": 110,
-    "initialRows": 28,
+    "initialCols": 140,
+    "initialRows": 33,
     "launchMode": "focus",
     "centerOnLaunch": true,
     "newTabMenu": [
@@ -40,10 +40,10 @@
             "cursorShape": "filledBox",
             "font": {
                 "face": "Geist Mono",
-                "size": 11
+                "size": 9.2
             },
             "opacity": 100,
-            "padding": "12",
+            "padding": "10",
             "scrollbarState": "hidden",
             "useAcrylic": false
         },

@@ -1,9 +1,9 @@
 class Buds {
     static home := EnvGet("LOCALAPPDATA") "\WPods", log := this.home "\logs\wpods.log", settings := this.home "\settings.json"
     static exe := EnvGet("ProgramFiles") "\WPods\WPods.exe", here := FileExist(this.exe) != ""
-    static modes := ["off", "noise cancelling", "transparency", "adaptive"], kinds := ["off", "noiseCancellation", "transparency", "adaptive"], order := [1, 3, 4, 2]
+    static modes := ["off", "noise cancelling", "transparency", "adaptive"], kinds := ["off", "noiseCancellation", "transparency", "adaptive"], order := [4, 2, 3]
     static host := 0, main := 0, hook := 0, at := 0, linked := false, power := Map(), mode := 0, aware := "", facts := "", ids := Map(), stamp := ""
-    static spot := 0, shown := false, deep := false, front := 0, flash := 0, until := 0, trying := 0, send := 0, picked := false, tick := ObjBindMethod(this, "Watch"), wide := Px(250), row := Px(30)
+    static spot := 0, shown := false, offer := "", told := false, asked := 0, front := 0, flash := 0, until := 0, trying := 0, send := 0, picked := false, tick := ObjBindMethod(this, "Watch"), wide := Px(390), row := Px(30)
 
     static Start() {
         if !this.here
@@ -12,7 +12,10 @@ class Buds {
         HotIf((*) => this.shown)
         Hotkey("Escape", (*) => this.Close())
         HotIf()
+        SetTimer(ObjBindMethod(this, "Glance"), 300)
     }
+
+    static Glance() => this.host && !this.linked && this.Check() && Bar.Refresh()
 
     static Check() {
         if !this.here
@@ -31,7 +34,7 @@ class Buds {
         return true
     }
 
-    static State() => this.linked "," this.Level(4) "," this.Level(2) "," this.Level(8) "," this.mode "," this.aware "," this.stamp
+    static State() => this.linked "," this.Level(4) "," this.Level(2) "," this.Level(8) "," this.mode "," this.aware "," this.stamp "," this.offer "," this.told
 
     static Level(part) => this.power.Get(part, "")
 
@@ -85,9 +88,22 @@ class Buds {
             this.at := 0
         if file.Length = this.at
             return
-        first := !this.at, file.Pos := start := Max(this.at, file.Length - 0x100000), text := file.Read(), text := SubStr(text, 1, InStr(text, "`n",, -1)), this.at := start + StrLen(text), spot := 1, was := this.mode
-        while spot := RegExMatch(text, "RX aap: 04000400(?:04000[1-3]((?:\w{10})+)|0900(0D|28)0(\d))|ui: conn: .*attached=(\w+)|app: start", &line, spot) {
+        first := !this.at, file.Pos := start := Max(this.at, file.Length - 0x100000), text := file.Read(), text := SubStr(text, 1, InStr(text, "`n",, -1)), this.at := start + StrLen(text), spot := 1, was := this.mode, opened := false
+        while spot := RegExMatch(text, "RX aap: 04000400(?:04000[1-3]((?:\w{10})+)|0900(0D|28)0(\d))|ui: conn: .*attached=(\w+)|nearby: offer \w+ (created \(([^)]+)|removed)|popup command battery value=`"(-?\d+) (-?\d+) (-?\d+)|app: start", &line, spot) {
             spot += line.Len
+            if line[5] {
+                if line[6]
+                    opened := true, this.told := false, this.offer := StrLower(line[6]), this.asked := A_TickCount + 15000
+                else
+                    this.asked := Min(this.asked, A_TickCount + 1500)
+                continue
+            }
+            if line[7] != "" {
+                this.told := true
+                for index, part in [4, 2, 8]
+                    this.power[part] := (level := Integer(line[6 + index])) < 0 ? "" : level
+                continue
+            }
             this.linked := line[4] ? line[4] != "none" : SubStr(line[0], 1, 2) = "RX"
             if line[2] = "0D" && line[3] >= 1 && line[3] <= 4
                 this.mode := Integer(line[3])
@@ -97,25 +113,35 @@ class Buds {
                 if SubStr(part := SubStr(line[1], A_Index * 10 - 9, 10), 7, 2) != "04" && (level := Integer("0x" SubStr(part, 5, 2))) <= 100
                     this.power[Integer(SubStr(part, 1, 2))] := level
         }
+        if first || this.linked || this.trying
+            this.offer := ""
+        else if opened
+            this.Follow()
         if !first && !this.shown && this.linked && this.mode != was
             this.flash := A_TickCount + 1800, this.Follow()
     }
 
+    static Items() {
+        return this.offer ? [Cell("connect", Nord.bg, (*) => this.Connect(), Nord.frost), this.Item()] : [this.Item()]
+    }
+
     static Item() {
-        item := Cell("buds", this.shown ? Nord.bright : Nord.edge, (*) => !this.linked ? this.Connect() : this.shown ? this.Close() : this.Open()), item.other := (*) => this.linked ? this.Do("noise.cycle") : this.Connect(), this.spot := item
+        item := Cell("", this.shown ? Nord.bright : Nord.edge, (*) => !this.linked ? this.Connect() : this.shown ? this.Close() : this.Open()), item.other := (*) => this.linked ? this.Do("noise.cycle") : this.Connect(), this.spot := item
         if this.shown
             item.back := Nord.line
-        if !this.linked && !this.trying
-            return item
-        item.parts := [["buds", Nord.faint]]
+        live := this.linked || this.offer && this.told, item.parts := []
         if this.trying
-            return (item.text .= "  connecting", item.parts.Push(["  connecting", Nord.frost]), item)
-        if A_TickCount < this.flash
-            item.text .= "  " this.modes[this.mode], item.parts.Push(["  " this.modes[this.mode], Nord.frost])
-        else
-            for part in [["  l ", 4], ["  r ", 2], ["  c ", 8]]
-                if (level := this.Level(part[2])) != ""
-                    item.text .= part[1] level, item.parts.Push([part[1], Nord.faint], [String(level), level <= 20 ? Nord.red : Nord.text])
+            item.parts.Push(["  connecting", Nord.frost])
+        else if A_TickCount < this.flash
+            item.parts.Push(["  " this.modes[this.mode], Nord.frost])
+        for part in [["  l ", 4], ["  r ", 2], ["  c ", 8]]
+            if (level := this.Level(part[2])) != ""
+                item.parts.Push([part[1], live ? Nord.faint : Nord.edge], [String(level), !live ? Nord.faint : level <= 20 ? Nord.red : Nord.text])
+        if !item.parts.Length
+            item.parts.Push(["  l -  r -  c -", Nord.edge])
+        item.parts[1][1] := LTrim(item.parts[1][1]), item.text := ""
+        for part in item.parts
+            item.text .= part[1]
         return item
     }
 
@@ -128,6 +154,9 @@ class Buds {
     static Connect() {
         if this.trying
             return
+        this.offer := ""
+        if this.shown
+            this.Close()
         this.trying := A_TickCount + 15000, this.send := A_TickCount
         if !DllCall("IsWindow", "ptr", this.host) {
             this.host := 0, this.trying += 5000, this.send += 2500
@@ -143,6 +172,8 @@ class Buds {
     static Watch() {
         if this.shown && this.Outside()
             this.Close()
+        if this.offer && A_TickCount > this.asked
+            this.offer := "", Bar.Refresh()
         if this.Check()
             Bar.Refresh()
         if this.trying && this.send && this.host && A_TickCount >= this.send
@@ -151,7 +182,7 @@ class Buds {
             this.trying := 0, Bar.Refresh()
         if this.flash && A_TickCount > this.flash
             this.flash := 0, Bar.Refresh()
-        if !this.shown && !this.flash && !this.trying && A_TickCount > this.until
+        if !this.shown && !this.flash && !this.trying && !this.offer && A_TickCount > this.until
             SetTimer(this.tick, 0)
     }
 
@@ -175,39 +206,59 @@ class Buds {
     }
 
     static Open() {
-        this.shown := true, this.deep := false, this.front := WinExist("A"), this.flash := 0, this.Outside(), Bar.Refresh(), this.Fill(), SetTimer(this.tick, 60)
+        this.shown := true, this.front := WinExist("A"), this.flash := 0, this.Outside(), Bar.Refresh(), this.Fill(), SetTimer(this.tick, 60)
     }
 
     static Close() => (this.shown := false, this.canvas.gui.Hide(), Bar.Refresh())
 
     static Rows() {
-        rows := []
-        if !this.deep {
-            for index in this.order
-                rows.Push([this.modes[index], "", "noise." this.kinds[index], index = this.mode])
-            rows.Push(["settings", ">", (*) => (this.deep := true, this.Fill())])
-            return rows
-        }
-        aware := this.aware = "" ? this.Fact("conversationAwareness") : this.aware
-        rows.Push(["conversation", aware, "conversation.on"], ["low latency", this.Fact("lowLatency"), "lowLatency.on"], ["low latency mic", this.Fact("lowLatencyMic"), "lowLatencyMic.on"])
-        rows.Push(["hands free", this.Fact("disableHandsFree") = "true" ? "false" : "true", "handsFree.on"], ["mic", Map("voiceisolation", "voice", "widespectrum", "wide").Get(this.Fact("micMode"), "standard"), "mic.cycle"])
-        rows.Push(["disconnect", "", "connection.on"], ["back", "<", (*) => (this.deep := false, this.Fill())])
-        return rows
+        aware := this.aware = "" ? this.Fact("conversationAwareness") : this.aware, mic := Map("voiceisolation", "voice", "widespectrum", "wide").Get(this.Fact("micMode"), "standard")
+        return [["conversation", aware, "conversation.on"], ["low latency", this.Fact("lowLatency"), "lowLatency.on"], ["hands free", this.Fact("disableHandsFree") = "true" ? "false" : "true", "handsFree.on"],
+            ["mic", mic, "mic.cycle"], ["mic low latency", this.Fact("lowLatencyMic"), "lowLatencyMic.on"], [],
+            ["all settings", ">", (*) => this.Window()], ["disconnect", "", "connection.on"]]
     }
 
     static Fill() {
-        rows := this.Rows(), high := rows.Length * this.row + Px(12), items := []
-        for index, entry in rows {
-            on := entry.Length > 3 && entry[4], value := entry[2] = "true" ? "on" : entry[2] = "false" ? "off" : entry[2]
-            item := Cell(entry[1], on ? Nord.bg : Nord.text, on ? (*) => 0 : ObjBindMethod(this, "Pick", entry[3]), on ? Nord.frost : ""), item.align := 0
-            side := Cell(value, value = "off" || value = ">" || value = "<" ? Nord.faint : Nord.frost), side.align := 2
-            for part in [item, side]
-                part.x := Px(6), part.y := Px(6) + (index - 1) * this.row, part.w := this.wide - Px(12), part.h := this.row, part.pad := Px(12), items.Push(part)
-        }
-        if this.canvas.h != high
-            this.canvas.Size(this.wide, high)
+        edge := Px(6), full := this.wide - 2 * edge, items := [], y := edge, modes := []
+        for index in this.order
+            modes.Push([this.modes[index], index = this.mode ? (*) => 0 : "noise." this.kinds[index], index = this.mode])
+        Across(modes), Split()
+        for entry in this.Rows()
+            (entry.Length) ? Line(entry*) : Split()
+        if this.canvas.h != y + edge
+            this.canvas.Size(this.wide, y + edge)
         this.left := Max(0, Min(this.spot.x, A_ScreenWidth - this.wide)), this.canvas.Set(items)
-        this.canvas.gui.Show(Format("NA x{} y{} w{} h{}", this.left, Bar.height, this.wide, high))
+        this.canvas.gui.Show(Format("NA x{} y{} w{} h{}", this.left, Bar.height, this.wide, this.canvas.h))
+
+        Put(item, x, wide, align, pad) => (item.x := x, item.y := y, item.w := wide, item.h := this.row, item.align := align, item.pad := pad, items.Push(item))
+
+        Split() {
+            Put(rule := Cell("", Nord.text,, Nord.line), edge, full, 0, 0)
+            rule.y += Px(6), rule.h := 1, y += Px(13)
+        }
+
+        Line(name, value, action := "") {
+            value := value = "true" ? "on" : value = "false" ? "off" : value
+            Put(Cell(name, Nord.text, action ? ObjBindMethod(this, "Pick", action) : ""), edge, full, 0, Px(12))
+            Put(Cell(value, action = "" || value = "off" || value = ">" ? Nord.faint : Nord.frost), edge, full, 2, Px(12)), y += this.row
+        }
+
+        Across(list) {
+            names := "", x := edge
+            for entry in list
+                names .= entry[1]
+            spare := (full - this.canvas.Width(names)) // list.Length
+            for entry in list {
+                wide := A_Index = list.Length ? edge + full - x : this.canvas.Width(entry[1]) + spare
+                Put(Cell(entry[1], entry[3] ? Nord.bg : Nord.text, ObjBindMethod(this, "Pick", entry[2]), entry[3] ? Nord.frost : ""), x, wide, 1, 0), x += wide
+            }
+            y += this.row
+        }
+    }
+
+    static Window() {
+        this.Close()
+        try Run('"' this.exe '"')
     }
 
     static Pick(action, *) => (this.picked := true, action is String ? this.Do(action) : action())

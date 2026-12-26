@@ -1,12 +1,14 @@
 class Launcher {
-    static apps := [], count := 0, loaded := 0, back := 0, aim := 0, guard := 0, hold := 0, busy := false, found := [], picked := 1, armed := "", rows := 10, uses := "HKCU\Software\wm"
+    static apps := [], count := 0, loaded := 0, back := 0, aim := 0, guard := 0, hold := 0, fresh := 0, busy := false, found := [], picked := 1, armed := "", rows := 10, uses := "HKCU\Software\wm"
+    static never := "uninstall|\bhelp\b|manual|faqs|release notes|documentation|website|^sample|getting started|user guide|^tools for|reset preferences|module docs"
+    static junk := "^(7-zip|access$|altsnap|application verifier|autohotkey|character map|click to do|component services|debuggable|defragment|developer |e-book viewer|edit e-book|get |git |idle|iscsi|librewolf (private|winupdater)|live captions|lrf|magnifier|narrator|nasm|odbc|office language|on-screen|performance monitor|python|recovery|resource monitor|run$|skype|spreadsheet compare|steps recorder|system (configuration|information)|telemetry|usbip|visual studio|vlc .*(skinned|reset)|voice access|windows (app cert|back up|defender|memory|powershell|software|tools)|x64|x86)"
     static width := Px(460), row := Px(30), top := Px(48), pins := ["librewolf", "discord", "terminal", "zed", "obsidian", "file explorer", "settings"]
     static power := Map("lock", (*) => DllCall("LockWorkStation"), "sleep", (*) => DllCall("powrprof\SetSuspendState", "int", 0, "int", 0, "int", 0),
         "sign out", (*) => Shutdown(0), "restart", (*) => Shutdown(2), "shut down", (*) => Shutdown(9))
 
     static Start() {
         this.canvas := Canvas(this.width, this.top + this.row * (this.rows + 1) + Px(12)), this.canvas.edge := Nord.edge
-        this.canvas.gui.SetFont("s11 c" Format("{:06x}", Nord.bright), "Geist Mono")
+        this.canvas.gui.SetFont("s9 c" Format("{:06x}", Nord.bright), "Geist Mono")
         this.box := this.canvas.gui.AddEdit(Format("-E0x200 -Multi x{} y{} w{} r1 Background{:06x}", Px(20), Px(14), this.width - Px(40), Nord.line))
         this.box.GetPos(,,, &tall), down := Px(12.5) + (Px(32) - tall) // 2, this.box.Move(, down,, Px(8) + Px(32) - down)
         this.box.OnEvent("Change", (*) => (this.picked := 1, this.armed := "", this.Fill()))
@@ -29,9 +31,10 @@ class Launcher {
         this.count := list.Count, seen := Map(), apps := []
         for item in list {
             name := StrLower(item.Name)
-            if seen.Has(name) || name ~= "uninstall|\bhelp\b|manual|faqs|release notes|documentation|website|^sample|getting started|user guide|^tools for|reset preferences|module docs"
+            uses := RegRead(this.uses, name, 0)
+            if seen.Has(name) || name ~= this.never || !uses && name ~= this.junk
                 continue
-            seen[name] := true, apps.Push({name: name, run: "shell:AppsFolder\" item.Path, uses: RegRead(this.uses, name, 0)})
+            seen[name] := true, apps.Push({name: name, run: "shell:AppsFolder\" item.Path, uses: uses})
         }
         for index, name in this.pins
             for app in apps
@@ -174,7 +177,7 @@ class Launcher {
         entry := this.found[index]
         if entry.HasProp("power")
             return this.Off(entry.name)
-        this.Close()
+        this.fresh := A_TickCount + 10000, this.Close()
         if entry.HasProp("web")
             return Run('"' A_ProgramFiles '\LibreWolf\librewolf.exe" --search "' StrReplace(entry.web, '"') '"')
         this.Renew()

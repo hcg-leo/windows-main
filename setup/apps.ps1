@@ -314,6 +314,7 @@ function Complete-App($name) {
         $text = ([IO.File]::ReadAllText($css) -split '/\* nord \*/')[0].TrimEnd()
         [IO.File]::WriteAllText($css, "$text`n" + [IO.File]::ReadAllText((Join-Path $config 'patches\wpods.css')))
         Copy-Item (Join-Path $config 'patches\wpods.js') (Join-Path $env:ProgramFiles 'WPods\web\osd.js') -Force
+        Copy-Item (Join-Path $config 'patches\wpods-popup.js') (Join-Path $env:ProgramFiles 'WPods\web\popup.js') -Force
     }
 }
 

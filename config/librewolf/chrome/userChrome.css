@@ -131,9 +131,17 @@ body,
   margin: 0 !important;
 }
 
-#back-button,
-#forward-button {
-  order: 1 !important;
+#PanelUI-button {
+  order: -1 !important;
+}
+
+#nav-bar #PanelUI-menu-button {
+  width: 28px !important;
+  padding: 0 !important;
+}
+
+#PanelUI-menu-button .toolbarbutton-badge-stack {
+  padding: 0 !important;
 }
 
 #urlbar-container ~ * {
@@ -147,7 +155,7 @@ body,
 }
 
 #urlbar:not(:hover) .urlbar-input-container > :not(.urlbar-input-box, #urlbar-search-mode-indicator),
-#nav-bar:not(:has(#urlbar:hover)) :is(#PanelUI-button, #downloads-button, #unified-extensions-button, .unified-extensions-item):not(:hover, [open], :has([open])) {
+#nav-bar:not(:has(#urlbar:hover)) :is(#downloads-button, #unified-extensions-button, .unified-extensions-item):not(:hover, [open], :has([open])) {
   opacity: 0 !important;
 }
 
@@ -262,6 +270,8 @@ menu[_moz-menuactive],
   box-shadow: none !important;
 }
 
+#back-button,
+#forward-button,
 #stop-reload-button,
 #alltabs-button,
 #firefox-view-button,
@@ -310,7 +320,7 @@ sidebar-main:not([expanded]) {
 
 #personal-bookmarks {
   flex: none !important;
-  min-width: calc(50vw - 376px) !important;
+  min-width: calc(50vw - 348px) !important;
 }
 
 #PlacesToolbarItems .bookmark-item {

@@ -25,6 +25,7 @@ Default() {
         Sleep(50)
     NumPut("uint", 48, data := Buffer(48, 0)), NumPut("ptr", Tray(), data, 8)
     DllCall("shell32\SHAppBarMessage", "uint", 10, "ptr", data)
+    try WinSetExStyle("-0x20", Tray()), WinSetTransparent("Off", Tray())
     popup := 0
     while popup := DllCall("FindWindowEx", "ptr", 0, "ptr", popup, "str", "XamlExplorerHostIslandWindow", "ptr", 0, "ptr")
         if WinGetExStyle(popup) & 0x8000000

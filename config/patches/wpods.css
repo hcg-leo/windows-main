@@ -14,6 +14,7 @@
 *, *::before, *::after { border-radius: 0 !important; }
 .wp-window *, .wp-popup * { transition: none !important; hyphens: none !important; }
 .wp-window *:not(.wp-spinner, .wp-spinner *), .wp-popup * { animation: none !important; }
+.wp-window { zoom: .8333; }
 .wp-window, .wp-popup { text-transform: lowercase; --row-h: 36px; --titlebar-h: 36px; }
 .wp-window button, .wp-popup button { text-transform: inherit; }
 .wp-row:has(> .wp-row__text > .wp-row__desc:only-child), .wp-row:has(> .wp-note:not(.wp-note--warning):only-child), .wp-list .wp-note:not(.wp-note--warning), .wp-row--stack:has(.wp-switch) > .wp-note { display: none !important; }

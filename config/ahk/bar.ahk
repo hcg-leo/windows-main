@@ -3,9 +3,9 @@ class Nord {
     static edge := 0x4c566a, text := 0xd8dee9, bright := 0xeceff4, frost := 0x88c0d0, red := 0xbf616a
 }
 
-Px(size) => Round(size * A_ScreenDPI / 96)
+Px(size) => Round(size * A_ScreenDPI / 115.2)
 
-Cell(text, ink, click := "", back := "", square := false) => {x: 0, y: 0, w: 0, h: 0, pad: 0, align: 1, text: String(text), ink: ink, click: click, back: back, square: square}
+Cell(text, ink, click := "", back := "", square := false, bold := false) => {x: 0, y: 0, w: 0, h: 0, pad: 0, align: 1, text: String(text), ink: ink, click: click, back: back, square: square, bold: bold}
 
 Label(name, value, click, ink := Nord.text) => (item := Cell(name " " value, ink, click), item.parts := [[name " ", Nord.faint], [String(value), ink]], item)
 
@@ -27,7 +27,7 @@ class Canvas {
         this.gui := Gui("-Caption +ToolWindow +AlwaysOnTop -DPIScale +0x02000000 " options)
         this.gui.BackColor := Format("{:06x}", Nord.bg)
         this.hwnd := this.gui.Hwnd, this.passive := InStr(options, "E0x08000000")
-        font := this.Font("Geist Mono", 12.5, 400), this.heavy := this.Font("Segoe UI Black", 14, 900, true)
+        font := this.Font("Geist Mono", 13.2), this.heavy := this.Font("Geist Mono", 13.2, 700)
         this.page := DllCall("CreateCompatibleDC", "ptr", 0, "ptr")
         DllCall("SelectObject", "ptr", this.page, "ptr", font), DllCall("SetBkMode", "ptr", this.page, "int", 1)
         this.brush := DllCall("GetStockObject", "int", 18, "ptr")
@@ -37,7 +37,7 @@ class Canvas {
         Canvas.all[this.hwnd] := this
     }
 
-    Font(name, size, weight, slant := false) => DllCall("CreateFont", "int", -Px(size), "int", 0, "int", 0, "int", 0, "int", weight, "uint", slant, "uint", 0, "uint", 0, "uint", 1, "uint", 0, "uint", 0, "uint", 5, "uint", 0, "str", name, "ptr")
+    Font(name, size, weight := 400) => DllCall("CreateFont", "int", -Px(size), "int", 0, "int", 0, "int", 0, "int", weight, "uint", 0, "uint", 0, "uint", 0, "uint", 1, "uint", 0, "uint", 0, "uint", 5, "uint", 0, "str", name, "ptr")
 
     Size(w, h) {
         screen := DllCall("GetDC", "ptr", 0, "ptr"), bitmap := DllCall("CreateCompatibleBitmap", "ptr", screen, "int", w, "int", h, "ptr")
@@ -51,7 +51,7 @@ class Canvas {
     Set(items) {
         look := ""
         for item in items
-            look .= item.x "," item.y "," item.w "," item.text "," item.ink "," item.back "`n"
+            look .= item.x "," item.y "," item.w "," item.text "," item.ink "," item.back "," item.bold "`n"
         this.items := items, hover := this.At(this.mouse)
         if look != this.shown || hover != this.hover
             this.shown := look, this.hover := hover, this.Draw()
@@ -70,16 +70,14 @@ class Canvas {
         back := index = this.hover && item.back = "" ? Nord.line : item.back
         if back != ""
             this.Fill(item.x, item.y, item.w, item.h, back)
-        if item.HasOwnProp("line")
-            this.Fill(item.x, item.y, 1, item.h, Nord.edge)
         if item.HasOwnProp("parts")
             return this.Parts(item)
-        if item.square
-            mono := DllCall("SelectObject", "ptr", this.page, "ptr", this.heavy, "ptr")
+        if item.bold
+            plain := DllCall("SelectObject", "ptr", this.page, "ptr", this.heavy, "ptr")
         DllCall("SetTextColor", "ptr", this.page, "uint", this.Ink(item.ink))
         DllCall("DrawText", "ptr", this.page, "str", item.text, "int", -1, "ptr", this.Area(item.x + item.pad, item.y, item.w - 2 * item.pad, item.h), "uint", 0x8824 | item.align)
-        if item.square
-            DllCall("SelectObject", "ptr", this.page, "ptr", mono)
+        if item.bold
+            DllCall("SelectObject", "ptr", this.page, "ptr", plain)
     }
 
     Parts(item) {
@@ -146,8 +144,9 @@ class Canvas {
 }
 
 class Bar {
-    static height := Px(28), open := Map(), order := [], used := "", screen := DllCall("GetDesktopWindow", "ptr"), minute := "", tick := ObjBindMethod(this, "Beat")
+    static height := Px(28), open := Map(), order := [], used := "", screen := DllCall("GetDesktopWindow", "ptr"), minute := "", reaped := "", under := false, tick := ObjBindMethod(this, "Beat")
     static numerals := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
+    static front := 0, idle := Map(), caption := "", retitle := (*) => Bar.Title() != Bar.caption && Bar.Refresh()
     static soon := Map(-1, ObjBindMethod(this, "Refresh"), -40, ObjBindMethod(this, "Refresh"), -150, ObjBindMethod(this, "Refresh", true))
     static names := Map("windowsterminal", "terminal", "rustcord", "discord", "explorer", "files", "localsend_app", "localsend", "javaw", "minecraft", "prismlauncher", "prism")
 
@@ -163,7 +162,7 @@ class Bar {
         OnMessage(DllCall("RegisterWindowMessage", "str", "SHELLHOOK"), ObjBindMethod(this, "Shell"))
         DllCall("RegisterShellHookWindow", "ptr", A_ScriptHwnd)
         DllCall("SetWinEventHook", "uint", 0x8017, "uint", 0x8018, "ptr", 0, "ptr", CallbackCreate((*) => Bar.Changed(), "F", 7), "uint", 0, "uint", 0, "uint", 2, "ptr")
-        DllCall("SetWinEventHook", "uint", 0x800C, "uint", 0x800C, "ptr", 0, "ptr", CallbackCreate((hook, event, hwnd, *) => hwnd = this.screen && this.Changed(), "F", 7), "uint", 0, "uint", 0, "uint", 2, "ptr")
+        DllCall("SetWinEventHook", "uint", 0x800C, "uint", 0x800C, "ptr", 0, "ptr", CallbackCreate((hook, event, hwnd, object, *) => object = 0 && this.Renamed(hwnd), "F", 7), "uint", 0, "uint", 0, "uint", 2, "ptr")
         OnExit(ObjBindMethod(this, "Leave"))
     }
 
@@ -182,7 +181,10 @@ class Bar {
         this.Refresh()
     }
 
-    static Hide(hidden) => this.Tell(10, Tray(), hidden)
+    static Hide(hidden) {
+        this.Tell(10, Tray(), hidden)
+        try WinSetTransparent(hidden ? 0 : "Off", Tray()), WinSetExStyle(hidden ? "+0x20" : "-0x20", Tray())
+    }
 
     static Notice(wide, long, number, hwnd) {
         if wide != 2 || hwnd != this.canvas.hwnd
@@ -190,6 +192,7 @@ class Bar {
         WinSetAlwaysOnTop(!long, this.canvas.hwnd)
         if long
             WinMoveBottom(this.canvas.hwnd)
+        this.under := long, this.Refresh()
     }
 
     static Leave(reason, *) {
@@ -199,11 +202,33 @@ class Bar {
     }
 
     static Shell(event, hwnd, *) {
-        if event = 1
-            for wait in [1, 250, 900]
-                SetTimer(Grow.Bind(hwnd), -wait)
+        if event = 1 {
+            for wait in [1, 40, 250, 900]
+                SetTimer(Bare.Bind(hwnd), -wait), SetTimer(Welcome.Bind(hwnd), -wait)
+        }
         if event = 1 || event = 2 || event = 6 && !this.open.Has(hwnd)
             this.Changed()
+    }
+
+    static Renamed(hwnd) {
+        if hwnd = this.screen
+            this.Changed()
+        else if hwnd = this.front
+            SetTimer(this.retitle, -60)
+    }
+
+    static Reap() {
+        if !Tray()
+            return
+        DetectHiddenWindows true
+        shell := WinGetPID(Tray()), found := Map(), idle := Map()
+        for hwnd in WinGetList("ahk_exe explorer.exe")
+            try found[WinGetPID(hwnd)] := true
+        DetectHiddenWindows false
+        for pid in found
+            if pid != shell && !WinExist("ahk_pid " pid)
+                this.idle.Has(pid) ? ProcessClose(pid) : idle[pid] := true
+        this.idle := idle
     }
 
     static Changed() {
@@ -214,23 +239,21 @@ class Bar {
     static Refresh(scan := false) {
         if scan || !this.used
             this.used := this.Scan()
-        left := [], this.Desktops(left), middle := [], this.Windows(middle)
-        right := this.Status(), x := wide := 0, start := A_ScreenWidth
-        for item in left
-            x := this.Place(item, x)
+        this.front := WinExist("A"), left := [], this.Desktops(left), this.Windows(left)
+        right := this.Status(), x := 0, start := A_ScreenWidth
         for item in right
             start -= this.Place(item, 0)
-        for item in middle
-            wide += this.Place(item, 0)
-        while wide > start - x && middle.Length
-            wide -= middle.Pop().w
-        x := Max(x, Min((A_ScreenWidth - wide) // 2, start - wide))
-        for item in middle
-            x := this.Place(item, x), left.Push(item)
+        for item in left
+            x := this.Place(item, x)
+        while x > start
+            x -= left.Pop().w
+        if (title := this.caption := this.Title()) != "" && start - x > Px(120) {
+            item := Cell(title, Nord.text), wide := Min(this.Place(item, 0), start - x, Px(700))
+            item.x := Max(x, Min((A_ScreenWidth - wide) // 2, start - wide)), item.w := wide, item.pad := Px(10), left.Push(item)
+        }
         for item in right
             start := this.Place(item, start), left.Push(item)
-        this.canvas.Set(left), this.minute := A_Min, this.Mute()
-        SetTimer(this.tick, -Min(2000, 60005 - A_Sec * 1000 - A_MSec))
+        this.canvas.Set(left), this.minute := A_Min, this.Mute(), this.Next()
     }
 
     static Mute() {
@@ -244,13 +267,21 @@ class Bar {
     }
 
     static Beat() {
-        if Buds.Check() || A_Min != this.minute
+        if A_Min != this.reaped
+            this.reaped := A_Min, this.Reap()
+        if !this.under && Media.Check() | Buds.Check() || A_Min != this.minute
             return this.Refresh(true)
-        SetTimer(this.tick, -Min(2000, 60005 - A_Sec * 1000 - A_MSec))
+        if !this.under
+            this.clock.text := this.Time(), this.canvas.Set(this.canvas.items)
+        this.Next()
     }
 
+    static Next() => SetTimer(this.tick, this.under ? -2000 : A_MSec - 1005)
+
+    static Time() => FormatTime(, "HH:mm:ss")
+
     static Place(item, x) {
-        item.x := x, item.h := this.height, item.w := item.square ? this.height : Max(this.canvas.Width(item.text) + Px(20), this.height)
+        item.x := x, item.h := this.height, item.w := Max(this.canvas.Width(item.text) + Px(item.square ? 10 : 20), this.height)
         return x + item.w
     }
 
@@ -258,8 +289,8 @@ class Bar {
         key := "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VirtualDesktops"
         ids := RegRead(key, "VirtualDesktopIDs", ""), now := RegRead(key, "CurrentVirtualDesktop", "")
         Loop Min(StrLen(ids) // 32, 9) {
-            id := SubStr(ids, A_Index * 32 - 31, 32), go := ObjBindMethod(this, "Go", A_Index)
-            row.Push(id = now ? Cell(this.numerals[A_Index], Nord.bg, go, Nord.frost, true) : Cell(this.numerals[A_Index], this.used.Has(id) ? Nord.text : Nord.faint, go,, true))
+            id := SubStr(ids, A_Index * 32 - 31, 32), go := ObjBindMethod(this, "Go", A_Index), busy := this.used.Has(id)
+            row.Push(id = now ? Cell(this.numerals[A_Index], Nord.bg, go, Nord.frost, true, busy) : Cell(this.numerals[A_Index], busy ? Nord.text : Nord.faint, go,, true, busy))
         }
     }
 
@@ -283,9 +314,9 @@ class Bar {
         return used
     }
 
-    static Shown(hwnd, cloak := 0) {
+    static Shown(hwnd, cloak := 0, bare := false) {
         try {
-            if !DllCall("IsWindowVisible", "ptr", hwnd) || (style := WinGetExStyle(hwnd)) & 0x80 || WinGetTitle(hwnd) = "" || WinGetClass(hwnd) = "Progman"
+            if !DllCall("IsWindowVisible", "ptr", hwnd) || (style := WinGetExStyle(hwnd)) & 0x80 || !bare && WinGetTitle(hwnd) = "" || WinGetClass(hwnd) = "Progman"
                 return false
             if DllCall("GetWindow", "ptr", hwnd, "uint", 4, "ptr") && !(style & 0x40000)
                 return false
@@ -323,6 +354,21 @@ class Bar {
         return "?"
     }
 
+    static Title() {
+        try {
+            title := RegExReplace(WinGetTitle(this.front), "^[^\p{L}\p{N}(\[{'`"#.~/]+"), app := this.Name(this.front), exe := RegExReplace(StrLower(WinGetProcessName(this.front)), "\.exe$")
+            while at := RegExMatch(title, "\s+[-|\x{2013}\x{2014}]\s+(?!.*\s[-|\x{2013}\x{2014}]\s)", &gap) {
+                tail := SubStr(title, at + gap.Len)
+                if !InStr(tail, app) && !InStr(tail, exe)
+                    break
+                title := SubStr(title, 1, at - 1)
+            }
+            title := StrReplace(StrLower(Trim(title)), StrLower(EnvGet("USERPROFILE")), "~")
+            return title = app || title = exe || WinGetClass(this.front) ~= "^(Progman|WorkerW|AutoHotkeyGUI)$" ? "" : title
+        }
+        return ""
+    }
+
     static Jump(n, *) {
         if n <= this.order.Length
             Launcher.Close(), Strike(0xE8), Focus(this.order[n])
@@ -337,16 +383,21 @@ class Bar {
         row := [], settings := (*) => Send("#a")
         if !DllCall("wininet\InternetGetConnectedState", "uint*", 0, "uint", 0)
             row.Push(Cell("offline", Nord.red, settings))
+        if Media.title != "" && !InStr(this.Title(), SubStr(Media.title, -20))
+            row.Push(Cell(StrLen(Media.title) > 48 ? RTrim(SubStr(Media.title, 1, 46)) ".." : Media.title, Nord.frost, (*) => Send("{Media_Play_Pause}")))
         if Buds.here
-            row.Push(Buds.Item())
+            row.Push(Buds.Items()*)
         DllCall("GetSystemPowerStatus", "ptr", power := Buffer(12, 0))
         plugged := NumGet(power, 0, "uchar") = 1, charge := NumGet(power, 2, "uchar")
         if !(NumGet(power, 1, "uchar") & 128) && charge <= 100
             row.Push(Label(plugged ? "ac" : "bat", charge, settings, !plugged && charge <= 20 ? Nord.red : Nord.text))
         row.Push(Cell(StrLower(FormatTime(, "ddd d MMM")), Nord.text, panel := (*) => Send("#n")))
-        row.Push(Cell(FormatTime(, "HH:mm"), Nord.bright, panel))
-        for item in row
-            item.line := true
-        return row
+        row.Push(this.clock := Cell(this.Time(), Nord.bright, panel)), split := []
+        for item in row {
+            if split.Length && item.back != Nord.frost && split[-1].back != Nord.frost
+                split.Push(Cell("!", Nord.faint))
+            split.Push(item)
+        }
+        return split
     }
 }

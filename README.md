@@ -70,8 +70,8 @@ open a terminal in this folder and run
 | win s | move window to other screen |
 | win drag | move window |
 | win right drag | resize window |
-| win 1 to 5 | go to desktop |
-| win shift 1 to 5 | move window to desktop |
+| win 1 to 4 | go to desktop |
+| win shift 1 to 4 | move window to desktop |
 | win esc | normal taskbar and start menu, and back |
 | alt 1 to 9 | go to app on the bar |
 | ctrl q | close tab in librewolf, ctrl w is off |

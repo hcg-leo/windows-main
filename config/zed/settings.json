@@ -16,6 +16,8 @@
   "theme": "Nord Dark",
   "ui_font_family": "Geist Mono",
   "buffer_font_family": "Geist Mono",
+  "ui_font_size": 13.3,
+  "buffer_font_size": 12.5,
   "reduce_motion": "on",
   "inline_code_actions": false,
   "tab_bar": { "show": false },

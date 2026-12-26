@@ -21,6 +21,9 @@ Windows Registry Editor Version 5.00
 "AutoColorization"=dword:00000000
 "WindowArrangementActive"="1"
 
+[HKEY_CURRENT_USER\Environment]
+"QT_SCALE_FACTOR"="0.8333"
+
 [HKEY_CURRENT_USER\Control Panel\Colors]
 "Background"="46 52 64"
 "Hilight"="76 86 106"
